@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import type { StarterPack } from '@/types/StarterPack';
 
-import { matchesCondition } from './packFilters';
+import { filterPacks, matchesCondition } from './packFilters';
 
 const makePack = (overrides: Partial<StarterPack> = {}): StarterPack => ({
   id: 1,
@@ -55,5 +55,35 @@ describe('matchesCondition', () => {
   test('fewItems는 품목 5개까지 true다', () => {
     expect(matchesCondition(withItemCount(5), 'fewItems')).toBe(true);
     expect(matchesCondition(withItemCount(6), 'fewItems')).toBe(false);
+  });
+});
+
+describe('filterPacks', () => {
+  const cheapOne = makePack({
+    id: 1,
+    price: 50000,
+    items: [{ name: 'x', linkUrl: 'https://www.coupang.com/a' }],
+  });
+  const cheapTwo = makePack({
+    id: 2,
+    price: 50000,
+    items: [
+      { name: 'x', linkUrl: 'https://www.coupang.com/a' },
+      { name: 'y', linkUrl: 'https://www.11st.co.kr/b' },
+    ],
+  });
+  const pricyOne = makePack({
+    id: 3,
+    price: 500000,
+    items: [{ name: 'x', linkUrl: 'https://www.coupang.com/a' }],
+  });
+  const packs = [cheapOne, cheapTwo, pricyOne];
+
+  test('빈 조건이면 그대로 돌려준다', () => {
+    expect(filterPacks(packs, [])).toEqual(packs);
+  });
+
+  test('여러 조건은 모두 만족하는 팩만 남긴다', () => {
+    expect(filterPacks(packs, ['under300k', 'oneStore'])).toEqual([cheapOne]);
   });
 });

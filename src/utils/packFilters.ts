@@ -18,3 +18,6 @@ export const matchesCondition = (pack: StarterPack, condition: PackCondition): b
       return getItemCount(pack) <= FEW_ITEMS_LIMIT;
   }
 };
+
+export const filterPacks = (packs: StarterPack[], conditions: PackCondition[]): StarterPack[] =>
+  packs.filter((pack) => conditions.every((condition) => matchesCondition(pack, condition)));
