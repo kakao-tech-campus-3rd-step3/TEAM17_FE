@@ -1,8 +1,9 @@
 export interface StarterPackItem {
   name: string;
   linkUrl: string;
-  description: string;
-  imageUrl: string;
+  price?: number;
+  description?: string;
+  imageUrl?: string;
 }
 
 export interface StarterPackHashtag {
@@ -29,6 +30,7 @@ export interface StarterPack {
   isBookmarked?: boolean;
   isLiked?: boolean;
   createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface StarterPackResponse {
