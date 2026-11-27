@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest';
 
 import type { StarterPack } from '@/types/StarterPack';
 
-import { filterPacks, matchesCondition } from './packFilters';
+import { filterPacks, matchesCondition, sortByTotal } from './packFilters';
 
 const makePack = (overrides: Partial<StarterPack> = {}): StarterPack => ({
   id: 1,
@@ -85,5 +85,22 @@ describe('filterPacks', () => {
 
   test('여러 조건은 모두 만족하는 팩만 남긴다', () => {
     expect(filterPacks(packs, ['under300k', 'oneStore'])).toEqual([cheapOne]);
+  });
+});
+
+describe('sortByTotal', () => {
+  const a = withTotal(300);
+  const b = withTotal(100);
+  const c = withTotal(200);
+
+  test('asc는 합계가 낮은 순, desc는 높은 순으로 정렬한다', () => {
+    expect(sortByTotal([a, b, c], 'asc')).toEqual([b, c, a]);
+    expect(sortByTotal([a, b, c], 'desc')).toEqual([a, c, b]);
+  });
+
+  test('입력 배열의 순서는 바꾸지 않는다', () => {
+    const input = [a, b, c];
+    sortByTotal(input, 'asc');
+    expect(input).toEqual([a, b, c]);
   });
 });
