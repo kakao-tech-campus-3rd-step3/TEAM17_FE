@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest';
 import type { StarterPack } from '@/types/StarterPack';
 
 import {
+  formatPriceBasis,
   formatStartingPrice,
   getItemCount,
   getMinTotal,
@@ -87,4 +88,12 @@ test('시작 가격 표기', () => {
   expect(formatStartingPrice(312000)).toBe('31만원부터');
   expect(formatStartingPrice(80000)).toBe('8만원부터');
   expect(formatStartingPrice(9500)).toBe('9,500원부터');
+});
+
+test('가격 기준: 수정일 우선, 시간대와 무관하게 문자열의 연월', () => {
+  expect(
+    formatPriceBasis({ createdAt: '2025-10-02T10:00:00', updatedAt: '2025-11-30T23:30:00' })
+  ).toBe('2025년 11월 가격');
+  expect(formatPriceBasis({ createdAt: '2025-01-31T23:59:59' })).toBe('2025년 1월 가격');
+  expect(formatPriceBasis({})).toBeNull();
 });

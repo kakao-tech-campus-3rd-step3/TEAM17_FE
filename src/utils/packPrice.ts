@@ -38,3 +38,11 @@ export const formatStartingPrice = (amount: number): string =>
   amount >= 10000
     ? `${Math.floor(amount / 10000)}만원부터`
     : `${amount.toLocaleString('ko-KR')}원부터`;
+
+// 수정일(없으면 등록일) 문자열의 연·월을 그대로 읽는다. Date를 쓰면 시간대에 따라 달이 바뀔 수 있다.
+export const formatPriceBasis = (
+  pack: Pick<StarterPack, 'createdAt' | 'updatedAt'>
+): string | null => {
+  const match = /^(\d{4})-(\d{2})/.exec(pack.updatedAt ?? pack.createdAt ?? '');
+  return match ? `${match[1]}년 ${Number(match[2])}월 가격` : null;
+};
