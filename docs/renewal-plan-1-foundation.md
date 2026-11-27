@@ -31,6 +31,10 @@
   - 쿼리 키 `constants/queryKeys.ts`, 경로 `constants/routePaths.ts`, 라우터 `router/AppRouter.tsx`
   - import 순서: 외부, `@/`, 상대경로, 타입, 스타일·에셋
 - **커밋**: `타입: 한국어 설명`. 타입은 feat, fix, docs, style, refactor, test, chore, perf, ci, revert만 쓴다. Co-Authored-By 같은 트레일러는 넣지 않는다.
+- **커밋 단위**: 예전 팀 이력처럼 논리 단위마다 작은 커밋으로 나눈다. 각 Task의 "커밋" 단계에 적힌 메시지 하나로 묶지 않는다.
+  - 의존성·설정 변경(`chore:`), 함수나 모듈 하나(`feat:`), 버그 하나(`fix:`), 이동·이름 변경(`refactor:`), 문서(`docs:`)를 각각 따로 커밋한다.
+  - 테스트는 그 테스트가 검증하는 코드와 같은 커밋에 넣는다.
+  - 각 커밋 시점에 `npm test`(Task 1 이후)와 `npx tsc -b`가 통과해야 한다.
 - **브랜치**: 최신 develop에서 `feat/renewal-foundation`을 만들어 작업한다. push와 PR 생성은 사용자 확인 후에 한다. 머지는 사용자가 한다.
 - **API 호환**: BE 필드 이름은 바꾸거나 지우지 않는다. 추가만 한다. 새 필드는 품목 `price`, 피드 `packId`(선택), 팩 `createdAt`·`updatedAt`·`authorProfileImageUrl`(선택)이다.
 - **화면 문구**: 보조 텍스트(경고, 안내 문구)는 두지 않는다. 데이터나 합의에 근거 없는 정보는 화면에 나오지 않게 한다.
