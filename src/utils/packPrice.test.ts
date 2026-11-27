@@ -2,7 +2,14 @@ import { describe, expect, test } from 'vitest';
 
 import type { StarterPack } from '@/types/StarterPack';
 
-import { getItemCount, getMinTotal, getPackTotal, hasAllItemPrices } from './packPrice';
+import {
+  formatStartingPrice,
+  getItemCount,
+  getMinTotal,
+  getNearestPacks,
+  getPackTotal,
+  hasAllItemPrices,
+} from './packPrice';
 
 const item = (price?: number) => ({ name: 'x', linkUrl: 'https://www.coupang.com/a', price });
 
@@ -57,4 +64,27 @@ describe('getMinTotal', () => {
   test('가장 낮은 합계를 돌려준다', () => {
     expect(getMinTotal([pack(1, 501000), pack(2, 312000), pack(3, 455000)])).toBe(312000);
   });
+});
+
+describe('getNearestPacks', () => {
+  const target = pack(1, 501000);
+  const others = [pack(2, 312000), pack(3, 455000), pack(4, 501000), pack(5, 684000)];
+
+  test('가장 가까운 더 싼·비싼 팩을 찾는다', () => {
+    const { cheaper, pricier } = getNearestPacks(target, [target, ...others]);
+    expect(cheaper?.id).toBe(3);
+    expect(pricier?.id).toBe(5);
+  });
+
+  test('같은 총액은 둘 다 아니다', () => {
+    const { cheaper, pricier } = getNearestPacks(target, [pack(4, 501000)]);
+    expect(cheaper).toBeNull();
+    expect(pricier).toBeNull();
+  });
+});
+
+test('시작 가격 표기', () => {
+  expect(formatStartingPrice(312000)).toBe('31만원부터');
+  expect(formatStartingPrice(80000)).toBe('8만원부터');
+  expect(formatStartingPrice(9500)).toBe('9,500원부터');
 });
