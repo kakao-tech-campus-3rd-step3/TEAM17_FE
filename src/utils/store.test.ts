@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import { getStoreName } from './store';
+import { getStoreCount, getStoreName, getStoreNames } from './store';
 
 describe('getStoreName', () => {
   test.each([
@@ -17,5 +17,26 @@ describe('getStoreName', () => {
     ['ftp://coupang.com/x', null],
   ])('getStoreName(%s) → %s', (url, name) => {
     expect(getStoreName(url)).toBe(name);
+  });
+});
+
+describe('getStoreNames / getStoreCount', () => {
+  const items = [
+    { name: '상품', linkUrl: 'https://www.coupang.com/vp/products/1' },
+    { name: '상품', linkUrl: 'https://link.coupang.com/a/abc' },
+    { name: '상품', linkUrl: 'https://naver.me/abc' },
+    { name: '상품', linkUrl: 'not a url' },
+  ];
+
+  test('구매처 이름은 중복 없이 처음 나온 순서대로 돌려준다', () => {
+    expect(getStoreNames(items)).toEqual(['쿠팡', '네이버']);
+  });
+
+  test('구매처 수는 중복과 잘못된 URL을 뺀다', () => {
+    expect(getStoreCount({ items })).toBe(2);
+  });
+
+  test('아이템이 없으면 0이다', () => {
+    expect(getStoreCount({ items: [] })).toBe(0);
   });
 });
