@@ -1,7 +1,7 @@
 import type { StarterPack, StarterPackItem } from '@/types/StarterPack';
 
 export const hasAllItemPrices = (items: StarterPackItem[]): boolean =>
-  items.length > 0 && items.every((item) => item.price !== undefined);
+  items.length > 0 && items.every((item) => item.price != null);
 
 // 품목 가격이 모두 있으면 품목 합, 아니면 팩에 저장된 price
 export const getPackTotal = (pack: Pick<StarterPack, 'items' | 'price'>): number =>
