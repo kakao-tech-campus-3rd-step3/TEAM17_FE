@@ -10,6 +10,7 @@ describe('toSafeExternalUrl', () => {
     ['coupang.com/x', null],
     ['', null],
     ['  https://a.com/x  ', 'https://a.com/x'],
+    ['https:example.com', 'https://example.com/'],
     ['http://a.com/x?y=1', 'http://a.com/x?y=1'],
   ])('toSafeExternalUrl(%s) → %s', (raw, out) => {
     expect(toSafeExternalUrl(raw)).toBe(out);
