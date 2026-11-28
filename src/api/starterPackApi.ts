@@ -76,11 +76,15 @@ export const updateStarterPack = async (
   data: Partial<StarterPackRequest>
 ): Promise<StarterPack> => {
   try {
-    const response = await axiosInstance.patch<RawStarterPack>(`/api/starterPack/packs/${id}`, data, {
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+    const response = await axiosInstance.patch<RawStarterPack>(
+      `/api/starterPack/packs/${id}`,
+      data,
+      {
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      }
+    );
     return toStarterPack(response.data);
   } catch (error) {
     console.error(`Failed to update starter pack ${id}:`, error);
