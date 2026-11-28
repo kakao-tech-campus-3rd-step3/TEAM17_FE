@@ -502,12 +502,9 @@ BE 기준(TEAM17_BE, 2026-11-27 확인):
 
 - Modify: `src/styles/tokens.ts`
   - `palette`를 추가한다: `orange '#FF6400'`, `tangerine '#FF8F45'`, `apricot '#FFB27A'`, `peach '#FFD2B3'`, `board '#FCE9DA'`, `cobalt '#2F5BFF'`, `ink '#1C1C1C'`, `brown '#8A4A1C'`
-  - `fonts`를 추가한다: `display: "'NanumSquareNeo', 'Pretendard', sans-serif"`, `body: "'Pretendard', sans-serif"`
+  - `fonts`를 추가한다: `display: "'Pretendard', sans-serif"`, `body: "'Pretendard', sans-serif"`
   - 기존 `colors` 키는 유지한다. 기존 화면이 쓰고 있다. 2단계에서 화면을 바꾸면서 정리한다.
-- Create: `src/assets/fonts/NanumSquareNeo-ExtraBold.woff2`, `src/assets/fonts/OFL.txt`
-  - npm 패키지 `nanumsquareneo@0.0.5`의 `woff2/NanumSquareNeoTTF-dEb.woff2`를 복사한다. 패키지는 설치하지 않는다.
-  - 라이선스 파일도 함께 둔다.
-- Modify: `src/styles/GlobalStyle.ts` — `@font-face { font-family: 'NanumSquareNeo'; font-weight: 800; font-display: swap; src: url(woff2) }`
+  - 제목용으로 나눔스퀘어 네오를 번들에 넣으려던 계획은 뺐다. 제목도 Pretendard로 통일한다(2026-11-28 결정).
 - Modify: `index.html` — `lang="ko"`, `<title>장비빨</title>`, `<meta name="description" content="취미를 시작할 때 필요한 장비 조합을 보여 주는 곳">`
 
 - [ ] **Step 1: 구현**
@@ -515,9 +512,9 @@ BE 기준(TEAM17_BE, 2026-11-27 확인):
 - [ ] **Step 2: 확인**
 
   Run: `npm run build`
-  Expected: 빌드 성공, `dist/assets/`에 woff2가 들어 있다.
+  Expected: 빌드 성공
 
-  브라우저 확인: 개발자 도구 콘솔에서 `document.fonts.check("800 20px NanumSquareNeo")`를 실행하면 `true`가 나온다. 탭 제목은 "장비빨"이다.
+  브라우저 확인: 탭 제목은 "장비빨"이다.
 
 - [ ] **Step 3: 커밋**
 
