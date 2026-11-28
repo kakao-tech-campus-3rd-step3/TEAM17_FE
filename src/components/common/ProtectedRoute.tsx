@@ -1,6 +1,7 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import type { ReactElement } from 'react';
 import { useAuth } from '@/hooks/useAuth';
+import SessionSkeleton from '@/components/common/SessionSkeleton';
 
 type ProtectedRouteProps = {
   children: ReactElement;
@@ -11,7 +12,7 @@ export default function ProtectedRoute({ children }: ProtectedRouteProps) {
   const location = useLocation();
 
   if (loading) {
-    return null;
+    return <SessionSkeleton />;
   }
 
   if (!isLogin) {
