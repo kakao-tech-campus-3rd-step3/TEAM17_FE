@@ -1,7 +1,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import type { UseQueryOptions } from '@tanstack/react-query';
 import { fetchUserProfile, updateUserProfile } from '@/api/userApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import type { UserProfile, SessionUser } from '@/types/User';
 import { USER_CONSTANTS } from '@/constants/User';
 

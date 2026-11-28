@@ -13,7 +13,7 @@ import {
   deletePackComment,
   togglePackCommentLike,
 } from '@/api/starterPackApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import { parseAxiosError, createUserFriendlyMessage } from '@/utils/errorHandling';
 import type {
   StarterPack,

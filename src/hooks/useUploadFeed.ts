@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { uploadFeed } from '@/api/feedUploadApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 
 export const useUploadFeed = () => {
   const queryClient = useQueryClient();

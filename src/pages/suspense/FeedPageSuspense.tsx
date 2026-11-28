@@ -9,7 +9,7 @@ import { CATEGORY_MAPPING } from '@/constants/starterPack';
 import FeedPost from '@/components/feed/FeedPost';
 import SuspenseFallback from '@/components/common/SuspenseFallback';
 import ErrorBoundaryWithRecovery from '@/components/common/ErrorBoundaryWithRecovery';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import {
   FeedContainer,
   FeedHeader,

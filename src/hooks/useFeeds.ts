@@ -13,7 +13,7 @@ import {
   updateComment,
   deleteComment,
 } from '@/api/feedApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import { parseAxiosError, createUserFriendlyMessage } from '@/utils/errorHandling';
 import { FEED_API_CONSTANTS } from '@/constants/feed';
 import type {

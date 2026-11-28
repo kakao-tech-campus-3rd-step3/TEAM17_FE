@@ -15,7 +15,7 @@ import {
   useStarterPackBookmark,
 } from '@/hooks/useStarterPacks';
 import { useAuth } from '@/hooks/useAuth';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import { formatFeedDate } from '@/utils/date';
 import SuspenseFallback from '@/components/common/SuspenseFallback';
 import ErrorBoundaryWithRecovery from '@/components/common/ErrorBoundaryWithRecovery';

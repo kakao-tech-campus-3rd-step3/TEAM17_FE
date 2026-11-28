@@ -7,7 +7,7 @@ import type { FeedPost as FeedPostType, FeedResponse } from '@/types/Feed';
 import { fetchFeeds, toggleFeedBookmark } from '@/api/feedApi';
 import { FEED_CONSTANTS, FEED_CATEGORIES, type FeedCategoryKey } from '@/constants/feed';
 import { CATEGORY_MAPPING } from '@/constants/starterPack';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import {
   FeedContainer,
   FeedHeader,
