@@ -27,8 +27,8 @@ export interface StarterPack {
   authorNickname: string;
   authorProfileImageUrl?: string;
   memberId: number;
-  isBookmarked?: boolean;
-  isLiked?: boolean;
+  isBookmarked: boolean;
+  isLiked: boolean;
   createdAt?: string;
   updatedAt?: string;
 }
@@ -44,7 +44,7 @@ export interface StarterPackRequest {
   price: number;
   mainImageUrl: string;
   items: StarterPackItem[];
-  hashtags: number[]; // hashtag ID 배열
+  hashtagNames: string[];
 }
 
 // API 응답 타입

@@ -46,6 +46,8 @@ export const mockStartPacks: StarterPack[] = [
     commentCount: 324,
     authorNickname: '오피스마스터',
     memberId: 1,
+    isLiked: false,
+    isBookmarked: false,
   },
   {
     id: 2,
@@ -85,6 +87,8 @@ export const mockStartPacks: StarterPack[] = [
     commentCount: 156,
     authorNickname: '게이머',
     memberId: 2,
+    isLiked: false,
+    isBookmarked: false,
   },
   {
     id: 3,
@@ -124,5 +128,7 @@ export const mockStartPacks: StarterPack[] = [
     commentCount: 89,
     authorNickname: '인테리어러버',
     memberId: 3,
+    isLiked: false,
+    isBookmarked: false,
   },
 ];
