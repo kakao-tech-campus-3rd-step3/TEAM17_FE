@@ -8,6 +8,7 @@ import {
 } from '@/api/starterPackApi';
 import { getDb, resetDb } from '../db';
 import { server } from '../server';
+import { MOCK_CSRF_TOKEN } from './utils';
 
 beforeAll(() => {
   // axios 요청 인터셉터가 document.cookie를 읽는다.
@@ -53,5 +54,16 @@ describe('팩 핸들러', () => {
 
     expect(data).toMatchObject({ isLiked: true, likeCount: before + 1 });
     expect(await fetchStarterPackById(1)).toMatchObject({ isLiked: true, likeCount: before + 1 });
+  });
+
+  test('CSRF 토큰 없이 쓰기 요청을 보내면 세션 검사보다 먼저 403이다', async () => {
+    const res = await fetch('http://localhost/api/starterPack/packs/1/like', { method: 'POST' });
+    expect(res.status).toBe(403);
+
+    const withToken = await fetch('http://localhost/api/starterPack/packs/1/like', {
+      method: 'POST',
+      headers: { 'X-XSRF-TOKEN': MOCK_CSRF_TOKEN },
+    });
+    expect(withToken.status).toBe(401);
   });
 });

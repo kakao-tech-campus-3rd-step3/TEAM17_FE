@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'vitest';
 
 import { server } from '../server';
-import { MOCK_CSRF_TOKEN } from './authHandlers';
+import { MOCK_CSRF_TOKEN } from './utils';
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
 afterAll(() => server.close());

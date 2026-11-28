@@ -1,6 +1,6 @@
 import { http, HttpResponse } from 'msw';
 
-export const MOCK_CSRF_TOKEN = 'mock-csrf-token';
+import { MOCK_CSRF_TOKEN } from './utils';
 
 export const authHandlers = [
   http.get(

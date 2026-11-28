@@ -5,6 +5,14 @@ import { getDb } from '../db';
 export const unauthorized = () =>
   HttpResponse.json({ message: '로그인이 필요합니다.' }, { status: 401 });
 
+export const MOCK_CSRF_TOKEN = 'mock-csrf-token';
+
+// 스프링 필터 체인처럼 CSRF 검사(403)가 세션 검사(401)보다 먼저 온다.
+export const checkCsrf = (request: Request) =>
+  request.headers.get('X-XSRF-TOKEN') === MOCK_CSRF_TOKEN
+    ? null
+    : HttpResponse.json({ message: 'CSRF 토큰이 올바르지 않습니다.' }, { status: 403 });
+
 export const notFound = () => HttpResponse.json({ message: '찾을 수 없습니다.' }, { status: 404 });
 
 export const getSessionMemberId = () => getDb().session?.memberId ?? null;

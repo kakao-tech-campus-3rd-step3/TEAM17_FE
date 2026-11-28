@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
-import { MOCK_CSRF_TOKEN } from '@/mocks/handlers/authHandlers';
+import { MOCK_CSRF_TOKEN } from '@/mocks/handlers/utils';
 import { server } from '@/mocks/server';
 
 let csrfRequests = 0;

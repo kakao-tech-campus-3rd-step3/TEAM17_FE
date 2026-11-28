@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import { getDb, saveDb } from '../db';
-import { getSessionMemberId, notFound, pageOf, toggleId, unauthorized } from './utils';
+import { checkCsrf, getSessionMemberId, notFound, pageOf, toggleId, unauthorized } from './utils';
 
 import type { MockFeed } from '../db';
 
@@ -43,7 +43,9 @@ export const feedHandlers = [
     });
   }),
 
-  http.post('*/api/feeds/:id/like', ({ params }) => {
+  http.post('*/api/feeds/:id/like', ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
     if (getSessionMemberId() === null) return unauthorized();
     const feed = findFeed(params.id);
     if (!feed) return notFound();
