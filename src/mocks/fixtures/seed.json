@@ -32,12 +32,15 @@
       "name": "데모 계정",
       "nickname": "데모 계정",
       "provider": "EMAIL",
+      "providerId": "",
       "profileImageUrl": "",
       "role": "USER",
       "birthDate": "2000-01-01",
       "gender": "OTHER",
       "hobby": "",
       "bio": "",
+      "phoneNumber": "",
+      "isActive": true,
       "createdAt": "2025-01-01T00:00:00",
       "updatedAt": "2025-01-01T00:00:00"
     }
