@@ -34,7 +34,7 @@ export interface StarterPack {
 }
 
 export interface StarterPackResponse {
-  [key: string]: StarterPack[];
+  packs: StarterPack[];
 }
 
 export interface StarterPackRequest {

@@ -1,8 +1,9 @@
 import axiosInstance from './axiosInstance';
 import { ensureCsrfToken } from '@/utils/csrf';
+import { toStarterPack, toStarterPackList } from '@/adapters/starterPackAdapter';
+import type { RawStarterPack } from '@/adapters/starterPackAdapter';
 import type {
   StarterPack,
-  StarterPackResponse,
   StarterPackRequest,
   LikeStarterPackResponse,
   BookmarkStarterPackResponse,
@@ -11,42 +12,11 @@ import type {
   PackCommentResponse,
 } from '@/types/StarterPack';
 
-type RawStarterPack = StarterPack & {
-  stats?: { likeCount?: number; bookmarkCount?: number; commentCount?: number };
-  interactionStatus?: { isLiked?: boolean; isBookmarked?: boolean };
-};
-
-const normalizePack = ({ stats, interactionStatus, ...rest }: RawStarterPack): StarterPack => {
-  const likeCount =
-    typeof rest.likeCount === 'number' ? rest.likeCount : stats?.likeCount ?? 0;
-  const bookmarkCount =
-    typeof rest.bookmarkCount === 'number' ? rest.bookmarkCount : stats?.bookmarkCount ?? 0;
-  const commentCount =
-    typeof rest.commentCount === 'number' ? rest.commentCount : stats?.commentCount ?? 0;
-  const isLiked =
-    typeof rest.isLiked === 'boolean' ? rest.isLiked : interactionStatus?.isLiked ?? false;
-  const isBookmarked =
-    typeof rest.isBookmarked === 'boolean'
-      ? rest.isBookmarked
-      : interactionStatus?.isBookmarked ?? false;
-
-  return {
-    ...rest,
-    likeCount,
-    bookmarkCount,
-    commentCount,
-    isLiked,
-    isBookmarked,
-  };
-};
-
-const normalizePackCollection = (packs: RawStarterPack[] = []) => packs.map(normalizePack);
-
 export const fetchStarterPack = async (
   page: number = 0,
   size: number = 12,
   options?: { sort?: string; category?: string }
-): Promise<StarterPackResponse> => {
+): Promise<StarterPack[]> => {
   try {
     const params: Record<string, string | number> = {
       page,
@@ -61,20 +31,13 @@ export const fetchStarterPack = async (
       params.category = options.category;
     }
 
-    const response = await axiosInstance.get<Record<string, RawStarterPack[]>>(
-      '/api/starterPack/packs',
-      {
-        params,
-      }
-    );
-
-    const normalized: StarterPackResponse = {};
-
-    Object.keys(response.data).forEach((key) => {
-      normalized[key] = normalizePackCollection(response.data[key]);
+    const response = await axiosInstance.get<
+      { packs?: RawStarterPack[] } | Record<string, RawStarterPack[]>
+    >('/api/starterPack/packs', {
+      params,
     });
 
-    return normalized;
+    return toStarterPackList(response.data);
   } catch (error) {
     console.error('Failed to fetch starter packs:', error);
     throw error;
@@ -86,7 +49,7 @@ export const fetchStarterPackById = async (id: number): Promise<StarterPack> => 
   try {
     const response = await axiosInstance.get<RawStarterPack>(`/api/starterPack/packs/${id}`);
 
-    return normalizePack(response.data);
+    return toStarterPack(response.data);
   } catch (error) {
     console.error(`Failed to fetch starter pack ${id}:`, error);
     throw error;
@@ -180,21 +143,13 @@ export const fetchPackLikers = async (id: number): Promise<PagePackLikerResponse
 };
 
 // 카테고리별 스타터팩 조회
-export const fetchStarterPackByCategory = async (
-  categoryId: number
-): Promise<StarterPackResponse> => {
+export const fetchStarterPackByCategory = async (categoryId: number): Promise<StarterPack[]> => {
   try {
-    const response = await axiosInstance.get<Record<string, RawStarterPack[]>>(
-      `/api/starterPack/categories/${categoryId}/packs`
-    );
+    const response = await axiosInstance.get<
+      { packs?: RawStarterPack[] } | Record<string, RawStarterPack[]>
+    >(`/api/starterPack/categories/${categoryId}/packs`);
 
-    const normalized: StarterPackResponse = {};
-
-    Object.keys(response.data).forEach((key) => {
-      normalized[key] = normalizePackCollection(response.data[key]);
-    });
-
-    return normalized;
+    return toStarterPackList(response.data);
   } catch (error) {
     console.error(`Failed to fetch starter packs by category ${categoryId}:`, error);
     throw error;

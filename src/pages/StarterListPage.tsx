@@ -90,25 +90,7 @@ const StarterListPage = () => {
     navigate('/pack-writing');
   };
 
-  const allStarterPacks = useMemo(() => {
-    if (!starterPack || Object.keys(starterPack).length === 0) return [];
-
-    const packs: StarterPack[] = [];
-    const categoryKeys = Object.keys(starterPack);
-
-    categoryKeys.forEach((categoryKey) => {
-      const categoryPacks = (starterPack as Record<string, StarterPack[]>)[categoryKey] || [];
-      if (!Array.isArray(categoryPacks)) return;
-      categoryPacks.forEach((pack: StarterPack) => {
-        const mappedCategoryName = CATEGORY_MAPPING[categoryKey] || categoryKey;
-        packs.push({
-          ...pack,
-          categoryName: pack.categoryName || mappedCategoryName,
-        });
-      });
-    });
-    return packs;
-  }, [starterPack]);
+  const allStarterPacks = starterPack;
 
   const availableCategories = STARTER_PACK_CATEGORIES;
 
