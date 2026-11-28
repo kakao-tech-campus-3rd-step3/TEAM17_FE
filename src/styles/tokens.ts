@@ -71,7 +71,7 @@ export const tokens = {
   },
 
   fonts: {
-    display: "'NanumSquareNeo', 'Pretendard', sans-serif",
+    display: "'Pretendard', sans-serif",
     body: "'Pretendard', sans-serif",
   },
 };
