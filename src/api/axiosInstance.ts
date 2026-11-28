@@ -5,17 +5,36 @@ const axiosInstance = axios.create({
   withCredentials: true,
 });
 
-function getCookieValue(name: string): string | null {
-  const match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
-  return match ? decodeURIComponent(match[2]) : null;
-}
+const CSRF_HEADER = 'X-XSRF-TOKEN';
+const CSRF_URL = '/api/auth/csrf-token';
+const WRITE_METHODS = ['post', 'put', 'patch', 'delete'];
+
+let csrfTokenPromise: Promise<void> | null = null;
+
+export const ensureCsrfToken = async (): Promise<void> => {
+  if (axiosInstance.defaults.headers.common[CSRF_HEADER]) return;
+
+  csrfTokenPromise ??= (async () => {
+    try {
+      const res = await axiosInstance.get(CSRF_URL);
+      const token = res.headers['x-xsrf-token'];
+      if (!token) throw new Error('CSRF token not found in response headers');
+      axiosInstance.defaults.headers.common[CSRF_HEADER] = token;
+    } catch (error) {
+      console.error('Failed to fetch CSRF token:', error);
+      throw new Error('CSRF 토큰을 가져오지 못했습니다. 잠시 후 다시 시도해주세요.');
+    } finally {
+      csrfTokenPromise = null;
+    }
+  })();
+  await csrfTokenPromise;
+};
 
 axiosInstance.interceptors.request.use(
-  (config) => {
-    const xsrfToken = getCookieValue('XSRF-TOKEN');
-
-    if (xsrfToken && ['post', 'put', 'delete'].includes(config.method || '')) {
-      config.headers['X-XSRF-TOKEN'] = xsrfToken;
+  async (config) => {
+    if (WRITE_METHODS.includes(config.method || '') && config.url !== CSRF_URL) {
+      await ensureCsrfToken();
+      config.headers[CSRF_HEADER] = axiosInstance.defaults.headers.common[CSRF_HEADER];
     }
 
     return config;
@@ -27,7 +46,7 @@ axiosInstance.interceptors.response.use(
   (response) => {
     const tokenFromHeader = response.headers['x-xsrf-token'];
     if (tokenFromHeader) {
-      axiosInstance.defaults.headers.common['X-XSRF-TOKEN'] = tokenFromHeader;
+      axiosInstance.defaults.headers.common[CSRF_HEADER] = tokenFromHeader;
     }
     return response;
   },

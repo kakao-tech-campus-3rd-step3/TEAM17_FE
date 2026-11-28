@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import { getDb, saveDb } from '../db';
-import { getSessionMemberId, notFound, pageOf, toggleId, unauthorized } from './utils';
+import { checkCsrf, getSessionMemberId, notFound, pageOf, toggleId, unauthorized } from './utils';
 
 import type { RawStarterPack } from '@/adapters/starterPackAdapter';
 import type { StoredComment } from '../db';
@@ -42,7 +42,9 @@ export const packHandlers = [
     return pack ? HttpResponse.json(withStatus(pack)) : notFound();
   }),
 
-  http.post('*/api/starterPack/packs/:id/like', ({ params }) => {
+  http.post('*/api/starterPack/packs/:id/like', ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
     if (getSessionMemberId() === null) return unauthorized();
     const pack = findPack(params.id);
     if (!pack) return notFound();
@@ -53,7 +55,9 @@ export const packHandlers = [
     return HttpResponse.json({ success: true, likeCount: pack.likeCount, isLiked });
   }),
 
-  http.post('*/api/starterPack/packs/:id/bookmark', ({ params }) => {
+  http.post('*/api/starterPack/packs/:id/bookmark', ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
     if (getSessionMemberId() === null) return unauthorized();
     const pack = findPack(params.id);
     if (!pack) return notFound();
@@ -73,6 +77,8 @@ export const packHandlers = [
   }),
 
   http.post('*/api/starterPack/:packId/comments', async ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
     const memberId = getSessionMemberId();
     if (memberId === null) return unauthorized();
     const pack = findPack(params.packId);

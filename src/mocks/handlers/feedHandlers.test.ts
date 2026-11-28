@@ -1,18 +1,17 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 
 import { fetchFeedById, fetchFeeds, toggleFeedLike } from '@/api/feedApi';
 import axiosInstance from '@/api/axiosInstance';
 import { getDb, resetDb } from '../db';
 import { server } from '../server';
+import { MOCK_CSRF_TOKEN } from './utils';
 
 beforeAll(() => {
-  vi.stubGlobal('document', { cookie: '' });
   server.listen({ onUnhandledRequest: 'error' });
 });
 beforeEach(() => resetDb());
 afterAll(() => {
   server.close();
-  vi.unstubAllGlobals();
 });
 
 describe('피드 핸들러', () => {
@@ -34,7 +33,17 @@ describe('피드 핸들러', () => {
     });
 
     getDb().session = { memberId: 1 };
-    axiosInstance.defaults.headers.common['X-XSRF-TOKEN'] = 'test';
     expect(await toggleFeedLike(1)).toMatchObject({ isLiked: true, likeCount: 1 });
+  });
+
+  test('CSRF 토큰 없이 쓰기 요청을 보내면 세션 검사보다 먼저 403이다', async () => {
+    const res = await fetch('http://localhost/api/feeds/1/like', { method: 'POST' });
+    expect(res.status).toBe(403);
+
+    const withToken = await fetch('http://localhost/api/feeds/1/like', {
+      method: 'POST',
+      headers: { 'X-XSRF-TOKEN': MOCK_CSRF_TOKEN },
+    });
+    expect(withToken.status).toBe(401);
   });
 });

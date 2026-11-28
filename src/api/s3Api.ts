@@ -1,6 +1,5 @@
 import axiosInstance from '@/api/axiosInstance';
 import axios, { AxiosError } from 'axios';
-import { ensureCsrfToken } from '@/utils/csrf';
 
 type PresignedUrlRequest = {
   files: { fileName: string; contentType: string }[];
@@ -21,8 +20,6 @@ export const getPresignedUrls = async (
       contentType: file.type,
     })),
   };
-
-  await ensureCsrfToken();
 
   const { data } = await axiosInstance.post<PresignedUrlResponse>(
     `/api/s3/presigned-urls?dirName=${encodeURIComponent(dirName)}`,
