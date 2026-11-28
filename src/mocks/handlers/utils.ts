@@ -24,7 +24,7 @@ export const toggleId = (ids: number[], id: number): boolean => {
   return index < 0;
 };
 
-// ponytail: page/size를 무시하고 전부 한 페이지로 준다. 항목이 많아지면 slice를 넣는다.
+// page/size를 무시하고 전부 한 페이지로 준다. 항목이 많아지면 slice로 나눈다.
 export const pageOf = <T>(content: T[]) => {
   const sort = { empty: true, sorted: false, unsorted: true };
   return {
