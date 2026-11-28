@@ -45,7 +45,7 @@
   "packs": [
     {
       "id": 1,
-      "name": "[임시] 캠핑 입문 A",
+      "name": "[임시] 캠핑 A",
       "description": "",
       "categoryId": 2,
       "categoryName": "캠핑",
@@ -88,7 +88,7 @@
     },
     {
       "id": 2,
-      "name": "[임시] 캠핑 입문 B",
+      "name": "[임시] 캠핑 B",
       "description": "",
       "categoryId": 2,
       "categoryName": "캠핑",
@@ -131,7 +131,7 @@
     },
     {
       "id": 3,
-      "name": "[임시] 캠핑 입문 C",
+      "name": "[임시] 캠핑 C",
       "description": "",
       "categoryId": 2,
       "categoryName": "캠핑",
@@ -173,7 +173,7 @@
     },
     {
       "id": 4,
-      "name": "[임시] 캠핑 입문 D",
+      "name": "[임시] 캠핑 D",
       "description": "",
       "categoryId": 2,
       "categoryName": "캠핑",
@@ -209,7 +209,7 @@
     },
     {
       "id": 5,
-      "name": "[임시] 러닝 입문 A",
+      "name": "[임시] 러닝 A",
       "description": "",
       "categoryId": 3,
       "categoryName": "러닝",
@@ -245,7 +245,7 @@
     },
     {
       "id": 6,
-      "name": "[임시] 러닝 입문 B",
+      "name": "[임시] 러닝 B",
       "description": "",
       "categoryId": 3,
       "categoryName": "러닝",
@@ -280,7 +280,7 @@
     },
     {
       "id": 7,
-      "name": "[임시] 헬스 입문 A",
+      "name": "[임시] 헬스 A",
       "description": "",
       "categoryId": 5,
       "categoryName": "헬스",
