@@ -46,6 +46,9 @@ describe('matchesCondition', () => {
   test('oneStore는 구매처가 1곳일 때만 true다', () => {
     expect(matchesCondition(withLinks('https://www.coupang.com/a'), 'oneStore')).toBe(true);
     expect(matchesCondition(withLinks('nope', 'ftp://x.com'), 'oneStore')).toBe(false);
+    expect(matchesCondition(withLinks('https://www.coupang.com/a', 'nope'), 'oneStore')).toBe(
+      false
+    );
     expect(
       matchesCondition(
         withLinks('https://www.coupang.com/a', 'https://www.11st.co.kr/b'),

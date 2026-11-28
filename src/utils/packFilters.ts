@@ -1,7 +1,7 @@
 import { FEW_ITEMS_LIMIT, UNDER_100K_LIMIT, UNDER_300K_LIMIT } from '@/constants/packConditions';
 
 import { getItemCount, getPackTotal } from './packPrice';
-import { getStoreCount } from './store';
+import { getStoreCount, getStoreName } from './store';
 
 import type { PackCondition } from '@/constants/packConditions';
 import type { StarterPack } from '@/types/StarterPack';
@@ -13,7 +13,10 @@ export const matchesCondition = (pack: StarterPack, condition: PackCondition): b
     case 'under300k':
       return getPackTotal(pack) <= UNDER_300K_LIMIT;
     case 'oneStore':
-      return getStoreCount(pack) === 1;
+      // 구매처를 알 수 없는 품목이 하나라도 있으면 한 곳에서 다 살 수 없다.
+      return (
+        getStoreCount(pack) === 1 && pack.items.every((item) => getStoreName(item.linkUrl) !== null)
+      );
     case 'fewItems':
       return getItemCount(pack) <= FEW_ITEMS_LIMIT;
   }
