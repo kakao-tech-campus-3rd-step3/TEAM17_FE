@@ -1,0 +1,57 @@
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+
+import axiosInstance from '@/api/axiosInstance';
+import {
+  fetchStarterPack,
+  fetchStarterPackById,
+  fetchStarterPackByCategory,
+} from '@/api/starterPackApi';
+import { getDb, resetDb } from '../db';
+import { server } from '../server';
+
+beforeAll(() => {
+  // axios 요청 인터셉터가 document.cookie를 읽는다.
+  vi.stubGlobal('document', { cookie: '' });
+  server.listen({ onUnhandledRequest: 'error' });
+});
+beforeEach(() => resetDb());
+afterEach(() => server.resetHandlers());
+afterAll(() => {
+  server.close();
+  vi.unstubAllGlobals();
+});
+
+describe('팩 핸들러', () => {
+  test('팩 7개가 오고 isLiked가 boolean이다', async () => {
+    const packs = await fetchStarterPack();
+    expect(packs).toHaveLength(7);
+    expect(packs.every((pack) => typeof pack.isLiked === 'boolean')).toBe(true);
+  });
+
+  test('카테고리 2(캠핑)는 팩 4개다', async () => {
+    expect(await fetchStarterPackByCategory(2)).toHaveLength(4);
+  });
+
+  test('없는 id로 상세를 부르면 404다', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await expect(fetchStarterPackById(9999)).rejects.toMatchObject({
+      response: { status: 404 },
+    });
+  });
+
+  test('세션 없이 좋아요를 누르면 401이다', async () => {
+    await expect(axiosInstance.post('/api/starterPack/packs/1/like')).rejects.toMatchObject({
+      response: { status: 401 },
+    });
+  });
+
+  test('세션이 있으면 좋아요가 토글되고 상세에 반영된다', async () => {
+    getDb().session = { memberId: 1 };
+    const before = (await fetchStarterPackById(1)).likeCount;
+
+    const { data } = await axiosInstance.post('/api/starterPack/packs/1/like');
+
+    expect(data).toMatchObject({ isLiked: true, likeCount: before + 1 });
+    expect(await fetchStarterPackById(1)).toMatchObject({ isLiked: true, likeCount: before + 1 });
+  });
+});

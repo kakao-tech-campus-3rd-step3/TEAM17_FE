@@ -1,0 +1,109 @@
+import { http, HttpResponse } from 'msw';
+
+import { getDb, saveDb } from '../db';
+import { getSessionMemberId, notFound, pageOf, toggleId, unauthorized } from './utils';
+
+import type { RawStarterPack } from '@/adapters/starterPackAdapter';
+import type { StoredComment } from '../db';
+
+const withStatus = (pack: RawStarterPack): RawStarterPack => {
+  const { likes, bookmarks } = getDb();
+  return {
+    ...pack,
+    interactionStatusResponseDto: {
+      isLiked: likes.packIds.includes(pack.id),
+      isBookmarked: bookmarks.packIds.includes(pack.id),
+    },
+  };
+};
+
+const toCommentResponse = (comment: StoredComment, memberId: number | null): StoredComment => ({
+  ...comment,
+  isMine: comment.author.id === memberId,
+});
+
+const findPack = (id: unknown) => getDb().packs.find((pack) => pack.id === Number(id));
+
+export const packHandlers = [
+  http.get('*/api/starterPack/packs', () =>
+    HttpResponse.json({ packs: getDb().packs.map(withStatus) })
+  ),
+
+  http.get('*/api/starterPack/categories/:id/packs', ({ params }) =>
+    HttpResponse.json({
+      packs: getDb()
+        .packs.filter((pack) => pack.categoryId === Number(params.id))
+        .map(withStatus),
+    })
+  ),
+
+  http.get('*/api/starterPack/packs/:id', ({ params }) => {
+    const pack = findPack(params.id);
+    return pack ? HttpResponse.json(withStatus(pack)) : notFound();
+  }),
+
+  http.post('*/api/starterPack/packs/:id/like', ({ params }) => {
+    if (getSessionMemberId() === null) return unauthorized();
+    const pack = findPack(params.id);
+    if (!pack) return notFound();
+
+    const isLiked = toggleId(getDb().likes.packIds, pack.id);
+    pack.likeCount = Math.max(0, (pack.likeCount ?? 0) + (isLiked ? 1 : -1));
+    saveDb();
+    return HttpResponse.json({ success: true, likeCount: pack.likeCount, isLiked });
+  }),
+
+  http.post('*/api/starterPack/packs/:id/bookmark', ({ params }) => {
+    if (getSessionMemberId() === null) return unauthorized();
+    const pack = findPack(params.id);
+    if (!pack) return notFound();
+
+    const isBookmarked = toggleId(getDb().bookmarks.packIds, pack.id);
+    pack.bookmarkCount = Math.max(0, (pack.bookmarkCount ?? 0) + (isBookmarked ? 1 : -1));
+    saveDb();
+    return HttpResponse.json({ isBookmarked, bookmarkCount: pack.bookmarkCount });
+  }),
+
+  http.get('*/api/starterPack/:packId/comments', ({ params }) => {
+    const memberId = getSessionMemberId();
+    const comments = getDb()
+      .packComments.filter((comment) => comment.packId === Number(params.packId))
+      .map((comment) => toCommentResponse(comment, memberId));
+    return HttpResponse.json(pageOf(comments));
+  }),
+
+  http.post('*/api/starterPack/:packId/comments', async ({ params, request }) => {
+    const memberId = getSessionMemberId();
+    if (memberId === null) return unauthorized();
+    const pack = findPack(params.packId);
+    if (!pack) return notFound();
+
+    const db = getDb();
+    const member = db.members.find((m) => m.userId === memberId);
+    if (!member) return unauthorized();
+
+    const { content, parentId } = (await request.json()) as {
+      content: string;
+      parentId?: number | null;
+    };
+    const now = new Date().toISOString();
+    const comment: StoredComment = {
+      id: Math.max(0, ...db.packComments.map((c) => c.id)) + 1,
+      packId: pack.id,
+      parentId: parentId ?? null,
+      content,
+      isDeleted: false,
+      createdAt: now,
+      updatedAt: now,
+      author: { id: member.userId, name: member.nickname, profileImageUrl: member.profileImageUrl },
+      isMine: true,
+      likeCount: 0,
+      isLiked: false,
+    };
+    db.packComments.push(comment);
+    pack.commentCount = (pack.commentCount ?? 0) + 1;
+    saveDb();
+
+    return HttpResponse.json(toCommentResponse(comment, memberId));
+  }),
+];

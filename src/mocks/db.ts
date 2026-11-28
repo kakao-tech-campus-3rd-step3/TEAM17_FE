@@ -16,11 +16,13 @@ export type MockFeed = Pick<
   packId?: number;
 };
 
+export type StoredComment = PackCommentResponse & { packId: number };
+
 export type MockDb = {
   categories: { id: number; name: string }[];
   members: Member[];
   packs: RawStarterPack[];
-  packComments: PackCommentResponse[];
+  packComments: StoredComment[];
   feeds: MockFeed[];
   session: { memberId: number } | null;
   likes: { packIds: number[]; feedIds: number[] };
