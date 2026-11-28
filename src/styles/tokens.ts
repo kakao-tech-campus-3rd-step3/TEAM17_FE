@@ -58,4 +58,20 @@ export const tokens = {
       productLink: '#FF6400', // 상품 링크 색상
     },
   },
+
+  palette: {
+    orange: '#FF6400',
+    tangerine: '#FF8F45',
+    apricot: '#FFB27A',
+    peach: '#FFD2B3',
+    board: '#FCE9DA',
+    cobalt: '#2F5BFF',
+    ink: '#1C1C1C',
+    brown: '#8A4A1C',
+  },
+
+  fonts: {
+    display: "'Pretendard', sans-serif",
+    body: "'Pretendard', sans-serif",
+  },
 };

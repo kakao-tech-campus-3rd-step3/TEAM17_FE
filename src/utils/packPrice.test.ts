@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import type { StarterPack } from '@/types/StarterPack';
+import type { StarterPack, StarterPackItem } from '@/types/StarterPack';
 
 import {
   formatPriceBasis,
@@ -40,6 +40,11 @@ describe('getPackTotal', () => {
 
   test('품목 가격이 하나라도 없으면 팩 price를 쓴다', () => {
     expect(getPackTotal({ price: 500000, items: [item(189000), item(undefined)] })).toBe(500000);
+  });
+
+  test('품목 가격이 null이면 없는 것으로 보고 팩 price를 쓴다', () => {
+    const nullItem = { ...item(1000), price: null } as unknown as StarterPackItem;
+    expect(getPackTotal({ price: 500000, items: [item(189000), nullItem] })).toBe(500000);
   });
 
   test('품목이 없으면 팩 price를 쓴다', () => {

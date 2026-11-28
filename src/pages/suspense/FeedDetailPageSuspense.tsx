@@ -18,7 +18,7 @@ import type {
 } from '@/types/Feed';
 import SuspenseFallback from '@/components/common/SuspenseFallback';
 import ErrorBoundaryWithRecovery from '@/components/common/ErrorBoundaryWithRecovery';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import {
   FeedDetailPageContainer,
   PageHeader,

@@ -6,7 +6,7 @@ import {
   updateProduct,
   deleteProduct,
 } from '@/api/productApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import { parseAxiosError, createUserFriendlyMessage } from '@/utils/errorHandling';
 import type { ProductResponse, ProductRequest } from '@/types/Product';
 

@@ -7,7 +7,7 @@ export type RawStarterPack = Omit<
   StarterPack,
   'items' | 'likeCount' | 'bookmarkCount' | 'commentCount' | 'isLiked' | 'isBookmarked'
 > & {
-  items: (Omit<StarterPackItem, 'price'> & { price?: number | null })[];
+  items?: (Omit<StarterPackItem, 'price'> & { price?: number | null })[] | null;
   likeCount?: number;
   bookmarkCount?: number;
   commentCount?: number;
@@ -26,7 +26,7 @@ export const toStarterPack = ({
   const status = interactionStatusResponseDto ?? interactionStatus;
   return {
     ...rest,
-    items: items.map(({ price, ...item }) => ({ ...item, price: price ?? undefined })),
+    items: (items ?? []).map(({ price, ...item }) => ({ ...item, price: price ?? undefined })),
     likeCount: rest.likeCount ?? stats?.likeCount ?? 0,
     bookmarkCount: rest.bookmarkCount ?? stats?.bookmarkCount ?? 0,
     commentCount: rest.commentCount ?? stats?.commentCount ?? 0,

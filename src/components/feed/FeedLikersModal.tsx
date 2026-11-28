@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { useInfiniteQuery } from '@tanstack/react-query';
 import { X } from 'lucide-react';
 import { fetchFeedLikers } from '@/api/feedApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import type { FeedLikerResponse } from '@/types/Feed';
 import {
   Backdrop,

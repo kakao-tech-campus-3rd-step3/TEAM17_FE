@@ -1,6 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { uploadPack } from '@/api/packUploadApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import type { AxiosError } from 'axios';
 import type { UploadPackRequest, UploadPackResponse } from '@/types/PackUpload';
 

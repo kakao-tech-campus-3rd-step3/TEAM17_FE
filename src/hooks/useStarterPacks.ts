@@ -13,7 +13,7 @@ import {
   deletePackComment,
   togglePackCommentLike,
 } from '@/api/starterPackApi';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import { parseAxiosError, createUserFriendlyMessage } from '@/utils/errorHandling';
 import type {
   StarterPack,
@@ -114,14 +114,11 @@ export const useStarterPackActions = () => {
       updateStarterPack(id, data),
     onSuccess: (updatedPack, { id }) => {
       queryClient.setQueryData(QUERY_KEYS.starterPacks.detail(id), updatedPack);
-      queryClient.setQueryData(
-        QUERY_KEYS.starterPacks.list,
-        (old: StarterPack[] | undefined) => {
-          if (!old) return old;
+      queryClient.setQueryData(QUERY_KEYS.starterPacks.list, (old: StarterPack[] | undefined) => {
+        if (!old) return old;
 
-          return old.map((pack) => (pack.id === id ? updatedPack : pack));
-        }
-      );
+        return old.map((pack) => (pack.id === id ? updatedPack : pack));
+      });
     },
   });
 
@@ -227,25 +224,22 @@ export const useStarterPackLike = (id: number) => {
         }
       );
 
-      queryClient.setQueryData(
-        QUERY_KEYS.starterPacks.list,
-        (old: StarterPack[] | undefined) => {
-          if (!old) return old;
+      queryClient.setQueryData(QUERY_KEYS.starterPacks.list, (old: StarterPack[] | undefined) => {
+        if (!old) return old;
 
-          const updatePack = (pack: StarterPack) => {
-            const currentIsLiked = (pack as StarterPack & { isLiked?: boolean }).isLiked ?? false;
-            return pack.id === id
-              ? {
-                  ...pack,
-                  isLiked: !currentIsLiked,
-                  likeCount: currentIsLiked ? Math.max(0, pack.likeCount - 1) : pack.likeCount + 1,
-                }
-              : pack;
-          };
+        const updatePack = (pack: StarterPack) => {
+          const currentIsLiked = (pack as StarterPack & { isLiked?: boolean }).isLiked ?? false;
+          return pack.id === id
+            ? {
+                ...pack,
+                isLiked: !currentIsLiked,
+                likeCount: currentIsLiked ? Math.max(0, pack.likeCount - 1) : pack.likeCount + 1,
+              }
+            : pack;
+        };
 
-          return old.map(updatePack);
-        }
-      );
+        return old.map(updatePack);
+      });
 
       return { previousPack };
     },
@@ -262,19 +256,14 @@ export const useStarterPackLike = (id: number) => {
         }
       );
 
-      queryClient.setQueryData(
-        QUERY_KEYS.starterPacks.list,
-        (old: StarterPack[] | undefined) => {
-          if (!old) return old;
+      queryClient.setQueryData(QUERY_KEYS.starterPacks.list, (old: StarterPack[] | undefined) => {
+        if (!old) return old;
 
-          const updatePack = (pack: StarterPack) =>
-            pack.id === id
-              ? { ...pack, likeCount: result.likeCount, isLiked: result.isLiked }
-              : pack;
+        const updatePack = (pack: StarterPack) =>
+          pack.id === id ? { ...pack, likeCount: result.likeCount, isLiked: result.isLiked } : pack;
 
-          return old.map(updatePack);
-        }
-      );
+        return old.map(updatePack);
+      });
     },
     onError: (_, __, context) => {
       if (context?.previousPack) {
@@ -329,28 +318,25 @@ export const useStarterPackBookmark = (id: number) => {
         }
       );
 
-      queryClient.setQueryData(
-        QUERY_KEYS.starterPacks.list,
-        (old: StarterPack[] | undefined) => {
-          if (!old) return old;
+      queryClient.setQueryData(QUERY_KEYS.starterPacks.list, (old: StarterPack[] | undefined) => {
+        if (!old) return old;
 
-          const updatePack = (pack: StarterPack) => {
-            const currentIsBookmarked =
-              (pack as StarterPack & { isBookmarked?: boolean }).isBookmarked ?? false;
-            return pack.id === id
-              ? {
-                  ...pack,
-                  isBookmarked: !currentIsBookmarked,
-                  bookmarkCount: currentIsBookmarked
-                    ? Math.max(0, pack.bookmarkCount - 1)
-                    : pack.bookmarkCount + 1,
-                }
-              : pack;
-          };
+        const updatePack = (pack: StarterPack) => {
+          const currentIsBookmarked =
+            (pack as StarterPack & { isBookmarked?: boolean }).isBookmarked ?? false;
+          return pack.id === id
+            ? {
+                ...pack,
+                isBookmarked: !currentIsBookmarked,
+                bookmarkCount: currentIsBookmarked
+                  ? Math.max(0, pack.bookmarkCount - 1)
+                  : pack.bookmarkCount + 1,
+              }
+            : pack;
+        };
 
-          return old.map(updatePack);
-        }
-      );
+        return old.map(updatePack);
+      });
 
       return { previousPack };
     },
@@ -367,19 +353,16 @@ export const useStarterPackBookmark = (id: number) => {
         }
       );
 
-      queryClient.setQueryData(
-        QUERY_KEYS.starterPacks.list,
-        (old: StarterPack[] | undefined) => {
-          if (!old) return old;
+      queryClient.setQueryData(QUERY_KEYS.starterPacks.list, (old: StarterPack[] | undefined) => {
+        if (!old) return old;
 
-          const updatePack = (pack: StarterPack) =>
-            pack.id === id
-              ? { ...pack, bookmarkCount: result.bookmarkCount, isBookmarked: result.isBookmarked }
-              : pack;
+        const updatePack = (pack: StarterPack) =>
+          pack.id === id
+            ? { ...pack, bookmarkCount: result.bookmarkCount, isBookmarked: result.isBookmarked }
+            : pack;
 
-          return old.map(updatePack);
-        }
-      );
+        return old.map(updatePack);
+      });
 
       // 북마크 변경 시 프로필 데이터 갱신
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.user.all });

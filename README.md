@@ -33,17 +33,41 @@ npm install
 npm run dev
 ```
 
-> 빌드: `npm run build` · 프리뷰: `npm run preview`
+> 빌드: `npm run build` · 프리뷰: `npm run preview` · 테스트: `npm test` (Vitest, Node 22.12 이상 필요)
+
+### 목 모드로 실행하기
+
+백엔드 없이 화면을 확인하려면 목 모드로 실행합니다.
+
+```bash
+# .env.example을 .env.local로 복사 (VITE_USE_MOCK=true가 설정되어 있습니다)
+cp .env.example .env.local
+
+npm run dev
+```
+
+* API 응답은 MSW(Mock Service Worker)가 **임시 fixture 데이터**로 제공합니다. 실제 서비스 데이터가 아닙니다.
+* 목 서버의 상태는 브라우저 localStorage에 유지됩니다.
+* 로그인 페이지의 `데모 계정으로 시작` 버튼으로 로그인할 수 있습니다.
+* 목 모드를 끄면 `VITE_API_URL`이 실행 중인 백엔드를 가리켜야 합니다.
 
 ---
 
-## 🌿 브랜치 구조
+## 🌿 브랜치 전략
 
-* **main** : 항상 배포 가능한 상태
-* **develop** : 통합 브랜치 (모든 기능이 머지되는 곳)
-* **닉네임/기능설명** : 개인 작업 브랜치
+* **main** : 릴리스 브랜치. 리뷰를 거친 뒤에만 반영합니다.
+* **develop** : 통합 브랜치. PR의 대상 브랜치입니다.
+* **feat/기능명** : 기능 개발 브랜치. develop에서 분기하고, develop으로 PR을 올립니다.
+* **release/\*** : 릴리스 준비 브랜치
+* **refactor/\*** : 리팩터링 브랜치
+* **hotfix/\*** : 긴급 수정 브랜치
 
-  * 예: `ppre1ude/signup`
+### 커밋 컨벤션
+
+`타입: 한국어 설명` 형식으로 작성합니다.
+
+* 타입: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`, `perf`, `ci`, `revert`
+* 예: `feat: 로그인 페이지에 데모 계정 버튼 추가`
 
 ---
 
@@ -74,30 +98,32 @@ npm run dev
 
 ---
 
-## 🧱 프로젝트 구조 (FSD: Feature‑Sliced Design)
+## 🧱 프로젝트 구조 (레이어형)
 
-본 프로젝트는 **Feature‑Sliced Design (FSD)** 철학을 따릅니다. 라우팅 단위–도메인 단위–공유 단위로 점진적 모듈화를 지향합니다.
+```
+src/
+├─ api/         xxxApi.ts — 서버 I/O만 담당
+├─ adapters/    BE 응답 → FE 모델 변환
+├─ assets/      이미지·폰트 등 정적 에셋
+├─ components/  PascalCase.tsx + 같은 이름의 .styles.ts (named export)
+├─ constants/   복수형 소문자 파일 (예: queryKeys.ts, routePaths.ts)
+├─ contexts/
+├─ hooks/       useXxx.ts
+├─ mocks/       MSW 핸들러, fixture, 목 db
+├─ pages/
+├─ router/      AppRouter.tsx
+├─ styles/
+├─ types/
+└─ utils/
+```
 
-### 상위 계층
+### import 순서
 
-* **app/** – 전역 설정(Providers, Router, 전역 스타일 등)
-* **pages/** – 라우팅 기준의 화면 단위(여러 feature의 조합)
-* **widgets/** – 두 개 이상의 feature/entity를 묶은 UI 블록(헤더, 사이드바 등)
-* **features/** – 사용자 가치 중심의 독립 기능(로그인, 댓글 작성 등)
-* **entities/** – 도메인 모델(예: User, Post, Mission)
-* **shared/** – 범용 컴포넌트, hooks, lib, utils 등 재사용 자원
-
-### 하위 계층(예시)
-
-각 slice 내부는 기술적 분리에 따라 다음 segment로 구성됩니다.
-
-* **api/** – HTTP 클라이언트(axios/fetch), schema-aware 요청 등
-* **config/** – 상수와 설정값
-* **model/** – 스토어, 검증 스키마, 비즈니스 로직, 타입/인터페이스
-* **lib/** – 목적이 명확한 내부 유틸(날짜·색상·텍스트 등 세분화)
-* **ui/** – 순수 UI 컴포넌트
-
-> 규칙: 상위 레이어가 하위 레이어에 의존하지 않게, import 경계를 명확히 유지합니다.
+1. 외부 패키지
+2. `@/` 별칭 경로
+3. 상대 경로
+4. 타입
+5. 스타일/에셋
 
 ---
 
@@ -129,34 +155,21 @@ npm run dev
 
 ```env
 # .env.development
-VITE_API_BASE_URL=http://localhost:3000
 VITE_USE_MOCK=true
+VITE_API_URL=
 
 # .env.production
-VITE_API_BASE_URL=https://api.example.com
 VITE_USE_MOCK=false
+VITE_API_URL=https://api.example.com
 ```
 
 * `VITE_` 접두사는 **Vite**에서 환경 변수를 노출하기 위해 필수입니다.
 * `VITE_USE_MOCK` – MSW(Mock Service Worker) 사용 여부.
-* `VITE_API_BASE_URL` – API 기본 엔드포인트.
+* `VITE_API_URL` – API 서버 주소. axios `baseURL`로 쓰이며, 비워 두면 같은 출처로 요청합니다.
 
 ### 2) 환경값 사용 가이드 (TypeScript)
 
-```ts
-const toBool = (v: unknown) => String(v) === 'true';
-
-export const config = {
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000',
-  useMock: toBool(import.meta.env.VITE_USE_MOCK),
-} as const;
-
-export const isDev = import.meta.env.DEV;
-export const isProd = import.meta.env.PROD;
-```
-
 * `import.meta.env.MODE` → `"development" | "production" | "test"`
-* 가독성 향상을 위해 `isDev`, `isProd` 헬퍼를 함께 제공합니다.
 
 ---
 

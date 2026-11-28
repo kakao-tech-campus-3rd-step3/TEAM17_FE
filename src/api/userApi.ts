@@ -17,7 +17,6 @@ export const updateUserProfile = async (
   currentMember: SessionUser
 ): Promise<UserProfile> => {
   try {
-
     const response = await axiosInstance.put(`/api/members/${userId}/mypage`, data, {
       params: { currentMember },
     });

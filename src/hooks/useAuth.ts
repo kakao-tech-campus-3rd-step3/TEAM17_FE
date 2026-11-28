@@ -3,7 +3,7 @@ import { AuthContext } from '@/contexts/AuthContext';
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { login, signup, logout, getUser } from '@/api/auth';
-import { QUERY_KEYS } from '@/utils/queryKeys';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 
 import type { LoginRequest, SignupRequest, User } from '@/types/AuthTypes';
 
