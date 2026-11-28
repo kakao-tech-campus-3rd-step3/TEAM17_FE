@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useLogin } from '@/hooks/useAuth';
+import { IS_MOCK } from '@/constants/env';
 
 import { useAuth } from '@/hooks/useAuth';
 import { useForm } from 'react-hook-form';
@@ -41,6 +42,7 @@ export default function LoginForm() {
 
   const [showPassword, setShowPassword] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
   const { login } = useAuth();
   const { mutate: loginMutate, isPending, isError } = useLogin();
 
@@ -56,6 +58,18 @@ export default function LoginForm() {
         alert('이메일/비밀번호를 확인해주세요.');
       },
     });
+  };
+
+  const onDemoLogin = () => {
+    loginMutate(
+      { email: '', password: '' },
+      {
+        onSuccess: (userData) => {
+          login(userData);
+          navigate(location.state?.from?.pathname ?? '/', { replace: true });
+        },
+      }
+    );
   };
 
   return (
@@ -97,17 +111,25 @@ export default function LoginForm() {
 
           <Line />
         </Inputfield>
-        <SocialButton type="button" $bgColor=" #E5E7EB" $color="#000">
-          <img src={google} alt="Google" />
-          Google 계정으로 로그인
-        </SocialButton>
+        {IS_MOCK ? (
+          <SubmitButton type="button" onClick={onDemoLogin} disabled={isPending}>
+            데모 계정으로 시작
+          </SubmitButton>
+        ) : (
+          <>
+            <SocialButton type="button" $bgColor=" #E5E7EB" $color="#000">
+              <img src={google} alt="Google" />
+              Google 계정으로 로그인
+            </SocialButton>
 
-        <KakaoLoginButton />
+            <KakaoLoginButton />
 
-        <SocialButton type="button" $bgColor="#03C75A" $color="#fff">
-          <img src={naver} alt="Naver" />
-          네이버 계정으로 로그인
-        </SocialButton>
+            <SocialButton type="button" $bgColor="#03C75A" $color="#fff">
+              <img src={naver} alt="Naver" />
+              네이버 계정으로 로그인
+            </SocialButton>
+          </>
+        )}
 
         <Comment>
           아직 계정이 없으신가요? <CommentLink to="/signup/profile">회원가입</CommentLink>
