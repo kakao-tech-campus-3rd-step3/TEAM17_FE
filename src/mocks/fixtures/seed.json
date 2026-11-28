@@ -1,0 +1,371 @@
+{
+  "categories": [
+    {
+      "id": 1,
+      "name": "베이킹"
+    },
+    {
+      "id": 2,
+      "name": "캠핑"
+    },
+    {
+      "id": 3,
+      "name": "러닝"
+    },
+    {
+      "id": 4,
+      "name": "독서"
+    },
+    {
+      "id": 5,
+      "name": "헬스"
+    },
+    {
+      "id": 6,
+      "name": "요리"
+    }
+  ],
+  "members": [
+    {
+      "userId": 1,
+      "email": "demo@example.com",
+      "name": "데모 계정",
+      "nickname": "데모 계정",
+      "provider": "EMAIL",
+      "profileImageUrl": "",
+      "role": "USER",
+      "birthDate": "2000-01-01",
+      "gender": "OTHER",
+      "hobby": "",
+      "bio": "",
+      "createdAt": "2025-01-01T00:00:00",
+      "updatedAt": "2025-01-01T00:00:00"
+    }
+  ],
+  "packs": [
+    {
+      "id": 1,
+      "name": "[임시] 캠핑 입문 A",
+      "description": "",
+      "categoryId": 2,
+      "categoryName": "캠핑",
+      "price": 195000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "텐트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000001",
+          "price": 120000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "침낭",
+          "linkUrl": "https://www.coupang.com/vp/products/0000002",
+          "price": 45000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "매트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000003",
+          "price": 30000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 2,
+          "hashtagName": "캠핑"
+        }
+      ],
+      "likeCount": 3,
+      "bookmarkCount": 2,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1
+    },
+    {
+      "id": 2,
+      "name": "[임시] 캠핑 입문 B",
+      "description": "",
+      "categoryId": 2,
+      "categoryName": "캠핑",
+      "price": 155000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "텐트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000004",
+          "price": 90000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "랜턴",
+          "linkUrl": "https://search.shopping.naver.com/vp/products/0000005",
+          "price": 25000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "의자",
+          "linkUrl": "https://www.11st.co.kr/vp/products/0000006",
+          "price": 40000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 2,
+          "hashtagName": "캠핑"
+        }
+      ],
+      "likeCount": 5,
+      "bookmarkCount": 1,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1
+    },
+    {
+      "id": 3,
+      "name": "[임시] 캠핑 입문 C",
+      "description": "",
+      "categoryId": 2,
+      "categoryName": "캠핑",
+      "price": 290000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "텐트",
+          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000007",
+          "price": 150000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "침낭",
+          "linkUrl": "https://www.coupang.com/vp/products/0000008",
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "버너",
+          "linkUrl": "https://smartstore.naver.com/vp/products/0000009",
+          "price": 60000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 2,
+          "hashtagName": "캠핑"
+        }
+      ],
+      "likeCount": 2,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1
+    },
+    {
+      "id": 4,
+      "name": "[임시] 캠핑 입문 D",
+      "description": "",
+      "categoryId": 2,
+      "categoryName": "캠핑",
+      "price": 250000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "텐트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000010",
+          "price": 200000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "테이블",
+          "linkUrl": "https://www.coupang.com/vp/products/0000011",
+          "price": 50000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 2,
+          "hashtagName": "캠핑"
+        }
+      ],
+      "likeCount": 1,
+      "bookmarkCount": 1,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1
+    },
+    {
+      "id": 5,
+      "name": "[임시] 러닝 입문 A",
+      "description": "",
+      "categoryId": 3,
+      "categoryName": "러닝",
+      "price": 90000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "러닝화",
+          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000012",
+          "price": 80000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "양말",
+          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000013",
+          "price": 10000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 3,
+          "hashtagName": "러닝"
+        }
+      ],
+      "likeCount": 4,
+      "bookmarkCount": 2,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1
+    },
+    {
+      "id": 6,
+      "name": "[임시] 러닝 입문 B",
+      "description": "",
+      "categoryId": 3,
+      "categoryName": "러닝",
+      "price": 180000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "러닝화",
+          "linkUrl": "https://www.musinsa.com/vp/products/0000014",
+          "price": 100000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "암밴드",
+          "linkUrl": "https://www.coupang.com/vp/products/0000015",
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 3,
+          "hashtagName": "러닝"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1
+    },
+    {
+      "id": 7,
+      "name": "[임시] 헬스 입문 A",
+      "description": "",
+      "categoryId": 5,
+      "categoryName": "헬스",
+      "price": 70000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "덤벨",
+          "linkUrl": "https://www.coupang.com/vp/products/0000016",
+          "price": 50000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "요가매트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000017",
+          "price": 20000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 5,
+          "hashtagName": "헬스"
+        }
+      ],
+      "likeCount": 2,
+      "bookmarkCount": 1,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1
+    }
+  ],
+  "packComments": [],
+  "feeds": [
+    {
+      "feedId": 1,
+      "memberId": 1,
+      "description": "[임시] 피드 1",
+      "imageUrl": [],
+      "feedType": "INFO",
+      "categoryId": 2,
+      "hashtags": [],
+      "likeCount": 0,
+      "commentCount": 0,
+      "bookmarkCount": 0,
+      "createdAt": "2025-01-01T00:00:00",
+      "packId": 2
+    },
+    {
+      "feedId": 2,
+      "memberId": 1,
+      "description": "[임시] 피드 2",
+      "imageUrl": [],
+      "feedType": "INFO",
+      "categoryId": 3,
+      "hashtags": [],
+      "likeCount": 0,
+      "commentCount": 0,
+      "bookmarkCount": 0,
+      "createdAt": "2025-01-01T00:00:00",
+      "packId": 5
+    },
+    {
+      "feedId": 3,
+      "memberId": 1,
+      "description": "[임시] 피드 3",
+      "imageUrl": [],
+      "feedType": "INFO",
+      "categoryId": 2,
+      "hashtags": [],
+      "likeCount": 0,
+      "commentCount": 0,
+      "bookmarkCount": 0,
+      "createdAt": "2025-01-01T00:00:00"
+    }
+  ],
+  "session": null,
+  "likes": {
+    "packIds": [],
+    "feedIds": []
+  },
+  "bookmarks": {
+    "packIds": [],
+    "feedIds": []
+  }
+}
