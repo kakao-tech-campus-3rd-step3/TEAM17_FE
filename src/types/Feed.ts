@@ -19,6 +19,7 @@ export interface FeedPost {
   isLiked: boolean;
   isBookmarked: boolean;
   createdAt: string;
+  packId?: number;
 }
 
 export interface PageableResponse {
@@ -55,9 +56,9 @@ export interface FeedResponse {
 export interface CreatePostRequest {
   description: string;
   imageUrl: string;
-  feedType: 'INFO' | 'REVIEW' | 'QUESTION' | 'TIP';
   categoryId: number;
-  productIds: number[];
+  hashtagNames: string[];
+  packId?: number;
 }
 
 export interface LikePostRequest {
