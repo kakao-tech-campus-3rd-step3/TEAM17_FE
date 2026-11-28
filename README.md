@@ -33,7 +33,7 @@ npm install
 npm run dev
 ```
 
-> 빌드: `npm run build` · 프리뷰: `npm run preview` · 테스트: `npm test` (Vitest)
+> 빌드: `npm run build` · 프리뷰: `npm run preview` · 테스트: `npm test` (Vitest, Node 22.12 이상 필요)
 
 ### 목 모드로 실행하기
 
@@ -49,6 +49,7 @@ npm run dev
 * API 응답은 MSW(Mock Service Worker)가 **임시 fixture 데이터**로 제공합니다. 실제 서비스 데이터가 아닙니다.
 * 목 서버의 상태는 브라우저 localStorage에 유지됩니다.
 * 로그인 페이지의 `데모 계정으로 시작` 버튼으로 로그인할 수 있습니다.
+* 목 모드를 끄면 `VITE_API_URL`이 실행 중인 백엔드를 가리켜야 합니다.
 
 ---
 
@@ -103,6 +104,7 @@ npm run dev
 src/
 ├─ api/         xxxApi.ts — 서버 I/O만 담당
 ├─ adapters/    BE 응답 → FE 모델 변환
+├─ assets/      이미지·폰트 등 정적 에셋
 ├─ components/  PascalCase.tsx + 같은 이름의 .styles.ts (named export)
 ├─ constants/   복수형 소문자 파일 (예: queryKeys.ts, routePaths.ts)
 ├─ contexts/
@@ -153,34 +155,21 @@ src/
 
 ```env
 # .env.development
-VITE_API_BASE_URL=http://localhost:3000
 VITE_USE_MOCK=true
+VITE_API_URL=
 
 # .env.production
-VITE_API_BASE_URL=https://api.example.com
 VITE_USE_MOCK=false
+VITE_API_URL=https://api.example.com
 ```
 
 * `VITE_` 접두사는 **Vite**에서 환경 변수를 노출하기 위해 필수입니다.
 * `VITE_USE_MOCK` – MSW(Mock Service Worker) 사용 여부.
-* `VITE_API_BASE_URL` – API 기본 엔드포인트.
+* `VITE_API_URL` – API 서버 주소. axios `baseURL`로 쓰이며, 비워 두면 같은 출처로 요청합니다.
 
 ### 2) 환경값 사용 가이드 (TypeScript)
 
-```ts
-const toBool = (v: unknown) => String(v) === 'true';
-
-export const config = {
-  apiBaseUrl: import.meta.env.VITE_API_BASE_URL ?? 'http://localhost:3000',
-  useMock: toBool(import.meta.env.VITE_USE_MOCK),
-} as const;
-
-export const isDev = import.meta.env.DEV;
-export const isProd = import.meta.env.PROD;
-```
-
 * `import.meta.env.MODE` → `"development" | "production" | "test"`
-* 가독성 향상을 위해 `isDev`, `isProd` 헬퍼를 함께 제공합니다.
 
 ---
 
