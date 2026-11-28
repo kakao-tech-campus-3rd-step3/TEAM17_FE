@@ -29,6 +29,8 @@ const pack = (id: number, total: number): StarterPack => ({
   commentCount: 0,
   authorNickname: 'a',
   memberId: 1,
+  isLiked: false,
+  isBookmarked: false,
 });
 
 describe('getPackTotal', () => {

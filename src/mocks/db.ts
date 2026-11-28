@@ -1,0 +1,64 @@
+import seed from './fixtures/seed.json';
+
+import type { RawStarterPack } from '@/adapters/starterPackAdapter';
+import type { FeedPost, Member } from '@/types/Feed';
+import type { PackCommentResponse } from '@/types/StarterPack';
+
+export type MockFeed = Pick<
+  FeedPost,
+  'feedId' | 'description' | 'feedType' | 'likeCount' | 'commentCount' | 'bookmarkCount'
+> & {
+  memberId: number;
+  imageUrl: string[];
+  categoryId: number;
+  hashtags: string[];
+  createdAt: string;
+  packId?: number;
+};
+
+export type StoredComment = PackCommentResponse & { packId: number };
+
+export type MockDb = {
+  categories: { id: number; name: string }[];
+  members: Member[];
+  packs: RawStarterPack[];
+  packComments: StoredComment[];
+  feeds: MockFeed[];
+  session: { memberId: number } | null;
+  likes: { packIds: number[]; feedIds: number[] };
+  bookmarks: { packIds: number[]; feedIds: number[] };
+};
+
+const STORAGE_KEY = 'jangbibbal-mock-db-v1';
+
+const fromSeed = (): MockDb => structuredClone(seed) as unknown as MockDb;
+
+let db: MockDb | null = null;
+
+const load = (): MockDb => {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored) {
+      const parsed = JSON.parse(stored) as MockDb;
+      if (Array.isArray(parsed.packs)) return parsed;
+    }
+  } catch {
+    // 저장소를 못 읽으면 seed로 시작한다.
+  }
+  return fromSeed();
+};
+
+export const getDb = (): MockDb => (db ??= load());
+
+export const saveDb = (): void => {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(getDb()));
+  } catch {
+    // 저장에 실패하면 메모리 상태만 쓴다.
+  }
+};
+
+export const resetDb = (): void => {
+  db = fromSeed();
+  saveDb();
+};

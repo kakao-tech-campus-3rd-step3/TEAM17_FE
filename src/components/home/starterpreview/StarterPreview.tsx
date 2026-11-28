@@ -25,9 +25,7 @@ const StarterPreview = () => {
 
   // 인기순으로 정렬된 스타터팩 3개 추출
   const popularPacks = useMemo<StarterPack[]>(() => {
-    if (!starterPack || typeof starterPack !== 'object') return [];
-    const allPacks: StarterPack[] = (Object.values(starterPack) as StarterPack[][]).flat();
-    return [...allPacks].sort((a, b) => b.likeCount - a.likeCount).slice(0, 3);
+    return [...starterPack].sort((a, b) => b.likeCount - a.likeCount).slice(0, 3);
   }, [starterPack]);
 
   const handleMoreClick = useCallback(() => {

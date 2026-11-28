@@ -17,7 +17,6 @@ import { QUERY_KEYS } from '@/utils/queryKeys';
 import { parseAxiosError, createUserFriendlyMessage } from '@/utils/errorHandling';
 import type {
   StarterPack,
-  StarterPackResponse,
   StarterPackRequest,
   LikeStarterPackResponse,
   BookmarkStarterPackResponse,
@@ -32,7 +31,7 @@ const PACK_COMMENT_DEFAULT_SIZE = 10;
 // 모든 스타터팩 목록 관리하는 훅
 export const useStarterPack = () => {
   const {
-    data: starterPack = {},
+    data: starterPack = [],
     isLoading: loading,
     error,
     refetch,
@@ -117,14 +116,10 @@ export const useStarterPackActions = () => {
       queryClient.setQueryData(QUERY_KEYS.starterPacks.detail(id), updatedPack);
       queryClient.setQueryData(
         QUERY_KEYS.starterPacks.list,
-        (old: StarterPackResponse | undefined) => {
+        (old: StarterPack[] | undefined) => {
           if (!old) return old;
 
-          const updated: StarterPackResponse = {};
-          for (const key in old) {
-            updated[key] = old[key].map((pack) => (pack.id === id ? updatedPack : pack));
-          }
-          return updated;
+          return old.map((pack) => (pack.id === id ? updatedPack : pack));
         }
       );
     },
@@ -234,7 +229,7 @@ export const useStarterPackLike = (id: number) => {
 
       queryClient.setQueryData(
         QUERY_KEYS.starterPacks.list,
-        (old: StarterPackResponse | undefined) => {
+        (old: StarterPack[] | undefined) => {
           if (!old) return old;
 
           const updatePack = (pack: StarterPack) => {
@@ -248,11 +243,7 @@ export const useStarterPackLike = (id: number) => {
               : pack;
           };
 
-          const updated: StarterPackResponse = {};
-          for (const key in old) {
-            updated[key] = old[key].map(updatePack);
-          }
-          return updated;
+          return old.map(updatePack);
         }
       );
 
@@ -273,7 +264,7 @@ export const useStarterPackLike = (id: number) => {
 
       queryClient.setQueryData(
         QUERY_KEYS.starterPacks.list,
-        (old: StarterPackResponse | undefined) => {
+        (old: StarterPack[] | undefined) => {
           if (!old) return old;
 
           const updatePack = (pack: StarterPack) =>
@@ -281,11 +272,7 @@ export const useStarterPackLike = (id: number) => {
               ? { ...pack, likeCount: result.likeCount, isLiked: result.isLiked }
               : pack;
 
-          const updated: StarterPackResponse = {};
-          for (const key in old) {
-            updated[key] = old[key].map(updatePack);
-          }
-          return updated;
+          return old.map(updatePack);
         }
       );
     },
@@ -344,7 +331,7 @@ export const useStarterPackBookmark = (id: number) => {
 
       queryClient.setQueryData(
         QUERY_KEYS.starterPacks.list,
-        (old: StarterPackResponse | undefined) => {
+        (old: StarterPack[] | undefined) => {
           if (!old) return old;
 
           const updatePack = (pack: StarterPack) => {
@@ -361,11 +348,7 @@ export const useStarterPackBookmark = (id: number) => {
               : pack;
           };
 
-          const updated: StarterPackResponse = {};
-          for (const key in old) {
-            updated[key] = old[key].map(updatePack);
-          }
-          return updated;
+          return old.map(updatePack);
         }
       );
 
@@ -386,7 +369,7 @@ export const useStarterPackBookmark = (id: number) => {
 
       queryClient.setQueryData(
         QUERY_KEYS.starterPacks.list,
-        (old: StarterPackResponse | undefined) => {
+        (old: StarterPack[] | undefined) => {
           if (!old) return old;
 
           const updatePack = (pack: StarterPack) =>
@@ -394,11 +377,7 @@ export const useStarterPackBookmark = (id: number) => {
               ? { ...pack, bookmarkCount: result.bookmarkCount, isBookmarked: result.isBookmarked }
               : pack;
 
-          const updated: StarterPackResponse = {};
-          for (const key in old) {
-            updated[key] = old[key].map(updatePack);
-          }
-          return updated;
+          return old.map(updatePack);
         }
       );
 

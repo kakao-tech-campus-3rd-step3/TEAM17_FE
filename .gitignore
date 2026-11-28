@@ -26,6 +26,7 @@ dist-ssr
 .env
 .env.local
 .env.*
+!.env.example
 
 # Local HTTPS certificates
 cert/

@@ -77,27 +77,7 @@ const StarterPackData = () => {
     navigate('/pack-writing');
   };
 
-  const allStarterPacks = useMemo(() => {
-    if (!starterPackResponse || Object.keys(starterPackResponse).length === 0) return [];
-
-    const packs: StarterPack[] = [];
-    const categoryKeys = Object.keys(starterPackResponse);
-
-    categoryKeys.forEach((categoryKey) => {
-      const categoryPacks = starterPackResponse[categoryKey];
-      // categoryPacks가 배열인지 확인
-      if (!Array.isArray(categoryPacks)) return;
-
-      categoryPacks.forEach((pack) => {
-        const mappedCategoryName = CATEGORY_MAPPING[categoryKey] || categoryKey;
-        packs.push({
-          ...pack,
-          categoryName: pack.categoryName || mappedCategoryName,
-        });
-      });
-    });
-    return packs;
-  }, [starterPackResponse]);
+  const allStarterPacks = starterPackResponse;
 
   const filteredPacks = useMemo(() => {
     return allStarterPacks.filter((pack: StarterPack) => matchCategory(pack, active));
