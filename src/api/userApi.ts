@@ -1,6 +1,5 @@
 import axiosInstance from '@/api/axiosInstance';
 import type { UserProfile, SessionUser } from '@/types/User';
-import { ensureCsrfToken } from '@/utils/csrf';
 
 export const fetchUserProfile = async (userId: number): Promise<UserProfile> => {
   try {
@@ -18,7 +17,6 @@ export const updateUserProfile = async (
   currentMember: SessionUser
 ): Promise<UserProfile> => {
   try {
-    await ensureCsrfToken();
 
     const response = await axiosInstance.put(`/api/members/${userId}/mypage`, data, {
       params: { currentMember },
