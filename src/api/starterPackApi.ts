@@ -58,12 +58,12 @@ export const fetchStarterPackById = async (id: number): Promise<StarterPack> => 
 // 스타터팩 생성
 export const createStarterPack = async (data: StarterPackRequest): Promise<StarterPack> => {
   try {
-    const response = await axiosInstance.post<StarterPack>('/api/starterPack/packs', data, {
+    const response = await axiosInstance.post<RawStarterPack>('/api/starterPack/packs', data, {
       headers: {
         'Content-Type': 'application/json',
       },
     });
-    return response.data;
+    return toStarterPack(response.data);
   } catch (error) {
     console.error('Failed to create starter pack:', error);
     throw error;
@@ -76,12 +76,12 @@ export const updateStarterPack = async (
   data: Partial<StarterPackRequest>
 ): Promise<StarterPack> => {
   try {
-    const response = await axiosInstance.patch<StarterPack>(`/api/starterPack/packs/${id}`, data, {
+    const response = await axiosInstance.patch<RawStarterPack>(`/api/starterPack/packs/${id}`, data, {
       headers: {
         'Content-Type': 'application/json',
       },
     });
-    return response.data;
+    return toStarterPack(response.data);
   } catch (error) {
     console.error(`Failed to update starter pack ${id}:`, error);
     throw error;

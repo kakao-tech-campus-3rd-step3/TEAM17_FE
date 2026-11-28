@@ -7,9 +7,9 @@ import { server } from '@/mocks/server';
 let csrfRequests = 0;
 let seenTokens: Array<string | null> = [];
 
-const record = (request: Request) => {
+const record = (request: Request, body: object = {}) => {
   seenTokens.push(request.headers.get('X-XSRF-TOKEN'));
-  return HttpResponse.json({});
+  return HttpResponse.json(body);
 };
 
 beforeAll(() => {
@@ -24,7 +24,7 @@ beforeEach(() => {
       return new HttpResponse(null, { headers: { 'X-XSRF-TOKEN': MOCK_CSRF_TOKEN } });
     }),
     http.post('*/api/starterPack/packs/:id/like', ({ request }) => record(request)),
-    http.patch('*/api/starterPack/packs/:id', ({ request }) => record(request)),
+    http.patch('*/api/starterPack/packs/:id', ({ request }) => record(request, { items: [] })),
     http.get('*/api/starterPack/packs', () => HttpResponse.json({ packs: [] }))
   );
   // 토큰 캐시가 빈 새 모듈로 시작한다.
