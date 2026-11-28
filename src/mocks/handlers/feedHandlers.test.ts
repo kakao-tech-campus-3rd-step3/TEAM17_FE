@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 
 import { fetchFeedById, fetchFeeds, toggleFeedLike } from '@/api/feedApi';
 import axiosInstance from '@/api/axiosInstance';
@@ -7,13 +7,11 @@ import { server } from '../server';
 import { MOCK_CSRF_TOKEN } from './utils';
 
 beforeAll(() => {
-  vi.stubGlobal('document', { cookie: '' });
   server.listen({ onUnhandledRequest: 'error' });
 });
 beforeEach(() => resetDb());
 afterAll(() => {
   server.close();
-  vi.unstubAllGlobals();
 });
 
 describe('피드 핸들러', () => {

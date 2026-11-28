@@ -11,15 +11,15 @@ import { server } from '../server';
 import { MOCK_CSRF_TOKEN } from './utils';
 
 beforeAll(() => {
-  // axios 요청 인터셉터가 document.cookie를 읽는다.
-  vi.stubGlobal('document', { cookie: '' });
   server.listen({ onUnhandledRequest: 'error' });
 });
 beforeEach(() => resetDb());
-afterEach(() => server.resetHandlers());
+afterEach(() => {
+  server.resetHandlers();
+  vi.restoreAllMocks();
+});
 afterAll(() => {
   server.close();
-  vi.unstubAllGlobals();
 });
 
 describe('팩 핸들러', () => {

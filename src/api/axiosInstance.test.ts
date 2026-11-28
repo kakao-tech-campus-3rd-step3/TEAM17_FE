@@ -13,7 +13,6 @@ const record = (request: Request) => {
 };
 
 beforeAll(() => {
-  vi.stubGlobal('document', { cookie: '' });
   server.listen({ onUnhandledRequest: 'error' });
 });
 beforeEach(() => {
@@ -31,10 +30,12 @@ beforeEach(() => {
   // 토큰 캐시가 빈 새 모듈로 시작한다.
   vi.resetModules();
 });
-afterEach(() => server.resetHandlers());
+afterEach(() => {
+  server.resetHandlers();
+  vi.restoreAllMocks();
+});
 afterAll(() => {
   server.close();
-  vi.unstubAllGlobals();
 });
 
 describe('요청 인터셉터의 CSRF 처리', () => {
@@ -94,6 +95,5 @@ describe('요청 인터셉터의 CSRF 처리', () => {
     await toggleStarterPackLike(1);
 
     expect(csrfRequests).toBe(1);
-    vi.restoreAllMocks();
   });
 });
