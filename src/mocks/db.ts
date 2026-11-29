@@ -30,6 +30,7 @@ export type MockDb = {
 };
 
 const STORAGE_KEY = 'jangbibbal-mock-db-v1';
+export const SEED_VERSION = 2;
 
 const fromSeed = (): MockDb => structuredClone(seed) as unknown as MockDb;
 
@@ -39,8 +40,8 @@ const load = (): MockDb => {
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
-      const parsed = JSON.parse(stored) as MockDb;
-      if (Array.isArray(parsed.packs)) return parsed;
+      const parsed = JSON.parse(stored) as { version?: number; db?: MockDb };
+      if (parsed.version === SEED_VERSION && Array.isArray(parsed.db?.packs)) return parsed.db;
     }
   } catch {
     // 저장소를 못 읽으면 seed로 시작한다.
@@ -52,7 +53,7 @@ export const getDb = (): MockDb => (db ??= load());
 
 export const saveDb = (): void => {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(getDb()));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: SEED_VERSION, db: getDb() }));
   } catch {
     // 저장에 실패하면 메모리 상태만 쓴다.
   }
