@@ -44,10 +44,10 @@ export const List = styled.ul`
 `;
 
 // 이름·구매처 | 가격 | ↗ 세 칸. 가격이나 링크가 없어도 칸 자리는 그대로다.
-// 이름이 여러 줄이 되어도 구매처 태그·가격·↗는 이름의 첫 줄에 맞추므로 모두 위에서부터 놓는다.
-// 데스크톱은 ↗ 높이(40px)가 첫 줄 띠이고, 위아래 15.5px를 더해 한 줄 품목이 시안의 72px(밑줄 포함)다.
-// 모바일은 가격·↗의 위를 이름 첫 줄의 위에 맞춘다. 이름이 한 줄이면 이름·태그 묶음이 시안처럼 64px
-// 가운데에 오고, 그보다 길면 위아래 8px를 두고 늘어난다.
+// 데스크톱은 이름이 여러 줄이 되어도 구매처 태그·가격·↗를 이름의 첫 줄에 맞추므로 모두 위에서부터 놓는다.
+// ↗ 높이(40px)가 첫 줄 띠이고, 위아래 15.5px를 더해 한 줄 품목이 시안의 72px(밑줄 포함)다.
+// 모바일은 시안처럼 가격·↗를 이름·태그 묶음의 가운데에 맞춘다. 한 줄 품목은 64px이고, 이름이 길면
+// 위아래 8px를 두고 늘어난다.
 export const Item = styled.li`
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto 44px;
@@ -57,7 +57,7 @@ export const Item = styled.li`
   border-bottom: 1px solid #f1e4d9;
 
   ${MOBILE} {
-    align-content: center;
+    align-items: center;
     gap: 12px;
     min-height: 64px;
     padding-block: 8px;
@@ -118,7 +118,7 @@ export const StoreTag = styled.span`
   }
 `;
 
-// 데스크톱은 첫 줄 띠(40px) 가운데에 둔다. 모바일은 이름과 글자 크기가 같아 위만 맞추면 첫 줄과 같은 줄이다.
+// 데스크톱은 첫 줄 띠(40px) 가운데에 둔다.
 export const ItemPrice = styled.span`
   margin-top: calc((40px - 1lh) / 2);
   font-size: 18px;
