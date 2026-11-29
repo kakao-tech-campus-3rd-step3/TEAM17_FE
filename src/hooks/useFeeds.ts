@@ -60,6 +60,8 @@ export const useFeeds = (
     totalPages: feedResponse?.totalPages || 0,
     hasNext: !feedResponse?.last,
     hasPrevious: !feedResponse?.first,
+    // 응답을 받았는지(빈 목록 포함). 다시 받기에 실패해도 받아 둔 응답은 남는다.
+    loaded: feedResponse !== undefined,
     loading,
     error: error
       ? createUserFriendlyMessage(parseAxiosError(error), '피드 목록을 불러오는데 실패했습니다.')
