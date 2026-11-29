@@ -1,28 +1,16 @@
-import React from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
-import { useAuth } from '@/hooks/useAuth';
+import { Outlet } from 'react-router-dom';
 
-import Header from '@/components/common/Header';
-import { LayoutStyle } from '@/components/common/Layout.styles';
 import Footer from '@/components/common/Footer';
+import Header from '@/components/common/Header';
 
-const Layout: React.FC = () => {
-  const { isLogin, logout } = useAuth();
-  const navigate = useNavigate();
+import { LayoutStyle } from '@/components/common/Layout.styles';
 
+export default function Layout() {
   return (
     <LayoutStyle>
-      <Header
-        isAuthenticated={isLogin} 
-        onLogoutClick={logout} 
-        onProfileClick={() => navigate('/mypage')}
-        onLoginClick={() => navigate('/login')}
-        onSignUpClick={() => navigate('/signup/profile')}
-      />
+      <Header />
       <Outlet />
       <Footer />
     </LayoutStyle>
   );
-};
-
-export default Layout;
+}
