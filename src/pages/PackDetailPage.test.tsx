@@ -76,6 +76,22 @@ describe('PackDetailPage', () => {
     expect(screen.getByText('2026년 10월 가격')).toBeInTheDocument();
   });
 
+  test('처음 받기가 오프라인으로 멈춰 있으면 빈 화면 대신 로딩을 보인다', async () => {
+    onlineManager.setOnline(false);
+    onTestFinished(() => onlineManager.setOnline(true));
+    const { container } = renderDetail('/starterpack/3');
+
+    // 멈춘 요청은 isLoading이 false다. 받은 팩이 없으니 로딩을 둔다.
+    await act(async () => {});
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+
+    act(() => onlineManager.setOnline(true));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 C' })
+    ).toBeInTheDocument();
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull();
+  });
+
   test('구성품: 가격이 없는 품목은 빈칸, 구매처 태그와 새 창 링크', async () => {
     renderDetail('/starterpack/3');
 
