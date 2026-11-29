@@ -1,0 +1,51 @@
+// @vitest-environment jsdom
+import { screen, within } from '@testing-library/react';
+import { describe, expect, test } from 'vitest';
+
+import { toStarterPack } from '@/adapters/starterPackAdapter';
+import HobbyPackRows from '@/components/home/HobbyPackRows';
+import seed from '@/mocks/fixtures/seed.json';
+import { renderWithProviders } from '@/test/renderWithProviders';
+
+const packs = seed.packs.map((pack) => toStarterPack(pack));
+
+// 카드 제목 칸만 "[임시] …" 글자를 직접 갖는다.
+const cardTitles = (section: HTMLElement) =>
+  within(section)
+    .getAllByText(/^\[임시\]/)
+    .map((title) => title.textContent);
+
+describe('HobbyPackRows', () => {
+  test('팩이 있는 취미만 GNB 순서로, 캠핑은 저장 수가 많은 순으로 4개', () => {
+    // 거꾸로 넘겨서 저장 수가 같은 B(id 2)와 D(id 4)의 순서를 입력 순서가 아니라 id가 정하게 한다.
+    renderWithProviders(<HobbyPackRows packs={[...packs].reverse()} reviewCounts={new Map()} />);
+
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      '캠핑 입문 팩',
+      '러닝 입문 팩',
+      '헬스 입문 팩',
+    ]);
+    expect(screen.queryByRole('heading', { name: '베이킹 입문 팩' })).toBeNull();
+
+    const camping = screen.getByRole('region', { name: '캠핑 입문 팩' });
+    expect(cardTitles(camping)).toEqual([
+      '[임시] 캠핑 A',
+      '[임시] 캠핑 B',
+      '[임시] 캠핑 D',
+      '[임시] 캠핑 C',
+    ]);
+    expect(within(camping).getByRole('link', { name: '전체보기' })).toHaveAttribute(
+      'href',
+      '/starterpack?category=camping'
+    );
+  });
+
+  test('카드에 그 팩의 후기 수를 넘긴다', () => {
+    renderWithProviders(<HobbyPackRows packs={packs} reviewCounts={new Map([[2, 1]])} />);
+
+    const camping = screen.getByRole('region', { name: '캠핑 입문 팩' });
+    const cardB = within(camping).getByText('[임시] 캠핑 B').closest('a');
+    expect(cardB?.textContent).toContain('후기 1개');
+    expect(camping.textContent?.match(/후기/g)).toHaveLength(1);
+  });
+});
