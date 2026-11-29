@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 
 import ErrorUI from '@/components/common/ErrorUI';
 import Skeleton from '@/components/common/Skeleton';
+import PackComments from '@/components/packdetail/PackComments';
 import PackItems from '@/components/packdetail/PackItems';
 import PackReviews from '@/components/packdetail/PackReviews';
 import PackTop from '@/components/packdetail/PackTop';
@@ -19,6 +20,7 @@ import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 // 다시 받기에 실패해도 받아 둔 팩은 남으므로, 보여 줄 팩이 없을 때만 오류 화면을 낸다.
 // 팩 내용은 팩 id를 key로 묶는다. 받아 둔 다른 팩으로 바로 넘어가도(상세 → 상세) 팩별 훅과 상태가 새로
 // 시작해서, 앞 팩에 보낸 저장·좋아요 요청의 응답이 새 팩에 들어가거나 복사 표시가 넘어오지 않는다.
+// 댓글 입력과 열린 답글 칸도 팩마다 새로 시작한다.
 // 가격 사다리에 쓰는 팩 전체는 받는 중이거나 받지 못하면 빈 배열이라 사다리만 빠지고 나머지는 그대로다.
 // 후기에 쓰는 피드도 같아서, 받는 중이거나 받지 못하면 후기 섹션만 빠진다.
 export default function PackDetailPage() {
@@ -62,6 +64,7 @@ export default function PackDetailPage() {
             <PackItems pack={pack} />
             <PriceLadder pack={pack} packs={packs} />
             <PackReviews reviews={getLinkedReviews(feeds, pack.id)} />
+            <PackComments packId={pack.id} />
           </Fragment>
         )
       )}

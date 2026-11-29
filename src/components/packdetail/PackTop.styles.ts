@@ -1,6 +1,7 @@
 import styled from 'styled-components';
 
 import { tokens } from '@/styles/tokens';
+import { visuallyHidden } from '@/styles/visuallyHidden';
 
 const MOBILE = '@media (max-width: 768px)';
 // 두 단이 한 단이 되는 폭. 한 단에서도 글자 크기는 데스크톱 값이고 사진만 4:3이 된다(시안의 900px 규칙).
@@ -221,13 +222,6 @@ export const SaveButton = styled(Button)`
   color: #fff;
 `;
 
-// 화면에는 보이지 않고 화면 읽기에만 읽힌다.
 export const LiveMessage = styled.p`
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  ${visuallyHidden}
 `;
