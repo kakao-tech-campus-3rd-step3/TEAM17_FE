@@ -6,6 +6,7 @@ import { tokens } from '@/styles/tokens';
 const MOBILE = '@media (max-width: 768px)';
 
 // 데스크톱은 한 줄(로고·취미 메뉴·오른쪽). 모바일은 첫 줄 로고·오른쪽, 둘째 줄 취미 메뉴(order로 옮긴다).
+// 줄 높이·줄바꿈은 시안의 기본값으로, GlobalStyle의 body 값(line-height 1.5)을 덮는다.
 export const Bar = styled.header`
   display: flex;
   align-items: center;
@@ -14,8 +15,10 @@ export const Bar = styled.header`
   padding: 0 40px;
   font-size: 15px;
   font-weight: 600;
+  line-height: normal;
   color: ${tokens.palette.ink};
   white-space: nowrap;
+  word-break: keep-all;
 
   ${MOBILE} {
     flex-wrap: wrap;
