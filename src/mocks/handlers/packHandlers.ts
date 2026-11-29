@@ -112,4 +112,17 @@ export const packHandlers = [
 
     return HttpResponse.json(toCommentResponse(comment, memberId));
   }),
+
+  http.post('*/api/starterPack/comments/:commentId/like', ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
+    if (getSessionMemberId() === null) return unauthorized();
+    const comment = getDb().packComments.find((c) => c.id === Number(params.commentId));
+    if (!comment) return notFound();
+
+    comment.isLiked = !comment.isLiked;
+    comment.likeCount = Math.max(0, comment.likeCount + (comment.isLiked ? 1 : -1));
+    saveDb();
+    return HttpResponse.json({ likeCount: comment.likeCount, isLiked: comment.isLiked });
+  }),
 ];

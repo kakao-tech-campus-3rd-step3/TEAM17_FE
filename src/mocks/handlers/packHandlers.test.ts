@@ -2,9 +2,11 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi 
 
 import axiosInstance from '@/api/axiosInstance';
 import {
+  createPackComment,
   fetchStarterPack,
   fetchStarterPackById,
   fetchStarterPackByCategory,
+  togglePackCommentLike,
 } from '@/api/starterPackApi';
 import { getDb, resetDb } from '../db';
 import { server } from '../server';
@@ -60,6 +62,17 @@ describe('팩 핸들러', () => {
     expect(await fetchStarterPackById(3)).toMatchObject({
       createdAt: '2026-10-01T08:00:00',
       updatedAt: '2026-10-28T21:10:00',
+    });
+  });
+
+  test('댓글 좋아요는 로그인해야 하고 누를 때마다 뒤집힌다', async () => {
+    getDb().session = { memberId: 1 };
+    const comment = await createPackComment(1, '첫 댓글');
+    expect(await togglePackCommentLike(comment.id)).toEqual({ likeCount: 1, isLiked: true });
+    expect(await togglePackCommentLike(comment.id)).toEqual({ likeCount: 0, isLiked: false });
+    getDb().session = null;
+    await expect(togglePackCommentLike(comment.id)).rejects.toMatchObject({
+      response: { status: 401 },
     });
   });
 
