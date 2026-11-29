@@ -51,6 +51,8 @@ export const Logo = styled(Link)`
   }
 `;
 
+// 모바일 취미 줄은 가로로 스크롤하고 스크롤바를 숨긴다. scrollbar-width를 모르는 사파리(18.2 전)는
+// ::-webkit-scrollbar로 숨긴다.
 export const Menu = styled.nav`
   display: flex;
   gap: 22px;
@@ -63,6 +65,10 @@ export const Menu = styled.nav`
     overflow-x: auto;
     scrollbar-width: none;
     border-bottom: 1px solid #f0e2d6;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 `;
 
