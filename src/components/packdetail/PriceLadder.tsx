@@ -11,6 +11,7 @@ import { getStoreCount } from '@/utils/store';
 
 import type { StarterPack } from '@/types/StarterPack';
 
+import { Section, Title } from '@/components/packdetail/PackItems.styles';
 import {
   Bar,
   BarFill,
@@ -24,8 +25,6 @@ import {
   RowMeta,
   RowName,
   RowText,
-  Section,
-  Title,
   Total,
 } from '@/components/packdetail/PriceLadder.styles';
 

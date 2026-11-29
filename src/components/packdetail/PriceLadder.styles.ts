@@ -6,15 +6,8 @@ import { tokens } from '@/styles/tokens';
 
 const MOBILE = '@media (max-width: 768px)';
 
-// 모양은 확정 시안 compare-options-v2의 A(가격 사다리). 섹션 위 여백은 pack-detail-v4c의 72px(모바일 48px).
-export const Section = styled.section`
-  margin-top: 72px;
-
-  ${MOBILE} {
-    margin-top: 48px;
-  }
-`;
-
+// 모양은 확정 시안 compare-options-v2의 A(가격 사다리). 섹션 틀과 제목은 다른 상세 섹션과 같은
+// pack-detail-v4c 규칙이라 PackItems.styles의 Section·Title을 쓴다.
 // 제목이 좁은 폭에서 줄을 바꿔도 "합계순으로 전체 보기" 알약은 한 줄로 오른쪽에 남는다.
 export const Head = styled.div`
   display: flex;
@@ -22,17 +15,6 @@ export const Head = styled.div`
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 18px;
-`;
-
-export const Title = styled.h2`
-  margin: 0;
-  font-size: 28px;
-  font-weight: 900;
-  letter-spacing: -0.02em;
-
-  ${MOBILE} {
-    font-size: 21px;
-  }
 `;
 
 export const MoreLink = styled(Link)`
