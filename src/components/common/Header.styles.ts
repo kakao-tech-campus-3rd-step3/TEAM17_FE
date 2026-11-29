@@ -29,6 +29,8 @@ export const Bar = styled.header`
   }
 `;
 
+// 휴대폰에서는 링크 칸이 화면 왼쪽 위 끝에 붙어 있으므로 포커스 테두리를 칸 안쪽으로 들여 잘리지 않게 하고,
+// 들인 테두리가 글자에 겹치지 않게 오른쪽에 4px를 둔다(오른쪽 칸은 margin-left: auto라 자리가 그대로다).
 export const Logo = styled(Link)`
   display: flex;
   align-items: center;
@@ -46,8 +48,9 @@ export const Logo = styled(Link)`
 
   ${MOBILE} {
     height: 56px;
-    padding-left: 16px;
+    padding: 0 4px 0 16px;
     font-size: 19px;
+    outline-offset: -2px;
   }
 `;
 
