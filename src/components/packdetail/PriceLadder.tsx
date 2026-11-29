@@ -48,7 +48,7 @@ export default function PriceLadder({ pack, packs }: { pack: StarterPack; packs:
         <Title id={titleId}>다른 {hobby.name} 팩과 비교</Title>
         <MoreLink to={buildListPath(hobby)}>합계순으로 전체 보기</MoreLink>
       </Head>
-      <List>
+      <List role="list">
         {getLadderRows(sortByTotal(hobbyPacks, 'asc'), pack.id).map((row) => {
           const rowTotal = getPackTotal(row);
           const diff = rowTotal - total;

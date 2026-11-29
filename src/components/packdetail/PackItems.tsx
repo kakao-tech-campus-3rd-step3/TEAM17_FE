@@ -33,7 +33,7 @@ export default function PackItems({ pack }: { pack: StarterPack }) {
         <Title id={titleId}>구성품</Title>
         {basis && <Basis>{basis}</Basis>}
       </Head>
-      <List>
+      <List role="list">
         {pack.items.map((item, index) => {
           const href = toSafeExternalUrl(item.linkUrl);
           const store = getStoreName(item.linkUrl);
