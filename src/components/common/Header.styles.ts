@@ -6,13 +6,14 @@ import { tokens } from '@/styles/tokens';
 const MOBILE = '@media (max-width: 768px)';
 
 // 데스크톱은 한 줄(로고·취미 메뉴·오른쪽). 모바일은 첫 줄 로고·오른쪽, 둘째 줄 취미 메뉴(order로 옮긴다).
+// 내용은 화면들과 같은 1360px 틀(좌우 40px) 안에 두고, 넓은 화면에서는 남는 폭을 좌우 여백으로 쓴다.
 // 줄 높이·줄바꿈은 시안의 기본값으로, GlobalStyle의 body 값(line-height 1.5)을 덮는다.
 export const Bar = styled.header`
   display: flex;
   align-items: center;
   gap: 28px;
   height: 76px;
-  padding: 0 40px;
+  padding: 0 max(40px, calc((100% - 1360px) / 2 + 40px));
   font-size: 15px;
   font-weight: 600;
   line-height: normal;
