@@ -94,11 +94,27 @@ describe('HobbyPackListPage', () => {
     const { container } = renderList('/starterpack?category=camping&cond=oneStore&cond=hasReview');
 
     expect(await findMeta('팩 0개')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '내 조합 올리기' })).toHaveAttribute(
-      'href',
-      '/pack-writing'
-    );
+    const write = screen.getByRole('link', { name: '내 조합 올리기' });
+    expect(write).toHaveAttribute('href', '/pack-writing');
+    // 빈 상태에는 설명 문구 없이 버튼만 있다.
+    expect(write.parentElement?.textContent).toBe('내 조합 올리기');
     expect(container.querySelector('a[href^="/starterpack/"]')).toBeNull();
+  });
+
+  test('조건을 끄면 그 조건만 주소에서 빠지고 정렬은 남는다', async () => {
+    renderList('/starterpack?category=camping&cond=oneStore&sort=desc', <LocationProbe />);
+    await findMeta('팩 2개 · 19만원부터');
+
+    fireEvent.click(screen.getByRole('button', { name: '한 곳에서 다 사기' }));
+    expect(await findMeta('팩 6개 · 15만원부터')).toBeInTheDocument();
+    expect(screen.getByTestId('location').textContent).toBe(
+      '/starterpack?category=camping&sort=desc|'
+    );
+    expect(cardTitles()).toEqual([...CAMPING_ASC].reverse());
+    expect(screen.getByRole('button', { name: '한 곳에서 다 사기' })).toHaveAttribute(
+      'aria-pressed',
+      'false'
+    );
   });
 
   test('팩이 없는 취미', async () => {
