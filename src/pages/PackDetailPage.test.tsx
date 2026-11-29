@@ -272,10 +272,10 @@ describe('PackDetailPage', () => {
     expect(
       await screen.findByRole('heading', { level: 2, name: '다른 캠핑 팩과 비교' })
     ).toBeInTheDocument();
-    expect(screen.getAllByRole('heading', { level: 2 }).map((title) => title.textContent)).toEqual([
-      '구성품',
-      '다른 캠핑 팩과 비교',
-    ]);
+    // 사다리 아래에 후기·댓글 제목이 더 올 수 있어서 두 제목의 순서만 본다.
+    const order = ['구성품', '다른 캠핑 팩과 비교'];
+    const titles = screen.getAllByRole('heading', { level: 2 }).map((title) => title.textContent);
+    expect(titles.filter((title) => order.includes(title ?? ''))).toEqual(order);
   });
 
   test('사다리에서 다른 팩을 누르면 그 팩을 맨 위부터 보이고 사다리도 그 팩 기준이 된다', async () => {

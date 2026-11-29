@@ -4,11 +4,14 @@ import { useParams } from 'react-router-dom';
 import ErrorUI from '@/components/common/ErrorUI';
 import Skeleton from '@/components/common/Skeleton';
 import PackItems from '@/components/packdetail/PackItems';
+import PackReviews from '@/components/packdetail/PackReviews';
 import PackTop from '@/components/packdetail/PackTop';
 import PriceLadder from '@/components/packdetail/PriceLadder';
 import { getHobbyById } from '@/constants/categories';
+import { useFeeds } from '@/hooks/useFeeds';
 import { useStarterPack, useStarterPackById } from '@/hooks/useStarterPacks';
 import ErrorPage from '@/pages/404Page';
+import { getLinkedReviews } from '@/utils/packReviews';
 
 import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 
@@ -17,11 +20,13 @@ import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 // 팩 내용은 팩 id를 key로 묶는다. 받아 둔 다른 팩으로 바로 넘어가도(상세 → 상세) 팩별 훅과 상태가 새로
 // 시작해서, 앞 팩에 보낸 저장·좋아요 요청의 응답이 새 팩에 들어가거나 복사 표시가 넘어오지 않는다.
 // 가격 사다리에 쓰는 팩 전체는 받는 중이거나 받지 못하면 빈 배열이라 사다리만 빠지고 나머지는 그대로다.
+// 후기에 쓰는 피드도 같아서, 받는 중이거나 받지 못하면 후기 섹션만 빠진다.
 export default function PackDetailPage() {
   const id = Number(useParams().id);
   const isPackId = Number.isInteger(id) && id > 0;
   const { starterPack: pack, loading, error, refresh } = useStarterPackById(isPackId ? id : 0);
   const { starterPack: packs } = useStarterPack();
+  const { feeds } = useFeeds();
 
   // 사다리의 줄처럼 화면 아래에서 다른 팩으로 넘어가도 새 팩을 맨 위부터 보인다. 그리기 전에 옮겨서
   // 새 팩이 앞 팩의 스크롤 위치에 한 번 그려졌다가 뛰지 않게 한다.
@@ -56,6 +61,7 @@ export default function PackDetailPage() {
             <PackTop pack={pack} />
             <PackItems pack={pack} />
             <PriceLadder pack={pack} packs={packs} />
+            <PackReviews reviews={getLinkedReviews(feeds, pack.id)} />
           </Fragment>
         )
       )}
