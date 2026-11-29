@@ -265,4 +265,33 @@ describe('PackDetailPage', () => {
       'Failed to fetch starter pack 3:',
     ]);
   });
+
+  test('구성품 아래에 가격 사다리', async () => {
+    renderDetail('/starterpack/3');
+
+    expect(
+      await screen.findByRole('heading', { level: 2, name: '다른 캠핑 팩과 비교' })
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('heading', { level: 2 }).map((title) => title.textContent)).toEqual([
+      '구성품',
+      '다른 캠핑 팩과 비교',
+    ]);
+  });
+
+  test('사다리에서 다른 팩을 누르면 그 팩을 맨 위부터 보이고 사다리도 그 팩 기준이 된다', async () => {
+    renderDetail('/starterpack/1');
+    const row = await screen.findByRole('link', { name: /캠핑 E/ });
+    document.documentElement.scrollTop = 1200;
+
+    fireEvent.click(row);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 E' })
+    ).toBeInTheDocument();
+    expect(document.documentElement.scrollTop).toBe(0);
+
+    const ladder = within(await screen.findByRole('region', { name: '다른 캠핑 팩과 비교' }));
+    expect(ladder.getAllByText(/^\[임시\]/).map((name) => name.textContent)).toEqual(
+      ['A', 'D', 'C', 'E', 'F'].map((name) => `[임시] 캠핑 ${name}`)
+    );
+  });
 });
