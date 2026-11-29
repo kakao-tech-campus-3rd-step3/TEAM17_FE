@@ -89,6 +89,14 @@ describe('sortByTotal', () => {
     expect(sortByTotal([a, b, c], 'desc')).toEqual([a, c, b]);
   });
 
+  test('합계가 같으면 asc·desc 모두 id 오름차순이다', () => {
+    const p3 = makePack({ id: 3, price: 100 });
+    const p1 = makePack({ id: 1, price: 100 });
+    const p2 = makePack({ id: 2, price: 200 });
+    expect(sortByTotal([p3, p2, p1], 'asc').map((p) => p.id)).toEqual([1, 3, 2]);
+    expect(sortByTotal([p3, p2, p1], 'desc').map((p) => p.id)).toEqual([2, 1, 3]);
+  });
+
   test('입력 배열의 순서는 바꾸지 않는다', () => {
     const input = [a, b, c];
     sortByTotal(input, 'asc');

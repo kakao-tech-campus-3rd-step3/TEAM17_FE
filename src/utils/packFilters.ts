@@ -32,7 +32,9 @@ export const filterPacks = (
     )
   );
 
+// 합계가 같으면 asc·desc 모두 id 오름차순
 export const sortByTotal = (packs: StarterPack[], order: 'asc' | 'desc'): StarterPack[] =>
-  [...packs].sort((a, b) =>
-    order === 'asc' ? getPackTotal(a) - getPackTotal(b) : getPackTotal(b) - getPackTotal(a)
-  );
+  [...packs].sort((a, b) => {
+    const diff = getPackTotal(a) - getPackTotal(b);
+    return (order === 'asc' ? diff : -diff) || a.id - b.id;
+  });
