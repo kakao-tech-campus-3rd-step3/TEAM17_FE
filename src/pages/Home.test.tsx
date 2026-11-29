@@ -1,20 +1,36 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitForElementToBeRemoved } from '@testing-library/react';
+import { onlineManager } from '@tanstack/react-query';
+import { act, fireEvent, screen, waitForElementToBeRemoved } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, test, vi } from 'vitest';
 
+import { useStarterPack } from '@/hooks/useStarterPacks';
 import { pageOf } from '@/mocks/handlers/utils';
 import { server } from '@/mocks/server';
 import Home from '@/pages/Home';
 import { setupMockServer } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
+import type { ReactNode } from 'react';
+
 setupMockServer();
 
-const renderLoadedHome = async () => {
-  const { container } = renderWithProviders(<Home />, { route: '/' });
+const renderLoadedHome = async (extra?: ReactNode) => {
+  const { container } = renderWithProviders(
+    <>
+      <Home />
+      {extra}
+    </>,
+    { route: '/' }
+  );
   await waitForElementToBeRemoved(() => container.querySelector('[aria-busy="true"]'));
 };
+
+// 같은 팩 목록 쿼리를 보는 테스트용 관찰자. 다시 받기에 실패한 상태가 화면까지 왔는지 알려 준다.
+function PackErrorProbe() {
+  const { error } = useStarterPack();
+  return error ? <output data-testid="packs-error" /> : null;
+}
 
 describe('Home', () => {
   test('섹션이 정해진 순서로 나온다', async () => {
@@ -51,5 +67,20 @@ describe('Home', () => {
     server.resetHandlers();
     fireEvent.click(screen.getByRole('button', { name: '다시 시도' }));
     expect(await screen.findByRole('heading', { name: '취미 둘러보기' })).toBeInTheDocument();
+  });
+
+  test('다시 불러오기에 실패해도 불러온 섹션은 그대로 둔다', async () => {
+    // fetchStarterPack이 실패를 console.error로 남긴다.
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    await renderLoadedHome(<PackErrorProbe />);
+
+    server.use(http.get('*/api/starterPack/packs', () => HttpResponse.json({}, { status: 500 })));
+    // 팩 목록은 창 포커스로는 다시 받지 않으므로(refetchOnWindowFocus: false) 재연결로 다시 받게 한다.
+    act(() => onlineManager.setOnline(false));
+    act(() => onlineManager.setOnline(true));
+    expect(await screen.findByTestId('packs-error')).toBeInTheDocument();
+
+    expect(screen.getByRole('heading', { level: 2, name: '캠핑 입문 팩' })).toBeInTheDocument();
+    expect(screen.queryByText('오류가 발생했습니다')).toBeNull();
   });
 });
