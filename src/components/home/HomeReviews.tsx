@@ -46,7 +46,7 @@ export default function HomeReviews({
       <SectionHead>
         <SectionTitle id={titleId}>이 조합으로 시작한 사람들</SectionTitle>
       </SectionHead>
-      <Cards>
+      <Cards role="list">
         {cards.map(({ review, pack }) => {
           const hobbyName = getHobbyById(review.category.categoryId)?.name;
           const packHobby = getHobbyById(pack.categoryId);
