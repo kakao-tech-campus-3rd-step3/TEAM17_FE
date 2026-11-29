@@ -23,14 +23,14 @@ afterAll(() => {
 });
 
 describe('팩 핸들러', () => {
-  test('팩 7개가 오고 isLiked가 boolean이다', async () => {
+  test('팩 9개가 오고 isLiked가 boolean이다', async () => {
     const packs = await fetchStarterPack();
-    expect(packs).toHaveLength(7);
+    expect(packs).toHaveLength(9);
     expect(packs.every((pack) => typeof pack.isLiked === 'boolean')).toBe(true);
   });
 
-  test('카테고리 2(캠핑)는 팩 4개다', async () => {
-    expect(await fetchStarterPackByCategory(2)).toHaveLength(4);
+  test('카테고리 2(캠핑)는 팩 6개다', async () => {
+    expect(await fetchStarterPackByCategory(2)).toHaveLength(6);
   });
 
   test('없는 id로 상세를 부르면 404다', async () => {
@@ -54,6 +54,13 @@ describe('팩 핸들러', () => {
 
     expect(data).toMatchObject({ isLiked: true, likeCount: before + 1 });
     expect(await fetchStarterPackById(1)).toMatchObject({ isLiked: true, likeCount: before + 1 });
+  });
+
+  test('팩에 작성일·수정일이 있다', async () => {
+    expect(await fetchStarterPackById(3)).toMatchObject({
+      createdAt: '2026-10-01T08:00:00',
+      updatedAt: '2026-10-28T21:10:00',
+    });
   });
 
   test('CSRF 토큰 없이 쓰기 요청을 보내면 세션 검사보다 먼저 403이다', async () => {
