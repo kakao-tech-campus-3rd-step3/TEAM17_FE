@@ -1,15 +1,17 @@
 // @vitest-environment jsdom
-import { useMutationState } from '@tanstack/react-query';
-import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { onlineManager, useMutationState } from '@tanstack/react-query';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, test, vi } from 'vitest';
 
 import { createPackComment } from '@/api/starterPackApi';
 import PackComments from '@/components/packdetail/PackComments';
+import { usePackComments } from '@/hooks/useStarterPacks';
 import { server } from '@/mocks/server';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
+import type { ReactNode } from 'react';
 import type { AuthContextType } from '@/types/auth';
 
 // 테스트마다 목 DB를 seed로 되돌린다(resetDb). seed의 팩에는 댓글이 없다.
@@ -21,13 +23,25 @@ function MutationStatus() {
   return <output data-testid="mutation">{statuses.join(',')}</output>;
 }
 
-const renderComments = (auth?: Partial<AuthContextType>) =>
+// 같은 댓글 쿼리를 보는 관찰자. 불러오기에 실패한 상태가 화면까지 왔는지 알려 준다.
+function CommentsErrorProbe() {
+  const { error } = usePackComments(1);
+  return error ? <output data-testid="comments-error" /> : null;
+}
+
+const renderComments = (auth?: Partial<AuthContextType>, extra?: ReactNode) =>
   renderWithProviders(
     <>
       <PackComments packId={1} />
       <MutationStatus />
+      {extra}
     </>,
     { route: '/starterpack/1', path: '/starterpack/:id', auth }
+  );
+
+const failCommentsRequest = () =>
+  server.use(
+    http.get('*/api/starterPack/:packId/comments', () => HttpResponse.json({}, { status: 500 }))
   );
 
 describe('PackComments', () => {
@@ -115,6 +129,42 @@ describe('PackComments', () => {
     expect(screen.getByRole('heading', { level: 2, name: '댓글 0' })).toBeInTheDocument();
     expect(consoleError.mock.calls.map(([message]) => message)).toEqual([
       'Failed to create comment for pack 1:',
+    ]);
+  });
+
+  test('처음 불러오는 중이거나 처음 불러오기에 실패하면 그리지 않는다', async () => {
+    // fetchPackComments는 실패를 console.error로 남긴다.
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    failCommentsRequest();
+    renderComments(undefined, <CommentsErrorProbe />);
+
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(await screen.findByTestId('comments-error')).toBeInTheDocument();
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(consoleError.mock.calls.map(([message]) => message)).toEqual([
+      'Failed to fetch comments for pack 1:',
+    ]);
+  });
+
+  test('다시 불러오기에 실패해도 댓글 영역과 쓰던 글을 그대로 둔다', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    renderComments(undefined, <CommentsErrorProbe />);
+    const input = await screen.findByRole('textbox', { name: '댓글' });
+    fireEvent.change(input, { target: { value: '쓰는 중' } });
+
+    failCommentsRequest();
+    // 댓글 목록을 재연결로 다시 받게 한다.
+    act(() => onlineManager.setOnline(false));
+    act(() => onlineManager.setOnline(true));
+    expect(await screen.findByTestId('comments-error')).toBeInTheDocument();
+
+    // 댓글이 0개여도 받아 둔 목록이 있으므로 영역이 남고, 입력칸은 다시 만들어지지 않아 쓰던 글이 그대로다.
+    expect(screen.getByRole('region', { name: '댓글 0' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: '댓글' })).toBe(input);
+    expect(input).toHaveValue('쓰는 중');
+    expect(consoleError.mock.calls.map(([message]) => message)).toEqual([
+      'Failed to fetch comments for pack 1:',
     ]);
   });
 });
