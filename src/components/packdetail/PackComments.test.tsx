@@ -2,7 +2,7 @@
 import { onlineManager, useMutationState } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
 import { createPackComment } from '@/api/starterPackApi';
 import PackComments from '@/components/packdetail/PackComments';
@@ -145,6 +145,22 @@ describe('PackComments', () => {
     expect(consoleError.mock.calls.map(([message]) => message)).toEqual([
       'Failed to fetch comments for pack 1:',
     ]);
+  });
+
+  test('처음 불러오기가 오프라인으로 멈춰 있으면 그리지 않고, 받은 뒤에 그린다', async () => {
+    signInMock();
+    await createPackComment(1, '첫 댓글');
+    onlineManager.setOnline(false);
+    onTestFinished(() => onlineManager.setOnline(true));
+    renderComments();
+
+    // 요청이 멈춰 있는 동안에는 받은 것이 없으므로 "댓글 0"을 그리지 않는다.
+    await act(async () => {});
+    expect(screen.queryByRole('heading')).toBeNull();
+
+    act(() => onlineManager.setOnline(true));
+    expect(await screen.findByRole('heading', { level: 2, name: '댓글 1' })).toBeInTheDocument();
+    expect(screen.getByText('첫 댓글')).toBeInTheDocument();
   });
 
   test('다시 불러오기에 실패해도 댓글 영역과 쓰던 글을 그대로 둔다', async () => {

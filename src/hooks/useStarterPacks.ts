@@ -494,6 +494,8 @@ export const usePackComments = (
   return {
     comments,
     totalCount: commentsResponse?.totalElements || 0,
+    // 응답을 받았는지(빈 목록 포함). 다시 받기에 실패해도 받아 둔 응답은 남는다.
+    loaded: commentsResponse !== undefined,
     loading,
     error: error
       ? createUserFriendlyMessage(parseAxiosError(error), '댓글을 불러오는데 실패했습니다.')
