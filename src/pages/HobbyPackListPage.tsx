@@ -72,8 +72,9 @@ export default function HobbyPackListPage() {
           <HobbyChip hobby={hobby} size={46} />
           {hobby.name}
         </Title>
+        {/* 조건·정렬을 바꿔도 그대로 남는 요소라서, 바뀐 팩 수를 화면 읽기에 알린다 */}
         {ready && (
-          <Meta>
+          <Meta role="status">
             팩 <b>{visible.length}</b>개{minTotal !== null && ` · ${formatStartingPrice(minTotal)}`}
           </Meta>
         )}

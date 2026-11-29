@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { onlineManager } from '@tanstack/react-query';
-import { act, fireEvent, screen } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { useNavigate } from 'react-router-dom';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
@@ -80,6 +80,16 @@ describe('HobbyPackListPage', () => {
       'aria-pressed',
       'true'
     );
+  });
+
+  test('팩 수 줄은 조건을 바꿔도 같은 요소에서 바뀌어 화면 읽기에 알린다', async () => {
+    renderList('/starterpack');
+    const status = await screen.findByRole('status');
+    expect(status).toHaveTextContent('팩 6개 · 15만원부터');
+
+    fireEvent.click(screen.getByRole('button', { name: '한 곳에서 다 사기' }));
+    await waitFor(() => expect(status).toHaveTextContent('팩 2개 · 19만원부터'));
+    expect(screen.getByRole('status')).toBe(status);
   });
 
   test('후기 있는 팩', async () => {
