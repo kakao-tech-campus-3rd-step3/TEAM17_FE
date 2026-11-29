@@ -2,11 +2,12 @@
 import { onlineManager, useIsMutating, useQueryClient } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { Link } from 'react-router-dom';
+import { Link, Route, Routes } from 'react-router-dom';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
 import axiosInstance from '@/api/axiosInstance';
 import { createPackComment } from '@/api/starterPackApi';
+import Layout from '@/components/common/Layout';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 import { useStarterPackById } from '@/hooks/useStarterPacks';
 import { getDb } from '@/mocks/db';
@@ -312,7 +313,15 @@ describe('PackDetailPage', () => {
   });
 
   test('사다리에서 다른 팩을 누르면 그 팩을 맨 위부터 보이고 사다리도 그 팩 기준이 된다', async () => {
-    renderDetail('/starterpack/1');
+    // 다른 화면으로 갈 때 스크롤을 맨 위로 되돌리는 것은 Layout이다. 앱처럼 Layout 안에 그린다.
+    renderWithProviders(
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/starterpack/:id" element={<PackDetailPage />} />
+        </Route>
+      </Routes>,
+      { route: '/starterpack/1' }
+    );
     const row = await screen.findByRole('link', { name: /캠핑 E/ });
     document.documentElement.scrollTop = 1200;
 

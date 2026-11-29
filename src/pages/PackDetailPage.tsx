@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect } from 'react';
+import { Fragment } from 'react';
 import { useParams } from 'react-router-dom';
 
 import ErrorUI from '@/components/common/ErrorUI';
@@ -29,12 +29,6 @@ export default function PackDetailPage() {
   const { starterPack: pack, loading, error, refresh } = useStarterPackById(id ?? 0);
   const { starterPack: packs } = useStarterPack();
   const { feeds } = useFeeds();
-
-  // 사다리의 줄처럼 화면 아래에서 다른 팩으로 넘어가도 새 팩을 맨 위부터 보인다. 그리기 전에 옮겨서
-  // 새 팩이 앞 팩의 스크롤 위치에 한 번 그려졌다가 뛰지 않게 한다.
-  useLayoutEffect(() => {
-    document.documentElement.scrollTop = 0;
-  }, [id]);
 
   if (id === null) return <ErrorPage />;
 
