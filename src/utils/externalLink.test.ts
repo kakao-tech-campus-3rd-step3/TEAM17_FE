@@ -9,6 +9,8 @@ describe('toSafeExternalUrl', () => {
     ['ftp://a.com/x', null],
     ['coupang.com/x', null],
     ['', null],
+    [null, null],
+    [undefined, null],
     ['  https://a.com/x  ', 'https://a.com/x'],
     ['https:example.com', 'https://example.com/'],
     ['http://a.com/x?y=1', 'http://a.com/x?y=1'],
