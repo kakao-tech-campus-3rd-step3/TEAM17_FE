@@ -20,8 +20,8 @@ import ErrorPage from '@/pages/404Page';
 export const AppRouter = () => (
   <Routes>
     <Route element={<Layout />}>
+      <Route path={ROUTE_PATHS.home} element={<Home />} />
       <Route element={<LegacyPageContainer />}>
-        <Route path={ROUTE_PATHS.home} element={<Home />} />
         <Route path={ROUTE_PATHS.signupProfile} element={<SignupProfile />} />
         <Route path={ROUTE_PATHS.signupAccount} element={<SignupAccount />} />
         <Route path={ROUTE_PATHS.login} element={<Login />} />
