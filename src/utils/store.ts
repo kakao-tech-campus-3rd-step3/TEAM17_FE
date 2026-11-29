@@ -1,17 +1,14 @@
 import { STORE_DOMAINS } from '@/constants/stores';
 
+import { toSafeExternalUrl } from './externalLink';
+
 import type { StarterPack, StarterPackItem } from '@/types/StarterPack';
 
-export const getStoreName = (url: string): string | null => {
-  let parsed: URL;
-  try {
-    parsed = new URL(url);
-  } catch {
-    return null;
-  }
-  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return null;
+export const getStoreName = (url: string | null | undefined): string | null => {
+  const safeUrl = toSafeExternalUrl(url);
+  if (!safeUrl) return null;
 
-  const host = parsed.hostname.toLowerCase();
+  const host = new URL(safeUrl).hostname.toLowerCase();
   const domain = Object.keys(STORE_DOMAINS).find((d) => host === d || host.endsWith(`.${d}`));
   return domain ? STORE_DOMAINS[domain] : host.replace(/^www\./, '');
 };

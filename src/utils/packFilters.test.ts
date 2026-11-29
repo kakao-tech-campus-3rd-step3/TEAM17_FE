@@ -31,6 +31,13 @@ const withLinks = (...linkUrls: string[]) =>
 
 describe('matchesCondition', () => {
   test('oneStore는 구매처가 1곳일 때만 true다', () => {
+    expect(
+      matchesCondition(
+        withLinks('\u00A0https://www.coupang.com/a', 'https://www.coupang.com/b'),
+        'oneStore',
+        0
+      )
+    ).toBe(true);
     expect(matchesCondition(withLinks('https://www.coupang.com/a'), 'oneStore', 0)).toBe(true);
     expect(matchesCondition(withLinks('nope', 'ftp://x.com'), 'oneStore', 0)).toBe(false);
     expect(matchesCondition(withLinks('https://www.coupang.com/a', 'nope'), 'oneStore', 0)).toBe(

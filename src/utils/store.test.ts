@@ -12,12 +12,23 @@ describe('getStoreName', () => {
     ['https://naver.me/abc', '네이버'],
     ['https://www.example-shop.kr/item/1', 'example-shop.kr'],
     ['https://notcoupang.com/x', 'notcoupang.com'],
+    ['\u00A0https://www.coupang.com/x', '쿠팡'],
+    ['\u3000https://smartstore.naver.com/x', '네이버'],
     ['not a url', null],
     ['javascript:alert(1)', null],
     ['ftp://coupang.com/x', null],
   ])('getStoreName(%s) → %s', (url, name) => {
     expect(getStoreName(url)).toBe(name);
   });
+});
+
+test('링크가 null이면 null이고 구매처 수에서 빠진다', () => {
+  expect(getStoreName(null)).toBeNull();
+  const items = [
+    { name: 'x', linkUrl: null as unknown as string },
+    { name: 'y', linkUrl: 'https://www.coupang.com/a' },
+  ];
+  expect(getStoreCount({ items })).toBe(1);
 });
 
 describe('getStoreNames / getStoreCount', () => {
