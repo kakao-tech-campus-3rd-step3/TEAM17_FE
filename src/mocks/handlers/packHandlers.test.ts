@@ -93,6 +93,8 @@ describe('팩 핸들러', () => {
     expect(await togglePackCommentLike(comment.id)).toEqual({ likeCount: 1, isLiked: true });
     expect(await togglePackCommentLike(comment.id)).toEqual({ likeCount: 0, isLiked: false });
     getDb().session = null;
+    // togglePackCommentLike는 실패를 console.error로 남긴다. 예상한 401이라 출력하지 않는다.
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     await expect(togglePackCommentLike(comment.id)).rejects.toMatchObject({
       response: { status: 401 },
     });
