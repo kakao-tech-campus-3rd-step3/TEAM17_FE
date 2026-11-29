@@ -268,15 +268,18 @@ describe('PackDetailPage', () => {
     ]);
   });
 
-  test.each(['1.5', '-1'])('팩 id가 %s처럼 양의 정수가 아니면 요청하지 않고 404 화면', (id) => {
-    const get = vi.spyOn(axiosInstance, 'get');
-    renderDetail(`/starterpack/${id}`);
+  test.each(['1.5', '-1', '01', '1e0', '%201'])(
+    '팩 id가 %s처럼 0으로 시작하지 않는 양의 정수가 아니면 요청하지 않고 404 화면',
+    (id) => {
+      const get = vi.spyOn(axiosInstance, 'get');
+      renderDetail(`/starterpack/${id}`);
 
-    expect(screen.getByRole('heading', { level: 1, name: '404 Error!!!' })).toBeInTheDocument();
-    // 팩 하나를 받는 요청(/packs/{id})만 본다. 화면이 팩 목록을 받는 것과는 상관없다.
-    const urls = get.mock.calls.map(([url]) => url);
-    expect(urls.filter((url) => url.startsWith('/api/starterPack/packs/'))).toEqual([]);
-  });
+      expect(screen.getByRole('heading', { level: 1, name: '404 Error!!!' })).toBeInTheDocument();
+      // 팩 하나를 받는 요청(/packs/{id})만 본다. 화면이 팩 목록을 받는 것과는 상관없다.
+      const urls = get.mock.calls.map(([url]) => url);
+      expect(urls.filter((url) => url.startsWith('/api/starterPack/packs/'))).toEqual([]);
+    }
+  );
 
   test('다시 불러오기에 실패해도 불러온 팩은 그대로 둔다', async () => {
     const consoleError = spyConsoleError();

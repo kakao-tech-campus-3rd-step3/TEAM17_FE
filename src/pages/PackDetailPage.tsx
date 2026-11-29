@@ -12,11 +12,12 @@ import { getHobbyById } from '@/constants/categories';
 import { useFeeds } from '@/hooks/useFeeds';
 import { useStarterPack, useStarterPackById } from '@/hooks/useStarterPacks';
 import ErrorPage from '@/pages/404Page';
+import { parsePackId } from '@/utils/packId';
 import { getLinkedReviews } from '@/utils/packReviews';
 
 import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 
-// id가 양의 정수가 아니면 없는 팩이다. 0을 넘겨 요청을 끄고 404 화면을 낸다(GNB도 같은 규칙이다).
+// 주소의 id가 팩 id가 아니면(parsePackId) 없는 팩이다. 0을 넘겨 요청을 끄고 404 화면을 낸다(GNB도 같은 규칙이다).
 // 다시 받기에 실패해도 받아 둔 팩은 남으므로, 보여 줄 팩이 없을 때만 오류 화면을 낸다.
 // 팩 내용은 팩 id를 key로 묶는다. 받아 둔 다른 팩으로 바로 넘어가도(상세 → 상세) 팩별 훅과 상태가 새로
 // 시작해서, 앞 팩에 보낸 저장·좋아요 요청의 응답이 새 팩에 들어가거나 복사 표시가 넘어오지 않는다.
@@ -24,9 +25,8 @@ import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 // 가격 사다리에 쓰는 팩 전체는 받는 중이거나 받지 못하면 빈 배열이라 사다리만 빠지고 나머지는 그대로다.
 // 후기에 쓰는 피드도 같아서, 받는 중이거나 받지 못하면 후기 섹션만 빠진다.
 export default function PackDetailPage() {
-  const id = Number(useParams().id);
-  const isPackId = Number.isInteger(id) && id > 0;
-  const { starterPack: pack, loading, error, refresh } = useStarterPackById(isPackId ? id : 0);
+  const id = parsePackId(useParams().id);
+  const { starterPack: pack, loading, error, refresh } = useStarterPackById(id ?? 0);
   const { starterPack: packs } = useStarterPack();
   const { feeds } = useFeeds();
 
@@ -36,7 +36,7 @@ export default function PackDetailPage() {
     document.documentElement.scrollTop = 0;
   }, [id]);
 
-  if (!isPackId) return <ErrorPage />;
+  if (id === null) return <ErrorPage />;
 
   const hobbyName = pack && getHobbyById(pack.categoryId)?.name;
 
