@@ -2,7 +2,7 @@
 import { onlineManager } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitForElementToBeRemoved } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
 import { useStarterPack } from '@/hooks/useStarterPacks';
 import { pageOf } from '@/mocks/handlers/utils';
@@ -52,6 +52,21 @@ describe('Home', () => {
 
     expect(screen.getByRole('heading', { level: 2, name: '캠핑 입문 팩' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '이 조합으로 시작한 사람들' })).toBeNull();
+  });
+
+  test('처음 받기가 오프라인으로 멈춰 있으면 가격 없는 칸 대신 로딩을 보인다', async () => {
+    onlineManager.setOnline(false);
+    onTestFinished(() => onlineManager.setOnline(true));
+    const { container } = renderWithProviders(<Home />, { route: '/' });
+
+    // 멈춘 요청은 isLoading이 false다. 받은 팩이 없으니 섹션을 그리지 않는다.
+    await act(async () => {});
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(screen.queryByRole('heading', { name: '취미 둘러보기' })).toBeNull();
+
+    act(() => onlineManager.setOnline(true));
+    expect(await screen.findByRole('heading', { name: '캠핑 입문 팩' })).toBeInTheDocument();
+    expect(container.querySelector('[aria-busy="true"]')).toBeNull();
   });
 
   test('팩 목록을 못 받으면 히어로는 두고, 다시 시도로 다시 받는다', async () => {
