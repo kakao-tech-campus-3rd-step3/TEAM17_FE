@@ -31,8 +31,8 @@ import {
 import defaultProfile from '@/assets/defaultProfile.png';
 
 // 댓글 목록을 받은 뒤에만 그린다. 첫 요청이 진행 중이거나 실패했거나 멈춰 있으면(오프라인) 받은 것이 없으므로
-// 그리지 않는다. "댓글 0"이 먼저 보였다가 바뀌지 않게 하려는 것이다. 한 번 그린 뒤에는 다시 받기에
-// 실패해도(댓글이 0개여도) 받아 둔 목록으로 남긴다. 섹션이 빠지면 쓰던 글도 함께 사라지기 때문이다.
+// 그리지 않는다. "댓글 0"이 먼저 보였다가 바뀌지 않게 하려는 것이다. 다시 받기에 실패해도 받아 둔 목록은
+// 남으므로(loaded) 섹션도 그대로 남는다(댓글이 0개여도). 섹션이 빠지면 쓰던 글도 함께 사라지기 때문이다.
 // 훅이 준 트리(댓글 아래 replies)를 그대로 그리고, 답글은 한 단계 들여서 "답글" 버튼 없이 같은 줄 모양으로
 // 그린다. 답글 입력칸은 한 번에 하나만 열린다.
 // 등록·답글·좋아요는 로그아웃이면 로그인으로 간다(useRequireLogin). 프로필 사진은 닉네임이 바로 옆에
@@ -44,11 +44,8 @@ export default function PackComments({ packId }: { packId: number }) {
   const { addComment, loading: sending } = usePackCommentActions(packId);
   const { toggleLike } = usePackCommentLike(packId);
   const [replyTo, setReplyTo] = useState<number | null>(null);
-  const [shown, setShown] = useState(false);
 
-  // 처음 받은 렌더에서 기억한다(렌더 중 setState라 그리기 전에 바로 다시 렌더된다).
-  if (!shown && loaded) setShown(true);
-  if (!shown) return null;
+  if (!loaded) return null;
 
   const line = (comment: Comment, replyButton?: ReactNode) => (
     <Line>
