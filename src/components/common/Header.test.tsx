@@ -2,6 +2,7 @@
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, test, vi } from 'vitest';
 
+import axiosInstance from '@/api/axiosInstance';
 import Header from '@/components/common/Header';
 import { DEMO_AUTH, setupMockServer } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
@@ -39,6 +40,14 @@ describe('Header', () => {
     await waitFor(() =>
       expect(screen.getByRole('link', { name: '러닝' })).toHaveAttribute('aria-current', 'page')
     );
+  });
+
+  test.each(['1.5', '-1'])('팩 id가 %s처럼 양의 정수가 아니면 팩을 요청하지 않는다', (id) => {
+    const get = vi.spyOn(axiosInstance, 'get');
+    renderWithProviders(<Header />, { path: '/starterpack/:id', route: `/starterpack/${id}` });
+
+    expect(get).not.toHaveBeenCalled();
+    expect(screen.queryByRole('link', { current: 'page' })).toBeNull();
   });
 
   test('확인 중이면 오른쪽이 비고, 로그아웃이면 로그인 링크', () => {
