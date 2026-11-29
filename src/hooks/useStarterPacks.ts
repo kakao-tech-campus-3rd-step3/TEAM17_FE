@@ -211,7 +211,11 @@ export const useStarterPackLike = (id: number) => {
   const toggleLikeMutation = useMutation({
     mutationFn: () => toggleStarterPackLike(id),
     onMutate: async () => {
-      await queryClient.cancelQueries({ queryKey: QUERY_KEYS.starterPacks.detail(id) });
+      // 이 팩 쿼리만 멈춘다. 키 앞부분이 같은 댓글 쿼리(detail(id) 아래)까지 멈추면 첫 불러오기가 버려진다.
+      await queryClient.cancelQueries({
+        queryKey: QUERY_KEYS.starterPacks.detail(id),
+        exact: true,
+      });
 
       const previousPack = queryClient.getQueryData(QUERY_KEYS.starterPacks.detail(id));
 
@@ -302,7 +306,11 @@ export const useStarterPackBookmark = (id: number) => {
   const toggleBookmarkMutation = useMutation({
     mutationFn: () => toggleStarterPackBookmark(id),
     onMutate: async () => {
-      await queryClient.cancelQueries({ queryKey: QUERY_KEYS.starterPacks.detail(id) });
+      // 이 팩 쿼리만 멈춘다. 키 앞부분이 같은 댓글 쿼리(detail(id) 아래)까지 멈추면 첫 불러오기가 버려진다.
+      await queryClient.cancelQueries({
+        queryKey: QUERY_KEYS.starterPacks.detail(id),
+        exact: true,
+      });
 
       const previousPack = queryClient.getQueryData(QUERY_KEYS.starterPacks.detail(id));
 

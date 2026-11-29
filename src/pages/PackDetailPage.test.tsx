@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
 import axiosInstance from '@/api/axiosInstance';
+import { createPackComment } from '@/api/starterPackApi';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 import { useStarterPackById } from '@/hooks/useStarterPacks';
 import { getDb } from '@/mocks/db';
@@ -148,6 +149,35 @@ describe('PackDetailPage', () => {
     expect(screen.getByRole('button', { name: '저장' })).toHaveAttribute('aria-pressed', 'false');
     expect(getDb().likes.packIds).toEqual([1]);
   });
+
+  test.each(['저장', '좋아요'])(
+    '댓글을 처음 불러오는 중에 %s 버튼을 눌러도 댓글이 나온다',
+    async (name) => {
+      signInMock();
+      await createPackComment(1, '첫 댓글');
+      let release!: () => void;
+      const gate = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      onTestFinished(() => release());
+      // 문을 열 때까지 댓글 요청을 붙잡는다. 돌려주는 것이 없으면 원래 목 핸들러가 이어서 처리한다.
+      server.use(
+        http.get('*/api/starterPack/:packId/comments', async () => {
+          await gate;
+        })
+      );
+      renderDetail('/starterpack/1', DEMO_AUTH, <MutatingCount />);
+
+      // 댓글 요청이 붙잡혀 있는 동안 누른다. 누르면 낙관적 갱신이 이 팩의 쿼리를 멈추는데,
+      // 댓글 쿼리까지 멈추면 응답이 버려지고 다시 받지 않아서 댓글이 나오지 않는다.
+      fireEvent.click(await screen.findByRole('button', { name }));
+      release();
+
+      expect(await screen.findByRole('heading', { level: 2, name: '댓글 1' })).toBeInTheDocument();
+      expect(screen.getByText('첫 댓글').closest('li')).not.toBeNull();
+      await waitFor(() => expect(screen.getByTestId('mutating')).toHaveTextContent('0'));
+    }
+  );
 
   test('저장 요청 중에 다른 팩으로 가도 응답은 원래 팩에만 들어간다', async () => {
     signInMock();
