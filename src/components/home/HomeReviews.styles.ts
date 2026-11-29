@@ -48,18 +48,22 @@ export const Tag = styled.span`
   white-space: nowrap;
 `;
 
+// 사용자가 쓴 글이다. 홈의 keep-all은 띄어쓰기 없는 긴 글(ㅋㅋㅋ…, 주소)에서 줄을 바꾸지 않아
+// 카드 밖으로 넘치므로, 넘칠 때만 아무 데서나 줄을 바꾼다.
 export const Quote = styled.p`
   margin: 0;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.6;
   color: ${tokens.palette.ink};
+  overflow-wrap: anywhere;
 `;
 
 export const Who = styled.div`
   margin-top: 14px;
   font-size: 13px;
   color: ${tokens.palette.brown};
+  overflow-wrap: anywhere;
 `;
 
 export const PackPill = styled(Link)`
