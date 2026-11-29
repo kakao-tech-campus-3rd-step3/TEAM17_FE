@@ -107,6 +107,7 @@ export const SortButton = styled.button`
 
 // 모바일은 한 줄 가로 스크롤이고 화면 끝까지 닿는다. 스크롤 칸은 바깥으로 나간 포커스 테두리를
 // 자르므로 위아래 4px를 칸 안에 두고 바깥 여백을 그만큼 줄인다. 알약 자리는 시안(16px, 20px)과 같다.
+// 스크롤바는 숨긴다. scrollbar-width를 모르는 사파리(18.2 전)는 ::-webkit-scrollbar로 숨긴다.
 export const Conditions = styled.div`
   display: flex;
   flex-wrap: wrap;
@@ -119,6 +120,10 @@ export const Conditions = styled.div`
     padding: 4px 16px;
     overflow-x: auto;
     scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
   }
 `;
 
