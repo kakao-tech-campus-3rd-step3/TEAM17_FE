@@ -1,0 +1,47 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { render } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { ThemeProvider } from 'styled-components';
+
+import { AuthContext } from '@/contexts/AuthContext';
+import { theme } from '@/styles/theme';
+import LocationProbe from '@/test/LocationProbe';
+
+import type { RenderResult } from '@testing-library/react';
+import type { ReactElement } from 'react';
+import type { AuthContextType } from '@/types/auth';
+
+// path를 주면 ui는 그 경로에만 그려지고, 다른 주소로 가면 LocationProbe가 그 주소를 보인다.
+export function renderWithProviders(
+  ui: ReactElement,
+  { route, path, auth }: { route?: string; path?: string; auth?: Partial<AuthContextType> } = {}
+): RenderResult {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const authValue: AuthContextType = {
+    user: null,
+    isLogin: false,
+    loading: false,
+    login() {},
+    logout() {},
+    ...auth,
+  };
+
+  return render(
+    <ThemeProvider theme={theme}>
+      <QueryClientProvider client={queryClient}>
+        <AuthContext.Provider value={authValue}>
+          {/* future 값은 main.tsx의 BrowserRouter와 같다 */}
+          <MemoryRouter
+            initialEntries={[route ?? '/']}
+            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+          >
+            <Routes>
+              <Route path={path ?? '*'} element={ui} />
+              {path && <Route path="*" element={<LocationProbe />} />}
+            </Routes>
+          </MemoryRouter>
+        </AuthContext.Provider>
+      </QueryClientProvider>
+    </ThemeProvider>
+  );
+}
