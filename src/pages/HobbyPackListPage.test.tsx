@@ -3,7 +3,7 @@ import { onlineManager } from '@tanstack/react-query';
 import { act, fireEvent, screen } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { useNavigate } from 'react-router-dom';
-import { describe, expect, test, vi } from 'vitest';
+import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
 import { useStarterPack } from '@/hooks/useStarterPacks';
 import { server } from '@/mocks/server';
@@ -185,6 +185,48 @@ describe('HobbyPackListPage', () => {
     fireEvent.click(screen.getByRole('button', { name: '다시 시도' }));
     expect(await findMeta('팩 6개 · 15만원부터')).toBeInTheDocument();
     expect(cardTitles()).toEqual(CAMPING_ASC);
+  });
+
+  test('처음 받기가 오프라인으로 멈춰 있으면 "팩 0개" 대신 로딩을 보인다', async () => {
+    onlineManager.setOnline(false);
+    onTestFinished(() => onlineManager.setOnline(true));
+    const { container } = renderList('/starterpack');
+
+    // 멈춘 요청은 isLoading이 false다. 받은 팩이 없으니 팩 수도 빈 상태도 그리지 않는다.
+    await act(async () => {});
+    expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
+    expect(screen.queryByText((_, el) => el?.textContent === '팩 0개')).toBeNull();
+    expect(screen.queryByRole('link', { name: '내 조합 올리기' })).toBeNull();
+
+    act(() => onlineManager.setOnline(true));
+    expect(await findMeta('팩 6개 · 15만원부터')).toBeInTheDocument();
+  });
+
+  test('후기 있는 팩 조건에서 후기를 못 받으면 "팩 0개" 대신 오류 화면, 다시 시도로 후기를 다시 받는다', async () => {
+    // fetchFeeds가 실패를 console.error로 남긴다. 기록 전체를 비교해서 다른 오류가 가려지지 않게 한다.
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    server.use(http.get('*/api/feeds', () => HttpResponse.json({}, { status: 500 })));
+    renderList('/starterpack?category=camping&cond=hasReview');
+
+    expect(await screen.findByRole('button', { name: '다시 시도' })).toBeInTheDocument();
+    expect(screen.queryByText((_, el) => el?.textContent === '팩 0개')).toBeNull();
+    expect(screen.queryByRole('link', { name: '내 조합 올리기' })).toBeNull();
+
+    server.resetHandlers();
+    fireEvent.click(screen.getByRole('button', { name: '다시 시도' }));
+    expect(await findMeta('팩 1개 · 15만원부터')).toBeInTheDocument();
+    expect(cardTitles()).toEqual(['[임시] 캠핑 B']);
+    expect(consoleError.mock.calls.map(([message]) => message)).toEqual(['Failed to fetch feeds:']);
+  });
+
+  test('후기를 못 받아도 후기 조건이 없으면 후기 수 없이 팩을 보인다', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    server.use(http.get('*/api/feeds', () => HttpResponse.json({}, { status: 500 })));
+    renderList('/starterpack');
+
+    expect(await findMeta('팩 6개 · 15만원부터')).toBeInTheDocument();
+    expect(cardTitles()).toEqual(CAMPING_ASC);
+    expect(screen.queryByText(/후기 \d+개/)).toBeNull();
   });
 
   test('다시 불러오기에 실패해도 불러온 목록은 그대로 둔다', async () => {
