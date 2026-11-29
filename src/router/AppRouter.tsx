@@ -3,9 +3,9 @@ import ProtectedRoute from '@/components/common/ProtectedRoute';
 import { ROUTE_PATHS } from '@/constants/routePaths';
 
 import Home from '@/pages/Home';
+import HobbyPackListPage from '@/pages/HobbyPackListPage';
 import SignupProfile from '@/pages/SignupProfile';
 import SignupAccount from '@/pages/SignupAccount';
-import StarterListPageSuspense from '@/pages/suspense/StarterListPageSuspense';
 import StarterPackDetailPageSuspense from '@/pages/suspense/StarterPackDetailPageSuspense';
 import FeedPageSuspense from '@/pages/suspense/FeedPageSuspense';
 import FeedDetailPageSuspense from '@/pages/suspense/FeedDetailPageSuspense';
@@ -21,11 +21,11 @@ export const AppRouter = () => (
   <Routes>
     <Route element={<Layout />}>
       <Route path={ROUTE_PATHS.home} element={<Home />} />
+      <Route path={ROUTE_PATHS.starterPacks} element={<HobbyPackListPage />} />
       <Route element={<LegacyPageContainer />}>
         <Route path={ROUTE_PATHS.signupProfile} element={<SignupProfile />} />
         <Route path={ROUTE_PATHS.signupAccount} element={<SignupAccount />} />
         <Route path={ROUTE_PATHS.login} element={<Login />} />
-        <Route path={ROUTE_PATHS.starterPacks} element={<StarterListPageSuspense />} />
         <Route
           path={`${ROUTE_PATHS.starterPacks}/:id`}
           element={<StarterPackDetailPageSuspense />}
