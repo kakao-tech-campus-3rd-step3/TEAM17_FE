@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { useParams } from 'react-router-dom';
 
 import ErrorUI from '@/components/common/ErrorUI';
@@ -12,6 +13,8 @@ import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 
 // id가 양의 정수가 아니면 없는 팩이다. 0을 넘겨 요청을 끄고 404 화면을 낸다(GNB도 같은 규칙이다).
 // 다시 받기에 실패해도 받아 둔 팩은 남으므로, 보여 줄 팩이 없을 때만 오류 화면을 낸다.
+// 팩 내용은 팩 id를 key로 묶는다. 받아 둔 다른 팩으로 바로 넘어가도(상세 → 상세) 팩별 훅과 상태가 새로
+// 시작해서, 앞 팩에 보낸 저장·좋아요 요청의 응답이 새 팩에 들어가거나 복사 표시가 넘어오지 않는다.
 export default function PackDetailPage() {
   const id = Number(useParams().id);
   const isPackId = Number.isInteger(id) && id > 0;
@@ -31,7 +34,7 @@ export default function PackDetailPage() {
         <ErrorUI type="unknown" message={error} onRetry={refresh} />
       ) : (
         pack && (
-          <>
+          <Fragment key={pack.id}>
             <Crumb>
               {hobbyName && (
                 <>
@@ -43,7 +46,7 @@ export default function PackDetailPage() {
             </Crumb>
             <PackTop pack={pack} />
             <PackItems pack={pack} />
-          </>
+          </Fragment>
         )
       )}
     </Main>

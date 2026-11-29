@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
-import { onlineManager, useIsMutating } from '@tanstack/react-query';
+import { onlineManager, useIsMutating, useQueryClient } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
+import { Link } from 'react-router-dom';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
 import axiosInstance from '@/api/axiosInstance';
+import { QUERY_KEYS } from '@/constants/queryKeys';
 import { useStarterPackById } from '@/hooks/useStarterPacks';
 import { getDb } from '@/mocks/db';
 import seed from '@/mocks/fixtures/seed.json';
@@ -13,6 +15,7 @@ import PackDetailPage from '@/pages/PackDetailPage';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
+import type { QueryClient } from '@tanstack/react-query';
 import type { ReactNode } from 'react';
 import type { AuthContextType } from '@/types/auth';
 
@@ -38,6 +41,13 @@ const pack3 = seed.packs.find((pack) => pack.id === 3)!;
 // 진행 중인 저장·좋아요 요청 수. 응답 전에 테스트가 끝나면 그 뒤의 렌더가 act 밖에서 일어난다.
 function MutatingCount() {
   return <output data-testid="mutating">{useIsMutating()}</output>;
+}
+
+// 화면이 쓰는 QueryClient. 화면에 아무 변화가 없는 다시 받기가 끝났는지 쿼리 상태로 기다릴 때 쓴다.
+const probe: { client?: QueryClient } = {};
+function ClientProbe() {
+  probe.client = useQueryClient();
+  return null;
 }
 
 // 같은 팩 쿼리를 보는 관찰자. 다시 받기에 실패한 상태가 화면까지 왔는지 알려 준다.
@@ -137,6 +147,50 @@ describe('PackDetailPage', () => {
     expect(like).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: '저장' })).toHaveAttribute('aria-pressed', 'false');
     expect(getDb().likes.packIds).toEqual([1]);
+  });
+
+  test('저장 요청 중에 다른 팩으로 가도 응답은 원래 팩에만 들어간다', async () => {
+    signInMock();
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    onTestFinished(() => release());
+    // 문을 열 때까지 저장 요청을 붙잡는다. 돌려주는 것이 없으면 원래 목 핸들러가 이어서 처리한다.
+    server.use(
+      http.post('*/api/starterPack/packs/:id/bookmark', async () => {
+        await gate;
+      })
+    );
+    renderDetail(
+      '/starterpack/2',
+      DEMO_AUTH,
+      <>
+        <MutatingCount />
+        <ClientProbe />
+        <Link to="/starterpack/1">팩 1로</Link>
+        <Link to="/starterpack/2">팩 2로</Link>
+      </>
+    );
+    await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 B' });
+
+    fireEvent.click(screen.getByRole('link', { name: '팩 1로' }));
+    await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 A' });
+    fireEvent.click(screen.getByRole('button', { name: '저장' }));
+    await waitFor(() => expect(screen.getByTestId('mutating')).toHaveTextContent('1'));
+
+    // 팩 2는 받아 둔 것이 있어 바로 그려지고 뒤에서 한 번 더 받는다. 그 응답이 들어온 뒤에 저장 응답을 보낸다.
+    // 순서가 바뀌면 다시 받은 팩 2가 잘못 들어간 저장 결과를 덮어써서 문제가 가려진다.
+    const pack2Updates = () =>
+      probe.client!.getQueryState(QUERY_KEYS.starterPacks.detail(2))?.dataUpdateCount;
+    fireEvent.click(screen.getByRole('link', { name: '팩 2로' }));
+    await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 B' });
+    await waitFor(() => expect(pack2Updates()).toBe(2));
+    release();
+    await waitFor(() => expect(screen.getByTestId('mutating')).toHaveTextContent('0'));
+
+    expect(screen.getByRole('button', { name: '저장' })).toHaveAttribute('aria-pressed', 'false');
+    expect(getDb().bookmarks.packIds).toEqual([1]);
   });
 
   test('공유: share가 없으면 주소를 복사하고 화면 읽기에만 알린다', async () => {
