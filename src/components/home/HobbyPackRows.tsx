@@ -31,6 +31,7 @@ export default function HobbyPackRows({
         if (rowPacks.length === 0) return null;
 
         const titleId = `${idPrefix}-${hobby.slug}`;
+        const moreId = `${titleId}-more`;
         return (
           <Section key={hobby.id} aria-labelledby={titleId}>
             <SectionHead>
@@ -38,7 +39,14 @@ export default function HobbyPackRows({
                 <HobbyChip hobby={hobby} size={46} />
                 {hobby.name} 입문 팩
               </SectionTitle>
-              <MoreLink to={buildListPath(hobby)}>전체보기</MoreLink>
+              {/* 행마다 "전체보기"가 있어서 링크 이름에 섹션 제목을 붙인다("전체보기 캠핑 입문 팩") */}
+              <MoreLink
+                id={moreId}
+                aria-labelledby={`${moreId} ${titleId}`}
+                to={buildListPath(hobby)}
+              >
+                전체보기
+              </MoreLink>
             </SectionHead>
             <PackGrid>
               {rowPacks.map((pack) => (

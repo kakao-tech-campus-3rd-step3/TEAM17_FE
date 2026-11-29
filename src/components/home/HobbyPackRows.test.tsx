@@ -34,10 +34,17 @@ describe('HobbyPackRows', () => {
       '[임시] 캠핑 D',
       '[임시] 캠핑 C',
     ]);
-    expect(within(camping).getByRole('link', { name: '전체보기' })).toHaveAttribute(
-      'href',
-      '/starterpack?category=camping'
-    );
+    // 보이는 글자는 "전체보기" 그대로이고, 링크 이름에 섹션 제목을 붙여 행마다 구별된다.
+    const more = within(camping).getByRole('link', { name: '전체보기 캠핑 입문 팩' });
+    expect(more).toHaveAttribute('href', '/starterpack?category=camping');
+    expect(more).toHaveTextContent(/^전체보기$/);
+    expect(
+      screen.getAllByRole('link', { name: /^전체보기/ }).map((link) => link.getAttribute('href'))
+    ).toEqual([
+      '/starterpack?category=camping',
+      '/starterpack?category=running',
+      '/starterpack?category=fitness',
+    ]);
   });
 
   test('카드에 그 팩의 후기 수를 넘긴다', () => {
