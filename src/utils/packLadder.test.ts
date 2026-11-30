@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 
 import { toStarterPack } from '@/adapters/starterPackAdapter';
-import seed from '@/mocks/fixtures/seed.json';
+import seed from '@/mocks/fixtures/seed.test.json';
 
 import { getBarRatio, getLadderRows } from './packLadder';
 

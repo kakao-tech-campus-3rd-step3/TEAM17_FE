@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 
 import { toStarterPack } from '@/adapters/starterPackAdapter';
 import HobbyPackRows from '@/components/home/HobbyPackRows';
-import seed from '@/mocks/fixtures/seed.json';
+import seed from '@/mocks/fixtures/seed.test.json';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 const packs = seed.packs.map((pack) => toStarterPack(pack));

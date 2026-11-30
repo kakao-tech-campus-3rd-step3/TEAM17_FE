@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, test, vi } from 'vitest';
 
-import seed from './fixtures/seed.json';
+import seed from './fixtures/seed.test.json';
 
 const STORAGE_KEY = 'jangbibbal-mock-db-v1';
 

@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 
 import { toStarterPack } from '@/adapters/starterPackAdapter';
 import PackCard from '@/components/pack/PackCard';
-import seed from '@/mocks/fixtures/seed.json';
+import seed from '@/mocks/fixtures/seed.test.json';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 const pack2 = toStarterPack(seed.packs[1]);

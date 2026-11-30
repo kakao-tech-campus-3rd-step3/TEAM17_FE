@@ -11,7 +11,7 @@ import Layout from '@/components/common/Layout';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 import { useStarterPackById } from '@/hooks/useStarterPacks';
 import { getDb } from '@/mocks/db';
-import seed from '@/mocks/fixtures/seed.json';
+import seed from '@/mocks/fixtures/seed.test.json';
 import { server } from '@/mocks/server';
 import PackDetailPage from '@/pages/PackDetailPage';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';

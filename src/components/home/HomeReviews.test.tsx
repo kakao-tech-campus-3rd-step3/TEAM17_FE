@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest';
 
 import { toStarterPack } from '@/adapters/starterPackAdapter';
 import HomeReviews from '@/components/home/HomeReviews';
-import seed from '@/mocks/fixtures/seed.json';
+import seed from '@/mocks/fixtures/seed.test.json';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { FeedPost } from '@/types/Feed';
