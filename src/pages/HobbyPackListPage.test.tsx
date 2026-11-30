@@ -58,6 +58,12 @@ describe('HobbyPackListPage', () => {
     expect(cardTitles()).toEqual(CAMPING_ASC);
   });
 
+  test('탭 제목에 취미 이름이 들어간다', async () => {
+    renderList('/starterpack?category=running');
+    await screen.findByRole('heading', { level: 1, name: '러닝' });
+    expect(document.title).toBe('러닝 스타터팩 | 장비빨');
+  });
+
   test('높은 순을 누르면 순서가 뒤집힌다', async () => {
     renderList('/starterpack');
     await findMeta('팩 6개 · 15만원부터');

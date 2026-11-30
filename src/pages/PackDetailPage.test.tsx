@@ -70,6 +70,7 @@ describe('PackDetailPage', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 C' })
     ).toBeInTheDocument();
+    expect(document.title).toBe('[임시] 캠핑 C | 장비빨');
     expect(summary().getByText('290,000원')).toBeInTheDocument();
     expect(summary().getByText('3개')).toBeInTheDocument();
     expect(summary().getByText('3곳')).toBeInTheDocument();
