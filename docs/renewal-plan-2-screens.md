@@ -575,6 +575,7 @@ test('댓글 좋아요는 로그인해야 하고 누를 때마다 뒤집힌다',
 - 동작(스펙 5.2):
   - 순서: 히어로, 취미 둘러보기, 취미별 입문 팩 행, 이 조합으로 시작한 사람들. 섹션마다 `<section aria-labelledby>` + `h2`. 본문 최대 폭 1360px, 좌우 여백 40px(모바일 16px).
   - 팩·피드 중 하나라도 받는 중이면 `aria-busy="true"` 묶음 안에 `Skeleton`, 팩 목록 오류면 `<ErrorUI type="unknown" message={error} onRetry={refresh} />`. 히어로는 데이터와 상관없이 그린다.
+  - 피드 요청이 실패하면 빈 피드로 후기 수를 세지 않는다. 카드의 "후기 N개"와 후기 섹션을 그리지 않고 나머지를 그린다(홈은 후기가 없어도 쓸 수 있는 화면이라 오류 화면으로 막지 않는다).
   - 취미 둘러보기(h2 "취미 둘러보기", 모양은 home-v5): HOBBIES 6칸(모바일 3칸), 칸마다 정사각 둥근 칩(모서리 22%, 안은 `HobbyFill iconSize="52%"`) + 이름 + 팩이 있을 때만 `formatStartingPrice(getMinTotal(그 취미 팩))`. 칸 전체가 `buildListPath(hobby)` 링크.
   - 입문 팩 행: 팩이 있는 취미만 HOBBIES 순서로. h2 `{취미} 입문 팩` 앞에 `HobbyChip`(46px), 오른쪽 "전체보기" 링크(`buildListPath(hobby)`). 카드는 `bookmarkCount` 내림차순(어시스턴트 판단: 같으면 id 오름차순) 최대 4개.
   - 이 조합으로 시작한 사람들(모양은 home-v5의 후기 카드): `getLinkedReviews(feeds)` 중 연결된 팩이 `packs`에 있는 것만 최대 3개. 없으면 섹션을 그리지 않는다. 카드: 취미 태그(`getHobbyById(feed.category.categoryId)?.name`), 내용(`description`), 닉네임(`author.name`), 팩 알약 링크(`/starterpack/{packId}`: 작은 원형 팩 사진 또는 `HobbyFill`, 팩 이름, 합계). 후기 사진과 "전체보기"는 없다.
@@ -615,6 +616,7 @@ test('댓글 좋아요는 로그인해야 하고 누를 때마다 뒤집힌다',
 - 동작(스펙 5.4, 모양은 hobby-list-v3):
   - 상태는 주소에서만 읽는다(`useSearchParams` → `parseListParams`). 조건·정렬을 바꾸면 `buildListPath(...)`로 만든 주소로 이동한다(`replace` 없이, 뒤로 가기가 된다).
   - 팩·피드 중 하나라도 받는 중이면 `aria-busy="true"` 묶음 안에 `Skeleton`, 팩 목록 오류면 `<ErrorUI type="unknown" message={error} onRetry={refresh} />`.
+  - "후기 있는 팩" 조건이 켜졌는데 피드 요청이 실패했으면 "팩 0개" 대신 `<ErrorUI type="unknown" onRetry={피드 다시 받기} />`를 보인다. 조건이 꺼져 있으면 카드의 "후기 N개" 없이 목록을 그린다.
   - 보이는 팩 = `sortByTotal(filterPacks(그 취미 팩, conditions, reviewCounts), sort)`.
   - 머리: `HobbyChip` + h1 취미 이름(32px 900) + "팩 N개 · N만원부터"(보이는 팩 기준, 0개면 "팩 0개"만). 오른쪽 정렬 토글: 버튼 "낮은 순"·"높은 순"(`aria-pressed`, 선택된 쪽 검정).
   - 조건 알약: `PACK_CONDITIONS` 순서의 버튼(`aria-pressed`, 켜지면 `orange` 바탕 흰 글씨, 꺼지면 `board` 바탕 `brown` 글씨). 누르면 그 조건을 켜고 끈다. 모바일은 한 줄 가로 스크롤.
@@ -794,11 +796,10 @@ test('댓글 좋아요는 로그인해야 하고 누를 때마다 뒤집힌다',
 - 예전에 목 모드를 열었던 브라우저에서도 새 팩(캠핑 E·F)과 "가격 기준"이 보인다(seed 버전).
 - 콘솔에 오류·경고가 없다.
 
-**PR 나누기**(사용자 확인 뒤 push, 머지는 사용자). 앞 PR 위에 쌓아서 열고, 앞 PR이 머지되면 다음 PR의 base를 `develop`으로 바꾼다.
+**PR 나누기**(사용자 확인 뒤 push, 머지는 사용자). 기준은 "PR 하나 = 리뷰어가 한 가지만 확인하면 되는 단위"다. 보이지 않는 기반과 화면 하나씩을 나누고, 리뷰에서 고친 것은 고친 대상의 PR에 넣는다. 모두 `develop`으로 열고, 앞 PR이 머지되면 다음 PR을 연다.
 
-1. 문서: `docs/renewal-design-2-screens.md`, 이 계획, `docs/renewal-design.md` 갱신 (`feat/renewal-screens-design`)
-2. 데이터와 목: Task 1~6 (`feat/renewal-screens-data`)
-3. 공통 레이아웃: Task 7~8 (`feat/renewal-screens-layout`)
-4. 홈: Task 9~11 (`feat/renewal-screens-home`)
-5. 취미별 목록: Task 12 (`feat/renewal-screens-list`)
-6. 팩 상세: Task 13~16 (`feat/renewal-screens-detail`)
+1. 기반: 문서, Task 1~7 (`feat/renewal-screens-base`)
+2. 공통 GNB·푸터: Task 8 (`feat/renewal-screens-layout`)
+3. 홈: Task 9~11 (`feat/renewal-screens-home`)
+4. 취미별 목록: Task 12 (`feat/renewal-screens-list`)
+5. 팩 상세: Task 13~16 (`feat/renewal-screens-detail`)
