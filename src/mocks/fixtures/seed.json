@@ -48,369 +48,276 @@
   "packs": [
     {
       "id": 1,
-      "name": "[임시] 캠핑 A",
-      "description": "",
+      "name": "솔로 캠핑 최소 구성",
+      "description": "혼자 1박 캠핑을 갈 때 텐트, 침낭, 매트, 의자, 조리, 조명을 한 곳에서 맞추는 구성이다.",
       "categoryId": 2,
       "categoryName": "캠핑",
-      "price": 195000,
+      "price": 228600,
       "mainImageUrl": "",
       "items": [
         {
-          "name": "텐트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000001",
-          "price": 120000,
+          "name": "퀘차 캠핑 폴대 텐트 2인용 MH100 (혼자 쓰는 용도)",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%ED%8F%B4%EB%8C%80-%ED%85%90%ED%8A%B8-2%EC%9D%B8%EC%9A%A9-mh100-quechua-8513471.html",
+          "price": 69900,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "침낭",
-          "linkUrl": "https://www.coupang.com/vp/products/0000002",
-          "price": 45000,
+          "name": "퀘차 아르페나즈 20° 캠핑 침낭",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%95%84%EB%A5%B4%ED%8E%98%EB%82%98%EC%A6%88-20-%EC%BA%A0%ED%95%91-%EC%B9%A8%EB%82%AD-quechua-8513485.html",
+          "price": 27000,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "매트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000003",
-          "price": 30000,
+          "name": "퀘차 캠핑 에어 자충 매트리스 1인용 65cm 컴포트",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%EC%97%90%EC%96%B4-%EC%9E%90%EC%B6%A9-%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4-1%EC%9D%B8%EC%9A%A9-65cm-%EC%BB%B4%ED%8F%AC%ED%8A%B8-quechua-8601381.html",
+          "price": 89900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "퀘차 캠핑 접이식 바베큐 의자 MH100",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%EC%A0%91%EC%9D%B4%EC%8B%9D-%EB%B0%94%EB%B2%A0%ED%81%90-%EC%9D%98%EC%9E%90-mh100-quechua-8843764.html",
+          "price": 10900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "퀘차 캠핑 스테인리스 코펠 식기 세트 1인용 MH100",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%EC%8A%A4%ED%85%8C%EC%9D%B8%EB%A6%AC%EC%8A%A4-%EC%BD%94%ED%8E%A0-%EC%8B%9D%EA%B8%B0-%EC%84%B8%ED%8A%B8-1%EC%9D%B8%EC%9A%A9-mh100-quechua-8492724.html",
+          "price": 12900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "퀘차 캠핑 배터리식 랜턴 100루멘 BL100 (AA 건전지 4개 별도)",
+          "linkUrl": "https://www.decathlon.co.kr/kr_en/camping-lamp-100-lumens-bl100-en-s172514.html",
+          "price": 18000,
           "description": "",
           "imageUrl": ""
         }
       ],
       "hashtags": [
         {
+          "id": 1,
+          "hashtagName": "솔로캠핑"
+        },
+        {
           "id": 2,
-          "hashtagName": "캠핑"
+          "hashtagName": "가성비"
+        },
+        {
+          "id": 3,
+          "hashtagName": "데카트론"
         }
       ],
-      "likeCount": 3,
-      "bookmarkCount": 2,
+      "likeCount": 0,
+      "bookmarkCount": 0,
       "commentCount": 0,
       "authorNickname": "데모 계정",
       "memberId": 1,
-      "createdAt": "2026-09-14T10:00:00",
-      "updatedAt": "2026-11-02T09:30:00"
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
     },
     {
       "id": 2,
-      "name": "[임시] 캠핑 B",
-      "description": "",
+      "name": "2인 오토캠핑 가성비 구성",
+      "description": "두 명이 차를 타고 가는 1박 캠핑을 기준으로, 텐트, 에어매트, 테이블, 버너, 의자, 조명을 여러 곳에서 저렴하게 맞춘 구성이다.",
       "categoryId": 2,
       "categoryName": "캠핑",
-      "price": 155000,
+      "price": 318780,
       "mainImageUrl": "",
       "items": [
         {
-          "name": "텐트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000004",
-          "price": 90000,
+          "name": "퀘차 캠핑 폴대 텐트 3인용 MH100 프레시&블랙",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%ED%8F%B4-%EC%A1%B0%EB%A6%BD-%ED%85%90%ED%8A%B8-3%EC%9D%B8%EC%9A%A9-%ED%94%84%EB%A0%88%EC%8B%9C-%EB%B8%94%EB%9E%99-mh100-quechua-8576111.html",
+          "price": 139000,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "랜턴",
-          "linkUrl": "https://search.shopping.naver.com/vp/products/0000005",
-          "price": 25000,
+          "name": "퀘차 캠핑 에어 매트리스 2인용 에어조이 140",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%EC%97%90%EC%96%B4-%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4-2%EC%9D%B8%EC%9A%A9-%EC%97%90%EC%96%B4%EC%A1%B0%EC%9D%B4-140-quechua-8554011.html",
+          "price": 84900,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "의자",
-          "linkUrl": "https://www.11st.co.kr/vp/products/0000006",
-          "price": 40000,
+          "name": "퀘차 접이식 캠핑 로우 테이블 MH100",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%A0%91%EC%9D%B4%EC%8B%9D-%EC%BA%A0%ED%95%91-%EB%A1%9C%EC%9A%B0-%ED%85%8C%EC%9D%B4%EB%B8%94-mh100-quechua-8975021.html",
+          "price": 24900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "코베아 캠프1 카키 에디션2 가스버너",
+          "linkUrl": "https://kovea.co.kr/product/%EC%BA%A0%ED%94%841-%EC%B9%B4%ED%82%A4-%EC%97%90%EB%94%94%EC%85%982-%EC%BA%A0%ED%95%91-%EB%B2%84%EB%84%88/3042/",
+          "price": 59980,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "다이소 캠핑 접이식 의자 (1개 가격, 2명이면 2개)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1042781",
+          "price": 5000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "다이소 캠핑 3단 밝기 조절 충전식 램프",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1048561",
+          "price": 5000,
           "description": "",
           "imageUrl": ""
         }
       ],
       "hashtags": [
         {
+          "id": 4,
+          "hashtagName": "2인캠핑"
+        },
+        {
+          "id": 5,
+          "hashtagName": "오토캠핑"
+        },
+        {
           "id": 2,
-          "hashtagName": "캠핑"
+          "hashtagName": "가성비"
         }
       ],
-      "likeCount": 5,
-      "bookmarkCount": 1,
+      "likeCount": 0,
+      "bookmarkCount": 0,
       "commentCount": 0,
       "authorNickname": "데모 계정",
       "memberId": 1,
-      "createdAt": "2026-09-20T14:00:00",
-      "updatedAt": "2026-09-20T14:00:00"
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
     },
     {
       "id": 3,
-      "name": "[임시] 캠핑 C",
-      "description": "",
+      "name": "4인 가족 오토캠핑 구성",
+      "description": "4인 가족이 1박 캠핑을 갈 때 텐트, 테이블·의자 세트, 에어매트, 버너, 랜턴을 데카트론 한 곳에서 맞춘 구성이다.",
       "categoryId": 2,
       "categoryName": "캠핑",
-      "price": 290000,
+      "price": 519400,
       "mainImageUrl": "",
       "items": [
         {
-          "name": "텐트",
-          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000007",
-          "price": 150000,
+          "name": "퀘차 캠핑 폴대 텐트 4인용 아르페나즈 4.1 (4인 1침실)",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%ED%8F%B4%EB%8C%80-%ED%85%90%ED%8A%B8-4%EC%9D%B8%EC%9A%A9-%EC%95%84%EB%A5%B4%ED%8E%98%EB%82%98%EC%A6%88-4-1-4%EC%9D%B8-1%EC%B9%A8%EC%8B%A4-quechua-8648383.html",
+          "price": 199000,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "침낭",
-          "linkUrl": "https://www.coupang.com/vp/products/0000008",
+          "name": "퀘차 캠핑 접이식 4~6인용 테이블 의자 4개 세트",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%EC%A0%91%EC%9D%B4%EC%8B%9D-4-6%EC%9D%B8%EC%9A%A9-%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%9D%98%EC%9E%90-4%EA%B0%9C-%EC%84%B8%ED%8A%B8-quechua-8750558.html",
+          "price": 99000,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "버너",
-          "linkUrl": "https://smartstore.naver.com/vp/products/0000009",
-          "price": 60000,
+          "name": "퀘차 캠핑 에어 매트리스 2인용 에어조이 140",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%EC%97%90%EC%96%B4-%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4-2%EC%9D%B8%EC%9A%A9-%EC%97%90%EC%96%B4%EC%A1%B0%EC%9D%B4-140-quechua-8554011.html",
+          "price": 84900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "코베아 캠프1 플러스 스토브",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%EC%8A%A4%ED%86%A0%EB%B8%8C-%EC%BD%94%EB%B2%A0%EC%95%84-%EC%BA%A0%ED%94%841-%ED%94%8C%EB%9F%AC%EC%8A%A4-kovea-8849013.html",
+          "price": 76600,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "스노우라인 캠핑 충전식 랜턴 1000루멘 풀룩스랜턴 보테니컬",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%B6%A9%EC%A0%84%EC%8B%9D-%EC%BA%A0%ED%95%91-%EB%9E%9C%ED%84%B4-1000%EB%A3%A8%EB%A9%98-%ED%92%80%EB%A3%A9%EC%8A%A4%EB%9E%9C%ED%84%B4-%EB%B3%B4%ED%85%8C%EB%8B%88%EC%BB%AC-snowline-8663758.html",
+          "price": 59900,
           "description": "",
           "imageUrl": ""
         }
       ],
       "hashtags": [
         {
-          "id": 2,
-          "hashtagName": "캠핑"
+          "id": 6,
+          "hashtagName": "가족캠핑"
+        },
+        {
+          "id": 7,
+          "hashtagName": "4인캠핑"
+        },
+        {
+          "id": 5,
+          "hashtagName": "오토캠핑"
         }
       ],
-      "likeCount": 2,
+      "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
       "authorNickname": "데모 계정",
       "memberId": 1,
-      "createdAt": "2026-10-01T08:00:00",
-      "updatedAt": "2026-10-28T21:10:00"
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
     },
     {
       "id": 4,
-      "name": "[임시] 캠핑 D",
-      "description": "",
+      "name": "4인 캠핑 프리미엄 구성",
+      "description": "침실이 둘로 나뉜 4인 텐트에 두꺼운 자충 매트, 브랜드 버너와 체어, 랜턴을 갖춘 구성으로 세 곳에서 모았다.",
       "categoryId": 2,
       "categoryName": "캠핑",
-      "price": 250000,
+      "price": 853900,
       "mainImageUrl": "",
       "items": [
         {
-          "name": "텐트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000010",
-          "price": 200000,
-          "description": "",
-          "imageUrl": ""
-        },
-        {
-          "name": "테이블",
-          "linkUrl": "https://www.coupang.com/vp/products/0000011",
-          "price": 50000,
-          "description": "",
-          "imageUrl": ""
-        }
-      ],
-      "hashtags": [
-        {
-          "id": 2,
-          "hashtagName": "캠핑"
-        }
-      ],
-      "likeCount": 1,
-      "bookmarkCount": 1,
-      "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
-      "createdAt": "2026-10-11T11:00:00",
-      "updatedAt": "2026-10-11T11:00:00"
-    },
-    {
-      "id": 5,
-      "name": "[임시] 러닝 A",
-      "description": "",
-      "categoryId": 3,
-      "categoryName": "러닝",
-      "price": 90000,
-      "mainImageUrl": "",
-      "items": [
-        {
-          "name": "러닝화",
-          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000012",
-          "price": 80000,
-          "description": "",
-          "imageUrl": ""
-        },
-        {
-          "name": "양말",
-          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000013",
-          "price": 10000,
-          "description": "",
-          "imageUrl": ""
-        }
-      ],
-      "hashtags": [
-        {
-          "id": 3,
-          "hashtagName": "러닝"
-        }
-      ],
-      "likeCount": 4,
-      "bookmarkCount": 2,
-      "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
-      "createdAt": "2026-10-15T07:30:00",
-      "updatedAt": "2026-11-20T07:30:00"
-    },
-    {
-      "id": 6,
-      "name": "[임시] 러닝 B",
-      "description": "",
-      "categoryId": 3,
-      "categoryName": "러닝",
-      "price": 180000,
-      "mainImageUrl": "",
-      "items": [
-        {
-          "name": "러닝화",
-          "linkUrl": "https://www.musinsa.com/vp/products/0000014",
-          "price": 100000,
-          "description": "",
-          "imageUrl": ""
-        },
-        {
-          "name": "암밴드",
-          "linkUrl": "https://www.coupang.com/vp/products/0000015",
-          "description": "",
-          "imageUrl": ""
-        }
-      ],
-      "hashtags": [
-        {
-          "id": 3,
-          "hashtagName": "러닝"
-        }
-      ],
-      "likeCount": 0,
-      "bookmarkCount": 0,
-      "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
-      "createdAt": "2026-10-22T19:00:00",
-      "updatedAt": "2026-10-22T19:00:00"
-    },
-    {
-      "id": 7,
-      "name": "[임시] 헬스 A",
-      "description": "",
-      "categoryId": 5,
-      "categoryName": "헬스",
-      "price": 70000,
-      "mainImageUrl": "",
-      "items": [
-        {
-          "name": "덤벨",
-          "linkUrl": "https://www.coupang.com/vp/products/0000016",
-          "price": 50000,
-          "description": "",
-          "imageUrl": ""
-        },
-        {
-          "name": "요가매트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000017",
-          "price": 20000,
-          "description": "",
-          "imageUrl": ""
-        }
-      ],
-      "hashtags": [
-        {
-          "id": 5,
-          "hashtagName": "헬스"
-        }
-      ],
-      "likeCount": 2,
-      "bookmarkCount": 1,
-      "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
-      "createdAt": "2026-11-03T12:00:00",
-      "updatedAt": "2026-11-03T12:00:00"
-    },
-    {
-      "id": 8,
-      "name": "[임시] 캠핑 E",
-      "description": "",
-      "categoryId": 2,
-      "categoryName": "캠핑",
-      "price": 340000,
-      "mainImageUrl": "",
-      "items": [
-        {
-          "name": "텐트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000018",
-          "price": 200000,
-          "description": "",
-          "imageUrl": ""
-        },
-        {
-          "name": "타프",
-          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000019",
-          "price": 90000,
-          "description": "",
-          "imageUrl": ""
-        },
-        {
-          "name": "의자",
-          "linkUrl": "https://www.11st.co.kr/vp/products/0000020",
-          "price": 50000,
-          "description": "",
-          "imageUrl": ""
-        }
-      ],
-      "hashtags": [
-        {
-          "id": 2,
-          "hashtagName": "캠핑"
-        }
-      ],
-      "likeCount": 0,
-      "bookmarkCount": 0,
-      "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
-      "createdAt": "2026-11-10T10:00:00",
-      "updatedAt": "2026-11-10T10:00:00"
-    },
-    {
-      "id": 9,
-      "name": "[임시] 캠핑 F",
-      "description": "",
-      "categoryId": 2,
-      "categoryName": "캠핑",
-      "price": 420000,
-      "mainImageUrl": "",
-      "items": [
-        {
-          "name": "텐트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000021",
+          "name": "퀘차 캠핑 폴대 텐트 4인용 아르페나즈 4.2 (4인 2침실)",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%BA%A0%ED%95%91-%ED%8F%B4%EB%8C%80-%ED%85%90%ED%8A%B8-4%EC%9D%B8%EC%9A%A9-%EC%95%84%EB%A5%B4%ED%8E%98%EB%82%98%EC%A6%88-4-2-4%EC%9D%B8-2%EC%B9%A8%EC%8B%A4-quechua-8562098.html",
           "price": 250000,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "침낭",
-          "linkUrl": "https://smartstore.naver.com/vp/products/0000022",
-          "price": 100000,
+          "name": "퀘차 얼팀 컴포트 자충식 캠핑 매트리스 136cm 2인용",
+          "linkUrl": "https://www.decathlon.co.kr/kr_ko/self-inflating-camping-mattress-ultim-comfort-double-136-cm-2-person-ko-s329980.html",
+          "price": 279000,
           "description": "",
           "imageUrl": ""
         },
         {
-          "name": "매트",
-          "linkUrl": "https://www.coupang.com/vp/products/0000023",
-          "price": 70000,
+          "name": "코베아 컨테이너 스토브 가스버너",
+          "linkUrl": "https://kovea.co.kr/product/%EC%BB%A8%ED%85%8C%EC%9D%B4%EB%84%88-%EC%8A%A4%ED%86%A0%EB%B8%8C-%EC%BA%A0%ED%95%91-%EA%B0%80%EC%8A%A4%EB%B2%84%EB%84%88/2998/",
+          "price": 120000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "콜맨 레이 체어 (그레이지)",
+          "linkUrl": "https://www.coleman.co.kr/goods/goods_view.php?goodsNo=1000002933",
+          "price": 145000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "스노우라인 캠핑 충전식 랜턴 1000루멘 풀룩스랜턴 보테니컬",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%B6%A9%EC%A0%84%EC%8B%9D-%EC%BA%A0%ED%95%91-%EB%9E%9C%ED%84%B4-1000%EB%A3%A8%EB%A9%98-%ED%92%80%EB%A3%A9%EC%8A%A4%EB%9E%9C%ED%84%B4-%EB%B3%B4%ED%85%8C%EB%8B%88%EC%BB%AC-snowline-8663758.html",
+          "price": 59900,
           "description": "",
           "imageUrl": ""
         }
       ],
       "hashtags": [
         {
-          "id": 2,
-          "hashtagName": "캠핑"
+          "id": 8,
+          "hashtagName": "프리미엄캠핑"
+        },
+        {
+          "id": 6,
+          "hashtagName": "가족캠핑"
+        },
+        {
+          "id": 9,
+          "hashtagName": "브랜드장비"
         }
       ],
       "likeCount": 0,
@@ -418,54 +325,855 @@
       "commentCount": 0,
       "authorNickname": "데모 계정",
       "memberId": 1,
-      "createdAt": "2026-11-18T16:00:00",
-      "updatedAt": "2026-11-18T16:00:00"
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 5,
+      "name": "러닝 기본 최소 구성",
+      "description": "러닝화와 반팔·반바지, 양말만 갖춰 달리기를 시작하는 구성이다.",
+      "categoryId": 3,
+      "categoryName": "러닝",
+      "price": 106200,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "칼렌지 남성 러닝화 조그플로우 500K.1",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EB%82%A8%EC%84%B1-%EB%9F%AC%EB%8B%9D%ED%99%94-%EC%A1%B0%EA%B7%B8%ED%94%8C%EB%A1%9C%EC%9A%B0-500k-1-kalenji-8670209.html",
+          "price": 69900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "남성 러닝 반팔 티 런 드라이 100",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EB%82%A8%EC%84%B1-%EB%9F%AC%EB%8B%9D-%EB%B0%98%ED%8C%94-%ED%8B%B0%EC%85%94%EC%B8%A0-%EB%9F%B0-%EB%93%9C%EB%9D%BC%EC%9D%B4-100-decathlon-8771124.html",
+          "price": 6900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "키프런 남성 7인치 러닝 쇼츠 런 드라이 100",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EB%82%A8%EC%84%B1-7%EC%9D%B8%EC%B9%98-%EB%9F%AC%EB%8B%9D-%EC%87%BC%EC%B8%A0-%EB%9F%B0-%EB%93%9C%EB%9D%BC%EC%9D%B4-100-kiprun-8817444.html",
+          "price": 6900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 에브리데이 쿠션 트레이닝 크루 삭스(3켤레)",
+          "linkUrl": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EC%97%90%EB%B8%8C%EB%A6%AC%EB%8D%B0%EC%9D%B4-%EC%BF%A0%EC%85%98-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%ED%81%AC%EB%A3%A8-%EC%82%AD%EC%8A%A43%EC%BC%A4%EB%A0%88-RIyDIww9",
+          "price": 22500,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 2,
+          "hashtagName": "가성비"
+        },
+        {
+          "id": 10,
+          "hashtagName": "러닝시작"
+        },
+        {
+          "id": 11,
+          "hashtagName": "최소구성"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 6,
+      "name": "나이키 페가수스 러닝 세트",
+      "description": "쿠션형 로드 러닝화에 양말, 반팔 티, 러닝 웨이스트 팩을 나이키 코리아 한 곳에서 맞추는 구성이다.",
+      "categoryId": 3,
+      "categoryName": "러닝",
+      "price": 265900,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "나이키 페가수스 42 남성 로드 러닝화 (IB1873-107)",
+          "linkUrl": "https://www.nike.com/kr/t/나이키-페가수스-42-남성-로드-러닝화-XuHjeH83/IB1873-107",
+          "price": 152100,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 에브리데이 쿠션 트레이닝 크루 삭스(3켤레)",
+          "linkUrl": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EC%97%90%EB%B8%8C%EB%A6%AC%EB%8D%B0%EC%9D%B4-%EC%BF%A0%EC%85%98-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%ED%81%AC%EB%A3%A8-%EC%82%AD%EC%8A%A43%EC%BC%A4%EB%A0%88-RIyDIww9",
+          "price": 22500,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 스트라이드 남성 드라이 핏 ADV 반팔 러닝 탑 (HV5204-010)",
+          "linkUrl": "https://www.nike.com/kr/t/나이키-스트라이드-남성-드라이-핏-adv-반팔-러닝-탑-G0McpMdl/HV5204-010",
+          "price": 62100,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 슬림 러닝 웨이스트 팩 4.0 (II5121-529)",
+          "linkUrl": "https://www.nike.com/kr/t/나이키-슬림-러닝-웨이스트-팩-4-3p8oFBgs/II5121-529",
+          "price": 29200,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 12,
+          "hashtagName": "한곳에서구매"
+        },
+        {
+          "id": 13,
+          "hashtagName": "로드러닝"
+        },
+        {
+          "id": 14,
+          "hashtagName": "중간가격"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 7,
+      "name": "나이키 풀 러닝 구성",
+      "description": "경량 러닝화와 러닝 탑, 쇼츠, 양말, 캡까지 상하의와 소품을 한 곳에서 모두 맞추는 구성이다.",
+      "categoryId": 3,
+      "categoryName": "러닝",
+      "price": 442900,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "나이키 페가수스 플러스 2 남성 로드 러닝화 (IM2541-600)",
+          "linkUrl": "https://www.nike.com/kr/t/나이키-페가수스-플러스-2-남성-로드-러닝화-k7TxLWJb/IM2541-600",
+          "price": 219000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 에어로스위프트 남성 드라이 핏 ADV 반팔 러닝 탑 (HJ3378-010)",
+          "linkUrl": "https://www.nike.com/kr/t/나이키-에어로스위프트-남성-드라이-핏-adv-반팔-러닝-탑-oqt3Xc7s/HJ3378-010",
+          "price": 107100,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 챌린저 남성 드라이 핏 7인치 브리프 라인드 러닝 쇼츠 (HV2139-411)",
+          "linkUrl": "https://www.nike.com/kr/t/%EB%82%98%EC%9D%B4%ED%82%A4-%EC%B1%8C%EB%A6%B0%EC%A0%80-%EB%82%A8%EC%84%B1-%EB%93%9C%EB%9D%BC%EC%9D%B4-%ED%95%8F-7%EC%9D%B8%EC%B9%98-%EB%B8%8C%EB%A6%AC%ED%94%84-%EB%9D%BC%EC%9D%B8%EB%93%9C-%EB%9F%AC%EB%8B%9D-%EC%87%BC%EC%B8%A0-iiGCr0Gn",
+          "price": 50100,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 런 라이트웨이트 러닝 크루 삭스(1켤레) (HV6919-440)",
+          "linkUrl": "https://www.nike.com/kr/t/나이키-런-라이트웨이트-러닝-크루-삭스1켤레-6MZWI3dd/HV6919-440",
+          "price": 22500,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "나이키 프로 드라이 핏 언스트럭처드 스우시 런 캡 (IO8269-009)",
+          "linkUrl": "https://www.nike.com/kr/t/나이키-프로-드라이-핏-언스트럭처드-스우시-런-캡-7W4HfI3q/IO8269-009",
+          "price": 44200,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 15,
+          "hashtagName": "풀세트"
+        },
+        {
+          "id": 16,
+          "hashtagName": "러닝웨어"
+        },
+        {
+          "id": 17,
+          "hashtagName": "고가구성"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 8,
+      "name": "헬스장 기본 소지품 구성",
+      "description": "헬스장에 처음 갈 때 챙기는 장갑, 스트랩, 쉐이커를 한 곳에서 사는 구성.",
+      "categoryId": 5,
+      "categoryName": "헬스",
+      "price": 42520,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "락앤락 프로쉐이커 쉐이커통 600ml (매트 화이트/그레이/블랙)",
+          "linkUrl": "https://www.11st.co.kr/products/2264352819",
+          "price": 7080,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "플씨드 고급 헬스 장갑 손목보호대 PS-HGL.1",
+          "linkUrl": "https://www.11st.co.kr/products/1757103314",
+          "price": 16500,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "머슬웨이 리프팅 헬스 스트랩 블랙",
+          "linkUrl": "https://www.11st.co.kr/products/9130648355",
+          "price": 18940,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 18,
+          "hashtagName": "헬스장"
+        },
+        {
+          "id": 19,
+          "hashtagName": "기본템"
+        },
+        {
+          "id": 11,
+          "hashtagName": "최소구성"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 9,
+      "name": "집에서 하는 기본 근력 운동 구성",
+      "description": "매트, 폼롤러, 운동 밴드와 20kg 조립식 덤벨로 집에서 맨몸 운동과 덤벨 운동을 하는 구성.",
+      "categoryId": 5,
+      "categoryName": "헬스",
+      "price": 71830,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "고무나라 와이드 NBR 요가매트 10mm (옵션 중 NBR 10mm)",
+          "linkUrl": "https://www.11st.co.kr/products/1909750320",
+          "price": 18180,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "고무나라 폼롤러 EVA 45cm",
+          "linkUrl": "https://www.11st.co.kr/products/1984812521",
+          "price": 12150,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "다이소 라텍스 밴드 0.35mm",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1003460",
+          "price": 3000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "홈투더짐 무게조절 덤벨 세트 20kg 클래식",
+          "linkUrl": "https://www.11st.co.kr/products/5501303581",
+          "price": 38500,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 20,
+          "hashtagName": "홈트"
+        },
+        {
+          "id": 21,
+          "hashtagName": "덤벨"
+        },
+        {
+          "id": 22,
+          "hashtagName": "소도구"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 10,
+      "name": "벤치와 덤벨로 갖춘 홈짐 구성",
+      "description": "인클라인 벤치, 20kg 조절 덤벨, 케틀벨, 매트로 집에 근력 운동 공간을 차리는 구성.",
+      "categoryId": 5,
+      "categoryName": "헬스",
+      "price": 223300,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "반석스포츠 스케일 원터치 인클라인벤치",
+          "linkUrl": "https://www.11st.co.kr/products/1853697472",
+          "price": 67320,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "데카트론 무게조절 덤벨 아령 세트 20kg (CORENGTH)",
+          "linkUrl": "https://www.decathlon.co.kr/p/%EC%9B%A8%EC%9D%B4%ED%8A%B8-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%8B%9D-%EC%A1%B0%EB%A6%BD-%EB%8D%A4%EB%B2%A8-%EC%84%B8%ED%8A%B8-20kg-corength-8018574.html",
+          "price": 109900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "데카트론 케틀벨 8kg (DOMYOS, 고무 밑면)",
+          "linkUrl": "https://www.decathlon.co.kr/kr_ko/kettlebell-8kg-cast-iron-rubber-base-ko-s152873.html",
+          "price": 27900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "고무나라 와이드 NBR 요가매트 10mm",
+          "linkUrl": "https://www.11st.co.kr/products/1909750320",
+          "price": 18180,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 23,
+          "hashtagName": "홈짐"
+        },
+        {
+          "id": 24,
+          "hashtagName": "벤치"
+        },
+        {
+          "id": 21,
+          "hashtagName": "덤벨"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 11,
+      "name": "다이소 홈베이킹 최소 구성",
+      "description": "저울, 볼, 거품기, 주걱, 머핀컵, 종이호일을 한 쇼핑몰에서 모아 홈베이킹을 시작하는 구성이다.",
+      "categoryId": 1,
+      "categoryName": "베이킹",
+      "price": 15000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "터치식 주방용 전자 저울 (다이소, 최대 약 1kg 미만)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1075666",
+          "price": 5000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "고급 믹싱볼 26cm (다이소, 스테인리스)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=16079",
+          "price": 2000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "원터치 무선 전동 거품기 (다이소)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1058025",
+          "price": 5000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "실리콘 미니 스패츌러 (다이소)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1044019",
+          "price": 1000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "실리콘 다용도 머핀컵 소형 6개입 (다이소)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1045451",
+          "price": 1000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "사각 종이 호일 20cm 40매입 (다이소)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1062854",
+          "price": 1000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 25,
+          "hashtagName": "다이소"
+        },
+        {
+          "id": 11,
+          "hashtagName": "최소구성"
+        },
+        {
+          "id": 26,
+          "hashtagName": "머핀"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 12,
+      "name": "쿠키·머핀 기본 도구 구성",
+      "description": "정밀 저울과 12구 머핀틀을 갖춰 쿠키나 머핀을 오븐으로 구울 때 쓰는 기본 도구 구성이다. 오븐은 포함하지 않았다.",
+      "categoryId": 1,
+      "categoryName": "베이킹",
+      "price": 57100,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "카스(CAS) 디지털 주방저울 K18 (1kg/0.1g)",
+          "linkUrl": "https://www.11st.co.kr/products/4475887880",
+          "price": 24000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "고급 믹싱볼 26cm (다이소, 스테인리스)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=16079",
+          "price": 2000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "원터치 무선 전동 거품기 (다이소)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1058025",
+          "price": 5000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "실리콘 미니 스패츌러 (다이소)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1044019",
+          "price": 1000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "코팅이 좋은 높은 머핀틀 12구 (쿡앤베이크)",
+          "linkUrl": "https://www.11st.co.kr/products/1687131602",
+          "price": 20900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "친환경 오븐 유산지 Brown 종이호일 33cm x 20m (쿡앤베이크)",
+          "linkUrl": "https://www.11st.co.kr/products/2929046667",
+          "price": 4200,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 27,
+          "hashtagName": "쿠키"
+        },
+        {
+          "id": 26,
+          "hashtagName": "머핀"
+        },
+        {
+          "id": 28,
+          "hashtagName": "계량"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 13,
+      "name": "미니 오븐·핸드믹서 포함 구성",
+      "description": "20L 미니 오븐과 핸드믹서까지 포함해 오븐이 없는 집에서 굽기부터 시작하는 구성이다.",
+      "categoryId": 1,
+      "categoryName": "베이킹",
+      "price": 136850,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "키친아트 미니오븐 20L (컨벡션)",
+          "linkUrl": "https://www.11st.co.kr/products/1224660928",
+          "price": 53750,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "브레드가든 스마트 핸드믹서 (300W/5단/스노우화이트)",
+          "linkUrl": "https://www.11st.co.kr/products/4071468028",
+          "price": 32000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "카스(CAS) 디지털 주방저울 K18 (1kg/0.1g)",
+          "linkUrl": "https://www.11st.co.kr/products/4475887880",
+          "price": 24000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "코팅이 좋은 높은 머핀틀 12구 (쿡앤베이크)",
+          "linkUrl": "https://www.11st.co.kr/products/1687131602",
+          "price": 20900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "친환경 오븐 유산지 Brown 종이호일 33cm x 20m (쿡앤베이크)",
+          "linkUrl": "https://www.11st.co.kr/products/2929046667",
+          "price": 4200,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "고급 믹싱볼 26cm (다이소, 스테인리스)",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=16079",
+          "price": 2000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 29,
+          "hashtagName": "미니오븐"
+        },
+        {
+          "id": 30,
+          "hashtagName": "핸드믹서"
+        },
+        {
+          "id": 26,
+          "hashtagName": "머핀"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 14,
+      "name": "다이소 한 곳 최소 주방 구성",
+      "description": "다이소몰 한 곳에서 조리도구 6종을 한 번에 사는 원룸 자취 주방 구성이다.",
+      "categoryId": 6,
+      "categoryName": "요리",
+      "price": 21500,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "불소 코팅 프라이팬 26cm",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=58660",
+          "price": 5000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "스텐 인덕션 편수 냄비 18cm",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1033598",
+          "price": 5000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "올 스테인리스 주방용 칼 30cm",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1055516",
+          "price": 3000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "네오플램 항균 도마 25X36cm",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1049155",
+          "price": 5000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "기본형 실리콘 뒤집개",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1026387",
+          "price": 2000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "일본제 콤팩트 계량 스푼 3종 세트",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=048010294",
+          "price": 1500,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 31,
+          "hashtagName": "자취요리"
+        },
+        {
+          "id": 32,
+          "hashtagName": "원룸주방"
+        },
+        {
+          "id": 11,
+          "hashtagName": "최소구성"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 15,
+      "name": "이케아 + 다이소 기본 주방 구성",
+      "description": "이케아의 논스틱 프라이팬·스테인리스 냄비·칼·도마에 다이소 뒤집개와 계량스푼을 더한, 가스·인덕션 모두에서 쓸 수 있는 기본 주방 구성이다.",
+      "categoryId": 6,
+      "categoryName": "요리",
+      "price": 77100,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "HEMKOMST 헴콤스트 프라이팬, 스테인리스/논스틱 코팅, 28cm",
+          "linkUrl": "https://www.ikea.com/kr/ko/p/hemkomst-frying-pan-stainless-steel-non-stick-coating-60580100/",
+          "price": 34900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "IKEA 365+ 이케아 365+ 냄비+뚜껑, 스테인리스, 3.0 l (지름 20cm)",
+          "linkUrl": "https://www.ikea.com/kr/ko/p/ikea-365-pot-with-lid-stainless-steel-60484245/",
+          "price": 19900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "VÖRDA 뵈르다 주방칼, 블랙, 20cm",
+          "linkUrl": "https://www.ikea.com/kr/ko/p/voerda-cooks-knife-black-00289237/",
+          "price": 14900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "LEGITIM 레기팀 도마, 화이트, 34x24cm",
+          "linkUrl": "https://www.ikea.com/kr/ko/p/legitim-chopping-board-white-30202266/",
+          "price": 3900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "네오플램 실리콘 타공 뒤집개",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=1059790",
+          "price": 2000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "일본제 콤팩트 계량 스푼 3종 세트",
+          "linkUrl": "https://www.daisomall.co.kr/pd/pdr/SCR_PDR_0001?pdNo=048010294",
+          "price": 1500,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 31,
+          "hashtagName": "자취요리"
+        },
+        {
+          "id": 33,
+          "hashtagName": "기본주방"
+        },
+        {
+          "id": 34,
+          "hashtagName": "인덕션가능"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 16,
+      "name": "종이책 독서 최소 구성",
+      "description": "종이책을 책상이나 침대에서 읽을 때 쓰는 독서대, 독서등, 책갈피를 갖춘 구성이다.",
+      "categoryId": 4,
+      "categoryName": "독서",
+      "price": 35000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "독서대 S301 (8단)",
+          "linkUrl": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=67196625",
+          "price": 11500,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "미니 무선 클립 독서등",
+          "linkUrl": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=393770887",
+          "price": 15800,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "튀어나오지 않는 스티키 북마크 (180매)",
+          "linkUrl": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=316087015",
+          "price": 4200,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "본투리드 투명 북마크 세트 (3개입)",
+          "linkUrl": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=363322136",
+          "price": 3500,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 35,
+          "hashtagName": "종이책"
+        },
+        {
+          "id": 36,
+          "hashtagName": "독서대"
+        },
+        {
+          "id": 2,
+          "hashtagName": "가성비"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
+    },
+    {
+      "id": 17,
+      "name": "전자책 단말기 기본 구성",
+      "description": "전자책 단말기 본체에 플립 커버 케이스와 저반사 보호필름을 더한 구성이다.",
+      "categoryId": 4,
+      "categoryName": "독서",
+      "price": 285300,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "모안 PANTONE6 (팬톤6)",
+          "linkUrl": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=360852818",
+          "price": 259000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "PANTONE6 (팬톤6) 플립 커버 케이스",
+          "linkUrl": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=360854662",
+          "price": 15900,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "MOAAN 모안 PANTONE6 팬톤6 종이질감 저반사 액정보호필름",
+          "linkUrl": "https://www.coupang.com/vp/products/9249496952",
+          "price": 10400,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 37,
+          "hashtagName": "전자책"
+        },
+        {
+          "id": 38,
+          "hashtagName": "단말기"
+        },
+        {
+          "id": 39,
+          "hashtagName": "이북리더"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-30T09:00:00",
+      "updatedAt": "2026-11-30T09:00:00"
     }
   ],
   "packComments": [],
-  "feeds": [
-    {
-      "feedId": 1,
-      "memberId": 1,
-      "description": "[임시] 피드 1",
-      "imageUrl": [],
-      "feedType": "INFO",
-      "categoryId": 2,
-      "hashtags": [],
-      "likeCount": 0,
-      "commentCount": 0,
-      "bookmarkCount": 0,
-      "createdAt": "2026-11-20T09:00:00",
-      "packId": 2
-    },
-    {
-      "feedId": 2,
-      "memberId": 1,
-      "description": "[임시] 피드 2",
-      "imageUrl": [],
-      "feedType": "INFO",
-      "categoryId": 3,
-      "hashtags": [],
-      "likeCount": 0,
-      "commentCount": 0,
-      "bookmarkCount": 0,
-      "createdAt": "2026-11-25T18:30:00",
-      "packId": 5
-    },
-    {
-      "feedId": 3,
-      "memberId": 1,
-      "description": "[임시] 피드 3",
-      "imageUrl": [],
-      "feedType": "INFO",
-      "categoryId": 2,
-      "hashtags": [],
-      "likeCount": 0,
-      "commentCount": 0,
-      "bookmarkCount": 0,
-      "createdAt": "2026-11-10T12:00:00"
-    }
-  ],
+  "feeds": [],
   "session": null,
   "likes": {
     "packIds": [],

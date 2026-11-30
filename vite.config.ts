@@ -23,6 +23,13 @@ export default defineConfig(({ command }) => {
       environment: 'node',
       env: { VITE_API_URL: 'http://localhost' },
       setupFiles: ['./src/test/setup.ts'],
+      // 테스트는 실제 시드가 아니라 값이 고정된 테스트 전용 fixture를 쓴다.
+      alias: [
+        {
+          find: /^.*fixtures\/seed\.json$/,
+          replacement: path.resolve(__dirname, './src/mocks/fixtures/seed.test.json'),
+        },
+      ],
       // 화면을 통째로 그리는 jsdom 파일의 첫 테스트는 컴퓨터가 바쁘면 기본 5초를 넘긴다.
       testTimeout: 15000,
     },

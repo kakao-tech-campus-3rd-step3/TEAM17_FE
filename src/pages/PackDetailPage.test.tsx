@@ -11,7 +11,7 @@ import Layout from '@/components/common/Layout';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 import { useStarterPackById } from '@/hooks/useStarterPacks';
 import { getDb } from '@/mocks/db';
-import seed from '@/mocks/fixtures/seed.json';
+import seed from '@/mocks/fixtures/seed.test.json';
 import { server } from '@/mocks/server';
 import PackDetailPage from '@/pages/PackDetailPage';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
@@ -70,6 +70,7 @@ describe('PackDetailPage', () => {
     expect(
       await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 C' })
     ).toBeInTheDocument();
+    expect(document.title).toBe('[임시] 캠핑 C | 장비빨');
     expect(summary().getByText('290,000원')).toBeInTheDocument();
     expect(summary().getByText('3개')).toBeInTheDocument();
     expect(summary().getByText('3곳')).toBeInTheDocument();

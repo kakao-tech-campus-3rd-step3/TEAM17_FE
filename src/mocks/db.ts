@@ -31,7 +31,7 @@ export type MockDb = {
 
 const STORAGE_KEY = 'jangbibbal-mock-db-v1';
 // seed.json이나 MockDb 모양을 바꾸면 올린다. 저장 키의 "-v1"은 그대로 둔다.
-export const SEED_VERSION = 2;
+export const SEED_VERSION = 3;
 
 const fromSeed = (): MockDb => structuredClone(seed) as unknown as MockDb;
 

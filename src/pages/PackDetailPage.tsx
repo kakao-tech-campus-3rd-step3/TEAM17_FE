@@ -46,6 +46,7 @@ export default function PackDetailPage() {
       ) : (
         pack && (
           <Fragment key={pack.id}>
+            <title>{`${pack.name} | 장비빨`}</title>
             <Crumb>
               {hobbyName && (
                 <>

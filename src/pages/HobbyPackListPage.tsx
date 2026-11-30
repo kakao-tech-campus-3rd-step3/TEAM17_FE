@@ -67,6 +67,7 @@ export default function HobbyPackListPage() {
 
   return (
     <Main>
+      <title>{`${hobby.name} 스타터팩 | 장비빨`}</title>
       <Head>
         <Title>
           <HobbyChip hobby={hobby} size={46} />
