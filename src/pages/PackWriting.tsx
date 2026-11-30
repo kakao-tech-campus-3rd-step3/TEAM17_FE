@@ -17,7 +17,10 @@ import LinkWriting from '@/components/pack_feed_writing/LinkWriting';
 import HobbyTag from '@/components/pack_feed_writing/HobbyTag';
 import HashTag from '@/components/pack_feed_writing/HashTag';
 import Price from '@/components/pack_feed_writing/Price';
+import { getHobbyById } from '@/constants/categories';
+import { ROUTE_PATHS } from '@/constants/routePaths';
 import { useUploadPack } from '@/hooks/useUploadPack';
+import { buildListPath } from '@/utils/listParams';
 import type { WriteProduct } from '@/types/Product';
 
 const PackWriting = () => {
@@ -77,7 +80,12 @@ const PackWriting = () => {
         hashtagNames: tags,
       },
       {
-        onSuccess: () => navigate('/starterpack'), 
+        // 새 팩의 상세로 간다. 응답에 id가 없으면 고른 취미의 목록으로 간다.
+        onSuccess: (created) => {
+          const hobby = getHobbyById(categoryId);
+          if (created?.id) navigate(ROUTE_PATHS.starterPackDetail(created.id));
+          else navigate(hobby ? buildListPath(hobby) : ROUTE_PATHS.starterPacks);
+        },
       }
     );
   };
