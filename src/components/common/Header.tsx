@@ -1,86 +1,66 @@
-import React from 'react';
-import {
-  HeaderWrap,
-  BrandWrapper,
-  Brand,
-  Logo,
-  Actions,
-  GhostLink,
-  PrimaryLink,
-  IconButton,
-  Avatar,
-  LogoutButton,
-} from '@/components/common/Header.styles';
-import { Link } from 'react-router-dom';
-
 import { User as UserIcon } from 'lucide-react';
-import LogoImg from '@/assets/Logo.svg';
+import { useNavigate } from 'react-router-dom';
 
-type HeaderProps = {
-  isAuthenticated?: boolean;
-  userName?: string;
-  avatarUrl?: string;
-  onLoginClick?: () => void;
-  onSignUpClick?: () => void;
-  onLogoutClick?: () => void;
-  onProfileClick?: () => void;
-};
+import { HobbyIcon } from '@/components/pack/HobbyVisual';
+import { HOBBIES } from '@/constants/categories';
+import { ROUTE_PATHS } from '@/constants/routePaths';
+import { useActiveHobbyId } from '@/hooks/useActiveHobbyId';
+import { useAuth } from '@/hooks/useAuth';
+import { buildListPath } from '@/utils/listParams';
 
-const Header: React.FC<HeaderProps> = ({
-  isAuthenticated = false,
-  userName,
-  avatarUrl,
-  onLoginClick,
-  onSignUpClick,
-  onLogoutClick,
-  onProfileClick,
-}) => {
+import {
+  Bar,
+  Logo,
+  Menu,
+  MenuLink,
+  ProfileButton,
+  Right,
+  TextButton,
+  TextLink,
+} from '@/components/common/Header.styles';
+
+export default function Header() {
+  const { isLogin, loading, logout } = useAuth();
+  const navigate = useNavigate();
+  const activeId = useActiveHobbyId();
+
   return (
-    <HeaderWrap>
-      <BrandWrapper as={Link} to="/">
-        <Brand aria-label="홈으로 이동" title="홈으로 이동">
-          장비빨
-        </Brand>
-        <Logo src={LogoImg} />
-      </BrandWrapper>
-
-      <Actions>
-        {isAuthenticated ? (
+    <Bar>
+      <Logo to={ROUTE_PATHS.home}>
+        <HobbyIcon name="wrench" />
+        장비빨
+      </Logo>
+      {/* NavLink는 search를 보지 않아 여섯 개가 모두 활성이 되므로 Link에 aria-current를 직접 준다 */}
+      <Menu aria-label="취미">
+        {HOBBIES.map((hobby) => (
+          <MenuLink
+            key={hobby.id}
+            to={buildListPath(hobby)}
+            aria-current={hobby.id === activeId ? 'page' : undefined}
+          >
+            {hobby.name}
+          </MenuLink>
+        ))}
+      </Menu>
+      {/* 세션 확인 중에는 비워 둔다. 로그인한 사람에게 "로그인"이 잠깐 보였다 바뀌지 않게 한다. */}
+      <Right>
+        {loading ? null : isLogin ? (
           <>
-            <LogoutButton onClick={onLogoutClick}>로그아웃</LogoutButton>
-
-            {avatarUrl ? (
-              <IconButton
-                onClick={onProfileClick}
-                aria-label={userName ? `${userName} 프로필 열기` : '프로필 열기'}
-                title={userName}
-              >
-                <Avatar src={avatarUrl} alt={userName ?? 'User'} />
-              </IconButton>
-            ) : (
-              <IconButton
-                onClick={onProfileClick}
-                aria-label={userName ? `${userName} 프로필 열기` : '프로필 열기'}
-                title={userName}
-              >
-                <UserIcon size={16} />
-                <span style={{ fontSize: 12, fontWeight: 700 }}>{userName?.[0] ?? 'U'}</span>
-              </IconButton>
-            )}
+            <TextButton type="button" onClick={logout}>
+              로그아웃
+            </TextButton>
+            <ProfileButton
+              type="button"
+              aria-label="프로필 열기"
+              onClick={() => navigate(ROUTE_PATHS.myPage)}
+            >
+              <UserIcon size={16} />
+            </ProfileButton>
           </>
         ) : (
-          <>
-            <GhostLink to="/login" onClick={onLoginClick} aria-label="로그인 페이지로 이동">
-              로그인
-            </GhostLink>
-            <PrimaryLink to="/signup/profile" onClick={onSignUpClick} aria-label="회원가입 시작">
-              회원가입
-            </PrimaryLink>
-          </>
+          <TextLink to={ROUTE_PATHS.login}>로그인</TextLink>
         )}
-      </Actions>
-    </HeaderWrap>
+      </Right>
+    </Bar>
   );
-};
-
-export default Header;
+}

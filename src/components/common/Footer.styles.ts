@@ -1,87 +1,30 @@
 import styled from 'styled-components';
-import { Link } from 'react-router-dom';
 
-export const FooterWrap = styled.footer`
-  background-color: #1f2937;
-  color: #ffffff;
-  padding: 2rem 1rem;
-  margin-top: 2rem;
-`;
+import { tokens } from '@/styles/tokens';
 
-export const Container = styled.div`
-  max-width: 28rem;
-  margin: 0 auto;
-`;
+// 내용은 화면들과 같은 1360px 틀(좌우 40px) 안에 두고, 위 줄은 화면 끝까지 긋는다.
+// 줄 높이·줄바꿈은 시안의 기본값으로, GlobalStyle의 body 값(line-height 1.5)을 덮는다.
+export const Wrap = styled.footer`
+  display: flex;
+  gap: 20px;
+  margin-top: 80px;
+  padding: 28px max(40px, calc((100% - 1360px) / 2 + 40px));
+  border-top: 1px solid #f0e2d6;
+  font-size: 13px;
+  line-height: normal;
+  color: #8a8a8a;
+  word-break: keep-all;
 
-export const Top = styled.div`
-  text-align: center;
-  margin-bottom: 1.5rem;
-`;
-
-export const Brand = styled.div`
-  color: #f97316;
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: 0.5rem;
-`;
-
-export const Slogan = styled.p`
-  color: #d1d5db;
-  font-size: 0.875rem;
-`;
-
-export const LinksGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-`;
-
-export const Column = styled.div``;
-
-export const ColumnTitle = styled.h4`
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
-`;
-
-export const List = styled.ul`
-  list-style: none;
-  padding-left: 0;
-  margin: 0;
-  font-size: 0.75rem;
-  color: #d1d5db;
-  line-height: 1.25rem;
-`;
-
-export const ListItem = styled.li`
-  & + & {
-    margin-top: 0.25rem;
+  @media (max-width: 768px) {
+    padding: 28px 16px;
   }
 `;
 
-export const ListLink = styled(Link)`
-  color: #d1d5db;
+export const Brand = styled.b`
+  color: ${tokens.palette.orange};
+`;
+
+export const Contact = styled.a`
+  color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease;
-
-  &:hover {
-    color: #ffffff;
-    text-decoration: underline;
-  }
-
-  &:visited {
-    color: #d1d5db;
-  }
-`;
-
-export const Bottom = styled.div`
-  border-top: 1px solid #374151;
-  padding-top: 1rem;
-  text-align: center;
-`;
-
-export const Copy = styled.p`
-  font-size: 0.75rem;
-  color: #9ca3af;
 `;
