@@ -8,10 +8,11 @@ import { theme } from '@/styles/theme';
 import LocationProbe from '@/test/LocationProbe';
 
 import type { RenderResult } from '@testing-library/react';
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import type { AuthContextType } from '@/types/auth';
 
 // path를 주면 ui는 그 경로에만 그려지고, 다른 주소로 가면 LocationProbe가 그 주소를 보인다.
+// Provider들은 wrapper로 넘겨서 rerender해도 그대로 남는다(QueryClient와 라우터 위치도 유지).
 export function renderWithProviders(
   ui: ReactElement,
   { route, path, auth }: { route?: string; path?: string; auth?: Partial<AuthContextType> } = {}
@@ -26,7 +27,7 @@ export function renderWithProviders(
     ...auth,
   };
 
-  return render(
+  const wrapper = ({ children }: { children: ReactNode }) => (
     <ThemeProvider theme={theme}>
       <QueryClientProvider client={queryClient}>
         <AuthContext.Provider value={authValue}>
@@ -36,7 +37,7 @@ export function renderWithProviders(
             future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
           >
             <Routes>
-              <Route path={path ?? '*'} element={ui} />
+              <Route path={path ?? '*'} element={children} />
               {path && <Route path="*" element={<LocationProbe />} />}
             </Routes>
           </MemoryRouter>
@@ -44,4 +45,6 @@ export function renderWithProviders(
       </QueryClientProvider>
     </ThemeProvider>
   );
+
+  return render(ui, { wrapper });
 }
