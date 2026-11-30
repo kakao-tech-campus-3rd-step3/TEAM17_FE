@@ -87,7 +87,9 @@
       "bookmarkCount": 2,
       "commentCount": 0,
       "authorNickname": "데모 계정",
-      "memberId": 1
+      "memberId": 1,
+      "createdAt": "2026-09-14T10:00:00",
+      "updatedAt": "2026-11-02T09:30:00"
     },
     {
       "id": 2,
@@ -130,7 +132,9 @@
       "bookmarkCount": 1,
       "commentCount": 0,
       "authorNickname": "데모 계정",
-      "memberId": 1
+      "memberId": 1,
+      "createdAt": "2026-09-20T14:00:00",
+      "updatedAt": "2026-09-20T14:00:00"
     },
     {
       "id": 3,
@@ -172,7 +176,9 @@
       "bookmarkCount": 0,
       "commentCount": 0,
       "authorNickname": "데모 계정",
-      "memberId": 1
+      "memberId": 1,
+      "createdAt": "2026-10-01T08:00:00",
+      "updatedAt": "2026-10-28T21:10:00"
     },
     {
       "id": 4,
@@ -208,7 +214,9 @@
       "bookmarkCount": 1,
       "commentCount": 0,
       "authorNickname": "데모 계정",
-      "memberId": 1
+      "memberId": 1,
+      "createdAt": "2026-10-11T11:00:00",
+      "updatedAt": "2026-10-11T11:00:00"
     },
     {
       "id": 5,
@@ -244,7 +252,9 @@
       "bookmarkCount": 2,
       "commentCount": 0,
       "authorNickname": "데모 계정",
-      "memberId": 1
+      "memberId": 1,
+      "createdAt": "2026-10-15T07:30:00",
+      "updatedAt": "2026-11-20T07:30:00"
     },
     {
       "id": 6,
@@ -279,7 +289,9 @@
       "bookmarkCount": 0,
       "commentCount": 0,
       "authorNickname": "데모 계정",
-      "memberId": 1
+      "memberId": 1,
+      "createdAt": "2026-10-22T19:00:00",
+      "updatedAt": "2026-10-22T19:00:00"
     },
     {
       "id": 7,
@@ -315,7 +327,99 @@
       "bookmarkCount": 1,
       "commentCount": 0,
       "authorNickname": "데모 계정",
-      "memberId": 1
+      "memberId": 1,
+      "createdAt": "2026-11-03T12:00:00",
+      "updatedAt": "2026-11-03T12:00:00"
+    },
+    {
+      "id": 8,
+      "name": "[임시] 캠핑 E",
+      "description": "",
+      "categoryId": 2,
+      "categoryName": "캠핑",
+      "price": 340000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "텐트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000018",
+          "price": 200000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "타프",
+          "linkUrl": "https://www.gmarket.co.kr/vp/products/0000019",
+          "price": 90000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "의자",
+          "linkUrl": "https://www.11st.co.kr/vp/products/0000020",
+          "price": 50000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 2,
+          "hashtagName": "캠핑"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-10T10:00:00",
+      "updatedAt": "2026-11-10T10:00:00"
+    },
+    {
+      "id": 9,
+      "name": "[임시] 캠핑 F",
+      "description": "",
+      "categoryId": 2,
+      "categoryName": "캠핑",
+      "price": 420000,
+      "mainImageUrl": "",
+      "items": [
+        {
+          "name": "텐트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000021",
+          "price": 250000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "침낭",
+          "linkUrl": "https://smartstore.naver.com/vp/products/0000022",
+          "price": 100000,
+          "description": "",
+          "imageUrl": ""
+        },
+        {
+          "name": "매트",
+          "linkUrl": "https://www.coupang.com/vp/products/0000023",
+          "price": 70000,
+          "description": "",
+          "imageUrl": ""
+        }
+      ],
+      "hashtags": [
+        {
+          "id": 2,
+          "hashtagName": "캠핑"
+        }
+      ],
+      "likeCount": 0,
+      "bookmarkCount": 0,
+      "commentCount": 0,
+      "authorNickname": "데모 계정",
+      "memberId": 1,
+      "createdAt": "2026-11-18T16:00:00",
+      "updatedAt": "2026-11-18T16:00:00"
     }
   ],
   "packComments": [],
@@ -331,7 +435,7 @@
       "likeCount": 0,
       "commentCount": 0,
       "bookmarkCount": 0,
-      "createdAt": "2025-01-01T00:00:00",
+      "createdAt": "2026-11-20T09:00:00",
       "packId": 2
     },
     {
@@ -345,7 +449,7 @@
       "likeCount": 0,
       "commentCount": 0,
       "bookmarkCount": 0,
-      "createdAt": "2025-01-01T00:00:00",
+      "createdAt": "2026-11-25T18:30:00",
       "packId": 5
     },
     {
@@ -359,7 +463,7 @@
       "likeCount": 0,
       "commentCount": 0,
       "bookmarkCount": 0,
-      "createdAt": "2025-01-01T00:00:00"
+      "createdAt": "2026-11-10T12:00:00"
     }
   ],
   "session": null,

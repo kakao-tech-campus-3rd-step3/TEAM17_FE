@@ -31,7 +31,7 @@ const PACK_COMMENT_DEFAULT_SIZE = 10;
 // 모든 스타터팩 목록 관리하는 훅
 export const useStarterPack = () => {
   const {
-    data: starterPack = [],
+    data,
     isLoading: loading,
     error,
     refetch,
@@ -50,7 +50,9 @@ export const useStarterPack = () => {
   };
 
   return {
-    starterPack,
+    starterPack: data ?? [],
+    // 응답을 받았는지(빈 목록 포함). 다시 받기에 실패해도 받아 둔 응답은 남는다.
+    loaded: data !== undefined,
     loading,
     error: error
       ? createUserFriendlyMessage(
@@ -86,6 +88,8 @@ export const useStarterPackById = (id: number) => {
 
   return {
     starterPack,
+    // 응답을 받았는지. 다시 받기에 실패해도 받아 둔 응답은 남는다.
+    loaded: starterPack !== undefined,
     loading,
     error: error
       ? createUserFriendlyMessage(

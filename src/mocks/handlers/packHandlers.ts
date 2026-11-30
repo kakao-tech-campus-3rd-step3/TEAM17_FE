@@ -6,13 +6,15 @@ import { checkCsrf, getSessionMemberId, notFound, pageOf, toggleId, unauthorized
 import type { RawStarterPack } from '@/adapters/starterPackAdapter';
 import type { StoredComment } from '../db';
 
+// 목의 저장·좋아요는 데모 계정 하나의 것이다. 세션이 없는 방문자에게는 누르지 않은 상태로 답한다.
 const withStatus = (pack: RawStarterPack): RawStarterPack => {
   const { likes, bookmarks } = getDb();
+  const signedIn = getSessionMemberId() !== null;
   return {
     ...pack,
     interactionStatusResponseDto: {
-      isLiked: likes.packIds.includes(pack.id),
-      isBookmarked: bookmarks.packIds.includes(pack.id),
+      isLiked: signedIn && likes.packIds.includes(pack.id),
+      isBookmarked: signedIn && bookmarks.packIds.includes(pack.id),
     },
   };
 };
@@ -20,6 +22,7 @@ const withStatus = (pack: RawStarterPack): RawStarterPack => {
 const toCommentResponse = (comment: StoredComment, memberId: number | null): StoredComment => ({
   ...comment,
   isMine: comment.author.id === memberId,
+  isLiked: memberId !== null && comment.isLiked,
 });
 
 const findPack = (id: unknown) => getDb().packs.find((pack) => pack.id === Number(id));
@@ -111,5 +114,18 @@ export const packHandlers = [
     saveDb();
 
     return HttpResponse.json(toCommentResponse(comment, memberId));
+  }),
+
+  http.post('*/api/starterPack/comments/:commentId/like', ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
+    if (getSessionMemberId() === null) return unauthorized();
+    const comment = getDb().packComments.find((c) => c.id === Number(params.commentId));
+    if (!comment) return notFound();
+
+    comment.isLiked = !comment.isLiked;
+    comment.likeCount = Math.max(0, comment.likeCount + (comment.isLiked ? 1 : -1));
+    saveDb();
+    return HttpResponse.json({ likeCount: comment.likeCount, isLiked: comment.isLiked });
   }),
 ];

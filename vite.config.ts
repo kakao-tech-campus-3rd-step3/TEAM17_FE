@@ -22,6 +22,9 @@ export default defineConfig(({ command }) => {
     test: {
       environment: 'node',
       env: { VITE_API_URL: 'http://localhost' },
+      setupFiles: ['./src/test/setup.ts'],
+      // 화면을 통째로 그리는 jsdom 파일의 첫 테스트는 컴퓨터가 바쁘면 기본 5초를 넘긴다.
+      testTimeout: 15000,
     },
     server: isDev
       ? {

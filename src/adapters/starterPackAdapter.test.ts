@@ -25,6 +25,11 @@ describe('toStarterPack', () => {
     expect(toStarterPack(raw({ items: null })).items).toEqual([]);
   });
 
+  test('hashtags가 없거나 null이면 빈 배열로 만든다', () => {
+    expect(toStarterPack(raw({ hashtags: undefined })).hashtags).toEqual([]);
+    expect(toStarterPack(raw({ hashtags: null })).hashtags).toEqual([]);
+  });
+
   test('BE 모양의 interactionStatusResponseDto를 읽는다', () => {
     const pack = toStarterPack(
       raw({ interactionStatusResponseDto: { isLiked: true, isBookmarked: false } })
