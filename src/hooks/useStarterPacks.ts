@@ -211,7 +211,11 @@ export const useStarterPackLike = (id: number) => {
   const toggleLikeMutation = useMutation({
     mutationFn: () => toggleStarterPackLike(id),
     onMutate: async () => {
-      await queryClient.cancelQueries({ queryKey: QUERY_KEYS.starterPacks.detail(id) });
+      // 이 팩 쿼리만 멈춘다. 키 앞부분이 같은 댓글 쿼리(detail(id) 아래)까지 멈추면 첫 불러오기가 버려진다.
+      await queryClient.cancelQueries({
+        queryKey: QUERY_KEYS.starterPacks.detail(id),
+        exact: true,
+      });
 
       const previousPack = queryClient.getQueryData(QUERY_KEYS.starterPacks.detail(id));
 
@@ -302,7 +306,11 @@ export const useStarterPackBookmark = (id: number) => {
   const toggleBookmarkMutation = useMutation({
     mutationFn: () => toggleStarterPackBookmark(id),
     onMutate: async () => {
-      await queryClient.cancelQueries({ queryKey: QUERY_KEYS.starterPacks.detail(id) });
+      // 이 팩 쿼리만 멈춘다. 키 앞부분이 같은 댓글 쿼리(detail(id) 아래)까지 멈추면 첫 불러오기가 버려진다.
+      await queryClient.cancelQueries({
+        queryKey: QUERY_KEYS.starterPacks.detail(id),
+        exact: true,
+      });
 
       const previousPack = queryClient.getQueryData(QUERY_KEYS.starterPacks.detail(id));
 
@@ -486,6 +494,8 @@ export const usePackComments = (
   return {
     comments,
     totalCount: commentsResponse?.totalElements || 0,
+    // 응답을 받았는지(빈 목록 포함). 다시 받기에 실패해도 받아 둔 응답은 남는다.
+    loaded: commentsResponse !== undefined,
     loading,
     error: error
       ? createUserFriendlyMessage(parseAxiosError(error), '댓글을 불러오는데 실패했습니다.')

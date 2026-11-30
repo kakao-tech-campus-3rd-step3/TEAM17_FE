@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 
 import { tokens } from '@/styles/tokens';
+import { visuallyHidden } from '@/styles/visuallyHidden';
 
 const MOBILE = '@media (max-width: 768px)';
 
@@ -47,15 +48,8 @@ export const Kicker = styled.p`
   color: #b8642a;
 `;
 
-// 화면에는 보이지 않고 화면 읽기에만 읽힌다.
 export const HiddenTitle = styled.h1`
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
+  ${visuallyHidden}
 `;
 
 export const Lines = styled.div`

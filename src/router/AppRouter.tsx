@@ -4,9 +4,9 @@ import { ROUTE_PATHS } from '@/constants/routePaths';
 
 import Home from '@/pages/Home';
 import HobbyPackListPage from '@/pages/HobbyPackListPage';
+import PackDetailPage from '@/pages/PackDetailPage';
 import SignupProfile from '@/pages/SignupProfile';
 import SignupAccount from '@/pages/SignupAccount';
-import StarterPackDetailPageSuspense from '@/pages/suspense/StarterPackDetailPageSuspense';
 import FeedPageSuspense from '@/pages/suspense/FeedPageSuspense';
 import FeedDetailPageSuspense from '@/pages/suspense/FeedDetailPageSuspense';
 import Layout from '@/components/common/Layout';
@@ -22,14 +22,11 @@ export const AppRouter = () => (
     <Route element={<Layout />}>
       <Route path={ROUTE_PATHS.home} element={<Home />} />
       <Route path={ROUTE_PATHS.starterPacks} element={<HobbyPackListPage />} />
+      <Route path={`${ROUTE_PATHS.starterPacks}/:id`} element={<PackDetailPage />} />
       <Route element={<LegacyPageContainer />}>
         <Route path={ROUTE_PATHS.signupProfile} element={<SignupProfile />} />
         <Route path={ROUTE_PATHS.signupAccount} element={<SignupAccount />} />
         <Route path={ROUTE_PATHS.login} element={<Login />} />
-        <Route
-          path={`${ROUTE_PATHS.starterPacks}/:id`}
-          element={<StarterPackDetailPageSuspense />}
-        />
         <Route
           path={`${ROUTE_PATHS.myPage}/:userId`}
           element={<MyPage />} // 다른 사람 페이지는 로그인 없어도 조회 가능
