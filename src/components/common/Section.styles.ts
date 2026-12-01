@@ -1,11 +1,9 @@
 import styled from 'styled-components';
 
 import { Chip } from '@/components/pack/HobbyVisual.styles';
-import { tokens } from '@/styles/tokens';
+import { color, media } from '@/styles/system';
 
-const MOBILE = '@media (max-width: 768px)';
-
-// 홈 섹션 틀(확정 시안 home-v5): 섹션 위 64px, 머리 아래 22px, 제목 30px/800. 세 섹션이 같이 쓴다.
+// 섹션 틀(확정 시안 home-v5): 섹션 위 64px, 머리 아래 22px, 제목 30px/800. 여러 화면의 섹션이 같이 쓴다.
 export const Section = styled.section`
   margin-top: 64px;
 `;
@@ -27,9 +25,9 @@ export const SectionTitle = styled.h2`
   font-size: 30px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
 
-  ${MOBILE} {
+  ${media.mobile} {
     gap: 10px;
     font-size: 24px;
 

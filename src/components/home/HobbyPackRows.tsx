@@ -8,7 +8,7 @@ import { buildListPath } from '@/utils/listParams';
 import type { StarterPack } from '@/types/StarterPack';
 
 import { MoreLink } from '@/components/home/HobbyPackRows.styles';
-import { Section, SectionHead, SectionTitle } from '@/components/home/HomeSection.styles';
+import { Section, SectionHead, SectionTitle } from '@/components/common/Section.styles';
 import { PackGrid } from '@/components/pack/PackCard.styles';
 
 // 팩이 있는 취미만 GNB 순서로 한 행씩 그린다. 카드는 저장 수가 많은 순(같으면 id 순)으로 4개까지.

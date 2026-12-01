@@ -53,7 +53,6 @@ const PENDING: string[] = [
   'src/components/home/HobbyBrowse.styles.ts',
   'src/components/home/HobbyPackRows.styles.ts',
   'src/components/home/HomeReviews.styles.ts',
-  'src/components/home/HomeSection.styles.ts',
   'src/components/pack/HobbyVisual.tsx',
   'src/components/pack/PackCard.styles.ts',
   'src/components/packdetail/PackComments.styles.ts',
