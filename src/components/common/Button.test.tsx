@@ -47,6 +47,11 @@ describe('Button', () => {
     expect(button).toHaveAttribute('type', 'submit');
   });
 
+  test('type을 주지 않으면 button이라 폼을 제출하지 않는다', () => {
+    renderWithProviders(<Button>등록</Button>);
+    expect(screen.getByRole('button')).toHaveAttribute('type', 'button');
+  });
+
   test('ButtonLink는 링크다', () => {
     renderWithProviders(<ButtonLink to="/pack-writing">내 조합 올리기</ButtonLink>);
     expect(screen.getByRole('link', { name: '내 조합 올리기' })).toHaveAttribute(

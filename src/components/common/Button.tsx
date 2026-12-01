@@ -14,6 +14,8 @@ export function Button({
   variant = 'solid',
   size = 'md',
   loading = false,
+  // 폼 안에서 모르고 제출되지 않게 기본은 button이다
+  type = 'button',
   disabled,
   children,
   ...rest
@@ -21,6 +23,7 @@ export function Button({
   return (
     <StyledButton
       {...rest}
+      type={type}
       $variant={variant}
       $size={size}
       disabled={disabled || loading}
