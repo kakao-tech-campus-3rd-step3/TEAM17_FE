@@ -1,7 +1,9 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
+import { ButtonLink } from '@/components/common/Button';
 import ErrorUI from '@/components/common/ErrorUI';
 import Skeleton from '@/components/common/Skeleton';
+import { SegmentedOption, TogglePill } from '@/components/common/Toggle';
 import { HobbyChip } from '@/components/pack/HobbyVisual';
 import PackCard from '@/components/pack/PackCard';
 import { PACK_CONDITIONS } from '@/constants/packConditions';
@@ -17,18 +19,7 @@ import type { PackCondition } from '@/constants/packConditions';
 import type { ListSort } from '@/utils/listParams';
 
 import { PackGrid } from '@/components/pack/PackCard.styles';
-import {
-  Condition,
-  Conditions,
-  Empty,
-  Head,
-  Main,
-  Meta,
-  SortButton,
-  SortToggle,
-  Title,
-  WriteLink,
-} from '@/pages/HobbyPackListPage.styles';
+import { Conditions, Empty, Head, Main, Meta, Sort, Title } from '@/pages/HobbyPackListPage.styles';
 
 // 상태는 주소에만 있다. 조건·정렬을 바꾸면 새 주소로 이동해서(replace 없이) 뒤로 가기와 링크 공유가 된다.
 // 머리와 조건 알약은 주소만으로 그리고, 팩 수와 카드는 팩과 피드를 다 받은 뒤에 그린다. 받았는지는 받은 것이
@@ -79,29 +70,24 @@ export default function HobbyPackListPage() {
             팩 <b>{visible.length}</b>개{minTotal !== null && ` · ${formatStartingPrice(minTotal)}`}
           </Meta>
         )}
-        <SortToggle role="group" aria-label="합계 정렬">
-          <SortButton type="button" aria-pressed={sort === 'asc'} onClick={() => changeSort('asc')}>
+        <Sort aria-label="합계 정렬">
+          <SegmentedOption pressed={sort === 'asc'} onClick={() => changeSort('asc')}>
             낮은 순
-          </SortButton>
-          <SortButton
-            type="button"
-            aria-pressed={sort === 'desc'}
-            onClick={() => changeSort('desc')}
-          >
+          </SegmentedOption>
+          <SegmentedOption pressed={sort === 'desc'} onClick={() => changeSort('desc')}>
             높은 순
-          </SortButton>
-        </SortToggle>
+          </SegmentedOption>
+        </Sort>
       </Head>
       <Conditions>
         {PACK_CONDITIONS.map(({ key, label }) => (
-          <Condition
+          <TogglePill
             key={key}
-            type="button"
-            aria-pressed={conditions.includes(key)}
+            pressed={conditions.includes(key)}
             onClick={() => toggleCondition(key)}
           >
             {label}
-          </Condition>
+          </TogglePill>
         ))}
       </Conditions>
       {failed ? (
@@ -114,7 +100,9 @@ export default function HobbyPackListPage() {
         <ErrorUI type="unknown" onRetry={refreshFeeds} />
       ) : visible.length === 0 ? (
         <Empty>
-          <WriteLink to={ROUTE_PATHS.packWriting}>내 조합 올리기</WriteLink>
+          <ButtonLink variant="solid" size="lg" to={ROUTE_PATHS.packWriting}>
+            내 조합 올리기
+          </ButtonLink>
         </Empty>
       ) : (
         <PackGrid>

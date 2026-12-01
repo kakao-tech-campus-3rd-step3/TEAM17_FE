@@ -49,7 +49,6 @@ const PENDING: string[] = [
   'src/components/packdetail/PackReviews.styles.ts',
   'src/components/packdetail/PackTop.styles.ts',
   'src/components/packdetail/PriceLadder.styles.ts',
-  'src/pages/HobbyPackListPage.styles.ts',
   'src/pages/PackDetailPage.styles.ts',
 ];
 
