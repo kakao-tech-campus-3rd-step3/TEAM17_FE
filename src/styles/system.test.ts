@@ -45,16 +45,23 @@ const files = [
 // 아직 옮기지 않은 파일. 옮길 때마다 줄이고, 다 옮기면 빈 배열이 된다.
 const PENDING: string[] = [];
 
-// 히어로는 브랜드 면이라 그 자리에만 있는 색 두 개를 남긴다.
+// 그 자리에만 있는 색. 히어로는 브랜드 면이고, 취미 색(팔레트)은 히어로 칩, 취미 칩, 가격 사다리의 차이 표시만 쓴다.
 const ALLOWED: Record<string, string[]> = {
   'src/components/home/Hero.styles.ts': ['#b8642a', 'rgba(255, 255, 255, 0.18)'],
+  'src/components/home/Hero.tsx': ['tokens.palette.'],
+  'src/components/pack/HobbyVisual.tsx': ['tokens.palette['],
+  'src/components/packdetail/PriceLadder.styles.ts': [
+    'tokens.palette.cobalt',
+    'tokens.palette.brown',
+  ],
 };
 
 const FORBIDDEN = [
   /#[0-9a-fA-F]{3,8}\b/g,
   /rgba?\([^)]*\)/g,
   /tokens\.colors\./g,
-  /'@media \(max-width: 768px\)'/g,
+  /tokens\.palette[.[]/g,
+  /max-width:\s*768px/g,
 ];
 
 describe('색 규칙', () => {
@@ -69,6 +76,14 @@ describe('색 규칙', () => {
       expect(found).toEqual([]);
     }
   );
+
+  test('검사 범위로 적은 공용·화면 파일이 모두 있다', () => {
+    const expected = [
+      ...[...COMMON].map((name) => `src/components/common/${name}`),
+      ...[...PAGES].map((name) => `src/pages/${name}`),
+    ];
+    expect(expected.filter((file) => !files.includes(file))).toEqual([]);
+  });
 
   test('PENDING에는 검사 범위의 파일만 있다', () => {
     expect(PENDING.filter((file) => !files.includes(file))).toEqual([]);
