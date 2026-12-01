@@ -44,13 +44,6 @@ const files = [
 
 // 아직 옮기지 않은 파일. 옮길 때마다 줄이고, 다 옮기면 빈 배열이 된다.
 const PENDING: string[] = [
-  'src/components/common/Header.styles.ts',
-  'src/components/common/Footer.styles.ts',
-  'src/components/home/Hero.styles.ts',
-  'src/components/home/Hero.tsx',
-  'src/components/home/HobbyBrowse.styles.ts',
-  'src/components/home/HobbyPackRows.styles.ts',
-  'src/components/home/HomeReviews.styles.ts',
   'src/components/pack/HobbyVisual.tsx',
   'src/components/pack/PackCard.styles.ts',
   'src/components/packdetail/PackComments.styles.ts',
@@ -58,7 +51,6 @@ const PENDING: string[] = [
   'src/components/packdetail/PackReviews.styles.ts',
   'src/components/packdetail/PackTop.styles.ts',
   'src/components/packdetail/PriceLadder.styles.ts',
-  'src/pages/Home.styles.ts',
   'src/pages/HobbyPackListPage.styles.ts',
   'src/pages/PackDetailPage.styles.ts',
 ];

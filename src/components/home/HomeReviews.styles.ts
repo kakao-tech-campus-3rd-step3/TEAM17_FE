@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
+import { color, media } from '@/styles/system';
 
 // 모양은 확정 시안 home-v5의 후기 카드. 모바일은 pack-detail-v4c의 후기처럼 한 칸이다.
 // 1024px 이하에서 세 칸이면 팩 알약에 팩 이름이 들어갈 자리가 없어서(769px에서 0~9px) 두 칸으로 줄인다.
@@ -19,7 +17,7 @@ export const Cards = styled.ul`
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     grid-template-columns: minmax(0, 1fr);
   }
 `;
@@ -29,7 +27,7 @@ export const Card = styled.li`
   flex-direction: column;
   padding: 26px 26px 22px;
   border-radius: 24px;
-  background: ${tokens.palette.board};
+  background: ${color.surfaceSub};
 `;
 
 // 내용과의 간격(12px)을 태그 쪽에 둬서, 태그가 없으면 간격도 없다.
@@ -41,10 +39,10 @@ export const Tag = styled.span`
   margin-bottom: 12px;
   padding: 0 10px;
   border-radius: 999px;
-  background: #fff;
+  background: ${color.surface};
   font-size: 12px;
   font-weight: 600;
-  color: ${tokens.palette.brown};
+  color: ${color.text};
   white-space: nowrap;
 `;
 
@@ -55,14 +53,14 @@ export const Quote = styled.p`
   font-size: 16px;
   font-weight: 500;
   line-height: 1.6;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   overflow-wrap: anywhere;
 `;
 
 export const Who = styled.div`
   margin-top: 14px;
   font-size: 13px;
-  color: ${tokens.palette.brown};
+  color: ${color.textSub};
   overflow-wrap: anywhere;
 `;
 
@@ -73,8 +71,8 @@ export const PackPill = styled(Link)`
   margin-top: 18px;
   padding: 10px;
   border-radius: 999px;
-  background: #fff;
-  color: ${tokens.palette.ink};
+  background: ${color.surface};
+  color: ${color.text};
   text-decoration: none;
 `;
 
@@ -84,7 +82,7 @@ export const Thumb = styled.span`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: ${tokens.palette.board};
+  background: ${color.surfaceSub};
   overflow: hidden;
 
   > img {

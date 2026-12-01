@@ -1,5 +1,6 @@
 import { HobbyIcon } from '@/components/pack/HobbyVisual';
 import { ROUTE_PATHS } from '@/constants/routePaths';
+import { color } from '@/styles/system';
 import { tokens } from '@/styles/tokens';
 
 import {
@@ -21,11 +22,11 @@ import {
 
 // 칩 색 s1~s6: 바탕과 아이콘 색
 const SWATCHES = {
-  1: { bg: tokens.palette.orange, fg: '#fff' },
-  2: { bg: tokens.palette.tangerine, fg: '#fff' },
-  3: { bg: tokens.palette.apricot, fg: '#fff' },
+  1: { bg: tokens.palette.orange, fg: color.onFill },
+  2: { bg: tokens.palette.tangerine, fg: color.onFill },
+  3: { bg: tokens.palette.apricot, fg: color.onFill },
   4: { bg: tokens.palette.peach, fg: tokens.palette.orange },
-  5: { bg: tokens.palette.cobalt, fg: '#fff' },
+  5: { bg: tokens.palette.cobalt, fg: color.onFill },
   6: { bg: tokens.palette.ink, fg: tokens.palette.orange },
 };
 
