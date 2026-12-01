@@ -46,8 +46,6 @@ const files = [
 const PENDING: string[] = [
   'src/components/common/Header.styles.ts',
   'src/components/common/Footer.styles.ts',
-  'src/components/common/Skeleton.styles.ts',
-  'src/components/common/ErrorUI.tsx',
   'src/components/home/Hero.styles.ts',
   'src/components/home/Hero.tsx',
   'src/components/home/HobbyBrowse.styles.ts',
