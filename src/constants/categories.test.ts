@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { HOBBIES, OPTIONS, getHobbyById, getHobbyBySlug } from './categories';
+import { HOBBIES, OPTIONS, getHobbyById, getHobbyBySlug, getSubtleIconColor } from './categories';
 
 test('HOBBIES는 GNB 순서와 주소 값을 갖는다', () => {
   expect(HOBBIES.map((h) => h.name)).toEqual(['캠핑', '러닝', '헬스', '베이킹', '요리', '독서']);
@@ -31,4 +31,13 @@ test('id와 주소 값으로 취미를 찾는다', () => {
   expect(getHobbyBySlug('reading')?.id).toBe(4);
   expect(getHobbyBySlug('nope')).toBeUndefined();
   expect(getHobbyBySlug(null)).toBeUndefined();
+});
+
+test('회색 바탕 위 아이콘 색은 취미 색이고, 흐린 peach와 apricot만 orange다', () => {
+  const byColor = (c: string) => HOBBIES.find((h) => h.color === c)!;
+  expect(getSubtleIconColor(byColor('peach'))).toBe('orange');
+  expect(getSubtleIconColor(byColor('apricot'))).toBe('orange');
+  ['orange', 'cobalt', 'tangerine', 'ink'].forEach((c) =>
+    expect(getSubtleIconColor(byColor(c))).toBe(c)
+  );
 });

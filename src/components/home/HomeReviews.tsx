@@ -20,7 +20,7 @@ import {
   Thumb,
   Who,
 } from '@/components/home/HomeReviews.styles';
-import { Section, SectionHead, SectionTitle } from '@/components/home/HomeSection.styles';
+import { Section, SectionHead, SectionTitle } from '@/components/common/Section.styles';
 
 // 피드 전체를 받아, packs에 있는 팩과 연결된 것만 최신순으로 3개까지 그린다. 없으면 섹션을 뺀다.
 // 팩 알약의 사진은 alt를 비운다. 링크 이름은 팩 이름과 합계로 충분하다.

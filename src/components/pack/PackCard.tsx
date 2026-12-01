@@ -33,7 +33,7 @@ export default function PackCard({
         {pack.mainImageUrl ? (
           <img src={pack.mainImageUrl} alt="" />
         ) : (
-          hobby && <HobbyFill hobby={hobby} />
+          hobby && <HobbyFill hobby={hobby} tone="subtle" />
         )}
         {/* flex 항목 끝의 공백은 지워지므로 span 하나로 묶어 "구성품 N개" 사이 공백을 지킨다 */}
         <Count>

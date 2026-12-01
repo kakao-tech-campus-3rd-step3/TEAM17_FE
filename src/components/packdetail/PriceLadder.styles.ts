@@ -2,9 +2,8 @@ import { Link } from 'react-router-dom';
 import styled, { css } from 'styled-components';
 
 import { Chip } from '@/components/pack/HobbyVisual.styles';
+import { color, media } from '@/styles/system';
 import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
 
 // 모양은 확정 시안 compare-options-v2의 A(가격 사다리). 섹션 틀과 제목은 다른 상세 섹션과 같은
 // pack-detail-v4c 규칙이라 PackItems.styles의 Section·Title을 쓴다.
@@ -23,15 +22,24 @@ export const MoreLink = styled(Link)`
   align-items: center;
   height: 38px;
   padding: 0 16px;
-  border: 1.5px solid ${tokens.palette.ink};
+  border: 1.5px solid ${color.text};
   border-radius: 999px;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
   white-space: nowrap;
 
-  ${MOBILE} {
+  ${media.hover} {
+    &:hover {
+      background: ${color.surfaceSub};
+    }
+  }
+
+  &:active {
+    background: ${color.surfaceSubHover};
+  }
+  ${media.mobile} {
     height: 32px;
     padding: 0 12px;
     font-size: 12px;
@@ -66,13 +74,13 @@ export const RowName = styled.span`
 export const RowMeta = styled.span`
   font-size: 12px;
   font-weight: 600;
-  color: #6b6b6b;
+  color: ${color.textSub};
 `;
 
 export const Bar = styled.span`
   height: 20px;
   border-radius: 999px;
-  background: #f6eee8;
+  background: ${color.surfaceSub};
   overflow: hidden;
 `;
 
@@ -81,7 +89,7 @@ export const BarFill = styled.span<{ $ratio: number }>`
   width: ${({ $ratio }) => $ratio * 100}%;
   height: 100%;
   border-radius: 999px;
-  background: ${tokens.palette.peach};
+  background: ${color.barSub};
 `;
 
 export const Total = styled.span`
@@ -97,7 +105,7 @@ export const Diff = styled.span<{ $diff: number }>`
   font-weight: 800;
   white-space: nowrap;
   color: ${({ $diff }) =>
-    $diff < 0 ? tokens.palette.cobalt : $diff > 0 ? tokens.palette.brown : '#6b6b6b'};
+    $diff < 0 ? tokens.palette.cobalt : $diff > 0 ? tokens.palette.brown : color.textSub};
 `;
 
 export const CurrentTag = styled.span`
@@ -106,8 +114,8 @@ export const CurrentTag = styled.span`
   height: 28px;
   padding: 0 12px;
   border-radius: 999px;
-  background: ${tokens.palette.orange};
-  color: #fff;
+  background: ${color.brand};
+  color: ${color.onFill};
   font-size: 13px;
   font-weight: 800;
   white-space: nowrap;
@@ -127,7 +135,7 @@ const row = css`
     justify-self: end;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     grid-template-columns: 40px minmax(0, 1fr) auto;
     grid-template-areas:
       'chip name total'
@@ -167,20 +175,20 @@ const row = css`
 
 export const RowLink = styled(Link)`
   ${row}
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   text-decoration: none;
 `;
 
-// 이 팩 줄은 board 바탕에 흰 막대 칸, 주황 막대
+// 이 팩 줄은 회색 바탕에 흰 막대 칸, 주황 막대
 export const CurrentRow = styled.div`
   ${row}
-  background: ${tokens.palette.board};
+  background: ${color.surfaceSub};
 
   ${Bar} {
-    background: #fff;
+    background: ${color.surface};
   }
 
   ${BarFill} {
-    background: ${tokens.palette.orange};
+    background: ${color.brand};
   }
 `;

@@ -1,14 +1,12 @@
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
+import { color, media } from '@/styles/system';
 
 // 모양은 확정 시안 pack-detail-v4c: 섹션 위 72px(모바일 48px), 머리 아래 14px, 제목 28px/900(모바일 22px).
 export const Section = styled.section`
   margin-top: 72px;
 
-  ${MOBILE} {
+  ${media.mobile} {
     margin-top: 48px;
   }
 `;
@@ -25,7 +23,7 @@ export const Title = styled.h2`
   font-size: 28px;
   font-weight: 900;
 
-  ${MOBILE} {
+  ${media.mobile} {
     font-size: 22px;
   }
 `;
@@ -33,14 +31,14 @@ export const Title = styled.h2`
 export const Basis = styled.span`
   font-size: 14px;
   font-weight: 600;
-  color: ${tokens.palette.brown};
+  color: ${color.textSub};
 `;
 
 export const List = styled.ul`
   margin: 0;
   padding: 0;
   list-style: none;
-  border-top: 2px solid ${tokens.palette.ink};
+  border-top: 2px solid ${color.text};
 `;
 
 // 이름·구매처 | 가격 | ↗ 세 칸. 가격이나 링크가 없어도 칸 자리는 그대로다.
@@ -54,9 +52,9 @@ export const Item = styled.li`
   gap: 20px;
   align-items: start;
   padding-block: 15.5px;
-  border-bottom: 1px solid #f1e4d9;
+  border-bottom: 1px solid ${color.line};
 
-  ${MOBILE} {
+  ${media.mobile} {
     align-items: center;
     gap: 12px;
     min-height: 64px;
@@ -71,7 +69,7 @@ export const ItemMain = styled.div`
   gap: 12px;
   min-width: 0;
 
-  ${MOBILE} {
+  ${media.mobile} {
     flex-direction: column;
     gap: 4px;
   }
@@ -85,7 +83,7 @@ export const ItemName = styled.span`
   font-weight: 600;
   overflow-wrap: anywhere;
 
-  ${MOBILE} {
+  ${media.mobile} {
     padding-block: 0;
     font-size: 16px;
   }
@@ -100,8 +98,8 @@ export const StoreTag = styled.span`
   margin-top: 7px;
   padding: 0 10px;
   border-radius: 999px;
-  background: ${tokens.palette.board};
-  color: ${tokens.palette.brown};
+  background: ${color.surfaceSub};
+  color: ${color.text};
   font-size: 12px;
   font-weight: 700;
   line-height: 26px;
@@ -109,7 +107,7 @@ export const StoreTag = styled.span`
   overflow: hidden;
   text-overflow: ellipsis;
 
-  ${MOBILE} {
+  ${media.mobile} {
     height: 22px;
     margin-top: 0;
     padding: 0 8px;
@@ -125,7 +123,7 @@ export const ItemPrice = styled.span`
   font-weight: 800;
   white-space: nowrap;
 
-  ${MOBILE} {
+  ${media.mobile} {
     margin-top: 0;
     font-size: 16px;
   }
@@ -136,7 +134,17 @@ export const ItemLink = styled.a`
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1.5px solid ${tokens.palette.ink};
+  border: 1.5px solid ${color.text};
   border-radius: 50%;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
+
+  ${media.hover} {
+    &:hover {
+      background: ${color.surfaceSub};
+    }
+  }
+
+  &:active {
+    background: ${color.surfaceSubHover};
+  }
 `;

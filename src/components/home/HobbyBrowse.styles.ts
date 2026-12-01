@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
+import { color, media } from '@/styles/system';
 
 // 모양은 확정 시안 home-v5의 취미 둘러보기. 데스크톱 6칸, 모바일 3칸.
 export const Tiles = styled.div`
@@ -11,7 +9,7 @@ export const Tiles = styled.div`
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 
-  ${MOBILE} {
+  ${media.mobile} {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 `;
@@ -37,12 +35,12 @@ export const Name = styled.div`
   margin-top: 12px;
   font-size: 20px;
   font-weight: 800;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
 `;
 
 export const Price = styled.div`
   margin-top: 4px;
   font-size: 14px;
   font-weight: 600;
-  color: ${tokens.palette.orange};
+  color: ${color.text};
 `;

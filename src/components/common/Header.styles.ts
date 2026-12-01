@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
+import { color, media } from '@/styles/system';
 
 // 데스크톱은 한 줄(로고·취미 메뉴·오른쪽). 모바일은 첫 줄 로고·오른쪽, 둘째 줄 취미 메뉴(order로 옮긴다).
 // 내용은 화면들과 같은 1360px 틀(좌우 40px) 안에 두고, 넓은 화면에서는 남는 폭을 좌우 여백으로 쓴다.
@@ -17,11 +15,11 @@ export const Bar = styled.header`
   font-size: 15px;
   font-weight: 600;
   line-height: normal;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   white-space: nowrap;
   word-break: keep-all;
 
-  ${MOBILE} {
+  ${media.mobile} {
     flex-wrap: wrap;
     gap: 0;
     height: auto;
@@ -35,7 +33,7 @@ export const Logo = styled(Link)`
   display: flex;
   align-items: center;
   gap: 8px;
-  color: ${tokens.palette.orange};
+  color: ${color.brand};
   font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -46,7 +44,7 @@ export const Logo = styled(Link)`
     height: 22px;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     height: 56px;
     padding: 0 4px 0 16px;
     font-size: 19px;
@@ -60,14 +58,14 @@ export const Menu = styled.nav`
   display: flex;
   gap: 22px;
 
-  ${MOBILE} {
+  ${media.mobile} {
     order: 1;
     flex-basis: 100%;
     gap: 20px;
     padding: 4px 16px 12px;
     overflow-x: auto;
     scrollbar-width: none;
-    border-bottom: 1px solid #f0e2d6;
+    border-bottom: 1px solid ${color.line};
 
     &::-webkit-scrollbar {
       display: none;
@@ -80,7 +78,7 @@ export const MenuLink = styled(Link)`
   text-decoration: none;
 
   &[aria-current='page'] {
-    color: ${tokens.palette.orange};
+    color: ${color.brand};
     font-weight: 800;
   }
 `;
@@ -92,7 +90,7 @@ export const Right = styled.div`
   margin-left: auto;
   font-weight: 500;
 
-  ${MOBILE} {
+  ${media.mobile} {
     height: 56px;
     padding-right: 16px;
   }
@@ -119,7 +117,7 @@ export const ProfileButton = styled.button`
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: ${tokens.palette.board};
+  background: ${color.surfaceSub};
   color: inherit;
   cursor: pointer;
 `;

@@ -8,7 +8,7 @@ import { formatStartingPrice, getMinTotal } from '@/utils/packPrice';
 import type { StarterPack } from '@/types/StarterPack';
 
 import { Name, Price, Tile, TileChip, Tiles } from '@/components/home/HobbyBrowse.styles';
-import { Section, SectionHead, SectionTitle } from '@/components/home/HomeSection.styles';
+import { Section, SectionHead, SectionTitle } from '@/components/common/Section.styles';
 
 // 칸 전체가 그 취미의 목록으로 가는 링크다. 팩이 없는 취미는 가격 줄이 없다.
 export default function HobbyBrowse({ packs }: { packs: StarterPack[] }) {

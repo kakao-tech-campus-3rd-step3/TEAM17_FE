@@ -2,6 +2,7 @@ import { Bookmark, Check, Heart, Share } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
+import { Button } from '@/components/common/Button';
 import { HobbyChip, HobbyFill } from '@/components/pack/HobbyVisual';
 import { getHobbyById } from '@/constants/categories';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
@@ -15,7 +16,6 @@ import type { StarterPack } from '@/types/StarterPack';
 import {
   Actions,
   Author,
-  Button,
   Description,
   Hobby,
   LiveMessage,
@@ -59,7 +59,7 @@ export default function PackTop({ pack }: { pack: StarterPack }) {
           {pack.mainImageUrl ? (
             <img src={pack.mainImageUrl} alt="" />
           ) : (
-            hobby && <HobbyFill hobby={hobby} iconSize="36%" />
+            hobby && <HobbyFill hobby={hobby} iconSize="36%" tone="subtle" />
           )}
         </Photo>
         {pack.hashtags.length > 0 && (
@@ -100,6 +100,8 @@ export default function PackTop({ pack }: { pack: StarterPack }) {
         <Actions>
           <SaveButton
             type="button"
+            variant="primary"
+            size="lg"
             aria-pressed={pack.isBookmarked}
             onClick={() => requireLogin(toggleBookmark)}
           >
@@ -108,13 +110,15 @@ export default function PackTop({ pack }: { pack: StarterPack }) {
           </SaveButton>
           <Button
             type="button"
+            variant="outline"
+            size="lg"
             aria-pressed={pack.isLiked}
             onClick={() => requireLogin(toggleLike)}
           >
             <Heart size={20} />
             좋아요
           </Button>
-          <Button type="button" onClick={share}>
+          <Button type="button" variant="outline" size="lg" onClick={share}>
             {copied ? <Check size={20} /> : <Share size={20} />}
             공유
           </Button>

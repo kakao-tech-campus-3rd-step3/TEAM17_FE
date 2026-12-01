@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-const MOBILE = '@media (max-width: 768px)';
+import { media } from '@/styles/system';
 
 // 본문 최대 폭 1360px, 좌우 여백 40px(모바일 16px). 위 여백은 히어로가 이미 갖고 있다.
 // 줄 높이·줄바꿈·숫자 폭은 시안의 기본값으로, GlobalStyle의 body 값(line-height 1.5)을 덮는다.
@@ -12,7 +12,7 @@ export const Main = styled.main`
   word-break: keep-all;
   font-variant-numeric: tabular-nums;
 
-  ${MOBILE} {
+  ${media.mobile} {
     padding: 0 16px 56px;
   }
 `;

@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
+import { color, media } from '@/styles/system';
 
 export const PackGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 24px;
 
-  ${MOBILE} {
+  ${media.mobile} {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 12px;
   }
@@ -18,16 +16,16 @@ export const PackGrid = styled.div`
 
 export const Card = styled(Link)`
   min-width: 0;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   text-decoration: none;
 `;
 
-// 사진도 취미 색도 없으면 board 바탕만 보인다.
+// 사진도 취미도 없으면 회색 바탕만 보인다.
 export const Media = styled.div`
   position: relative;
   aspect-ratio: 1;
   border-radius: 28px;
-  background: ${tokens.palette.board};
+  background: ${color.surfaceSub};
   overflow: hidden;
 
   > img {
@@ -40,7 +38,7 @@ export const Media = styled.div`
     opacity: 0.95;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     border-radius: 20px;
   }
 `;
@@ -54,17 +52,17 @@ export const Count = styled.span`
   height: 34px;
   padding: 0 14px;
   border-radius: 999px;
-  background: #fff;
+  background: ${color.surface};
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
 
   b {
-    color: ${tokens.palette.orange};
+    color: ${color.text};
     font-weight: 800;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     left: 8px;
     bottom: 8px;
     height: 28px;
@@ -81,7 +79,7 @@ export const Title = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
 
-  ${MOBILE} {
+  ${media.mobile} {
     margin-top: 10px;
     font-size: 14px;
   }
@@ -93,7 +91,7 @@ export const Total = styled.div`
   font-weight: 900;
   letter-spacing: -0.03em;
 
-  ${MOBILE} {
+  ${media.mobile} {
     font-size: 19px;
   }
 `;
@@ -102,14 +100,14 @@ export const Stores = styled.div`
   margin-top: 6px;
   font-size: 13px;
   font-weight: 600;
-  color: ${tokens.palette.brown};
+  color: ${color.textSub};
 
   b {
-    color: ${tokens.palette.orange};
+    color: ${color.text};
     font-weight: 700;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     font-size: 12px;
   }
 `;
@@ -121,7 +119,7 @@ export const Author = styled.div`
   gap: 8px;
   margin-top: 8px;
   font-size: 13px;
-  color: #6b6b6b;
+  color: ${color.textSub};
   white-space: nowrap;
   overflow: hidden;
 
@@ -130,14 +128,14 @@ export const Author = styled.div`
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: ${tokens.palette.peach};
+    background: ${color.surfaceSubHover};
     object-fit: cover;
   }
 
   b {
     overflow: hidden;
     text-overflow: ellipsis;
-    color: ${tokens.palette.ink};
+    color: ${color.text};
     font-weight: 600;
   }
 
@@ -145,7 +143,7 @@ export const Author = styled.div`
     margin-left: auto;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     font-size: 12px;
   }
 `;

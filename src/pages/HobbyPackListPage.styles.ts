@@ -1,10 +1,8 @@
-import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
+import { SegmentedGroup } from '@/components/common/Toggle';
 import { Chip } from '@/components/pack/HobbyVisual.styles';
-import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
+import { color, media } from '@/styles/system';
 
 // 모양은 확정 시안 hobby-list-v3. 본문 최대 폭 1360px, 좌우 여백 40px(모바일 16px).
 // 줄 높이·줄바꿈·숫자 폭은 시안의 기본값으로, GlobalStyle의 body 값(line-height 1.5)을 덮는다.
@@ -16,7 +14,7 @@ export const Main = styled.main`
   word-break: keep-all;
   font-variant-numeric: tabular-nums;
 
-  ${MOBILE} {
+  ${media.mobile} {
     padding: 18px 16px 36px;
   }
 `;
@@ -28,7 +26,7 @@ export const Head = styled.div`
   align-items: center;
   gap: 16px;
 
-  ${MOBILE} {
+  ${media.mobile} {
     gap: 10px;
   }
 `;
@@ -42,9 +40,9 @@ export const Title = styled.h1`
   font-size: 32px;
   font-weight: 900;
   letter-spacing: -0.02em;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
 
-  ${MOBILE} {
+  ${media.mobile} {
     gap: 10px;
     font-size: 24px;
 
@@ -60,49 +58,20 @@ export const Meta = styled.p`
   margin: 0;
   font-size: 15px;
   font-weight: 600;
-  color: #6b6b6b;
+  color: ${color.textSub};
 
   b {
-    color: ${tokens.palette.orange};
+    color: ${color.text};
     font-weight: 800;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     font-size: 13px;
   }
 `;
 
-export const SortToggle = styled.div`
-  display: inline-flex;
+export const Sort = styled(SegmentedGroup)`
   margin-left: auto;
-  padding: 4px;
-  border-radius: 999px;
-  background: #f4eee9;
-`;
-
-export const SortButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  height: 34px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: #6b6b6b;
-  cursor: pointer;
-
-  &[aria-pressed='true'] {
-    background: ${tokens.palette.ink};
-    color: #fff;
-  }
-
-  ${MOBILE} {
-    height: 28px;
-    padding: 0 10px;
-    font-size: 12px;
-  }
 `;
 
 // 모바일은 한 줄 가로 스크롤이고 화면 끝까지 닿는다. 스크롤 칸은 바깥으로 나간 포커스 테두리를
@@ -114,7 +83,7 @@ export const Conditions = styled.div`
   gap: 10px;
   margin: 22px 0 28px;
 
-  ${MOBILE} {
+  ${media.mobile} {
     flex-wrap: nowrap;
     margin: 12px -16px 16px;
     padding: 4px 16px;
@@ -127,46 +96,6 @@ export const Conditions = styled.div`
   }
 `;
 
-export const Condition = styled.button`
-  display: inline-flex;
-  align-items: center;
-  height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
-  background: ${tokens.palette.board};
-  font-size: 15px;
-  font-weight: 700;
-  color: ${tokens.palette.brown};
-  white-space: nowrap;
-  cursor: pointer;
-
-  &[aria-pressed='true'] {
-    background: ${tokens.palette.orange};
-    color: #fff;
-  }
-
-  ${MOBILE} {
-    flex: none;
-    height: 38px;
-    padding: 0 16px;
-    font-size: 14px;
-  }
-`;
-
 export const Empty = styled.div`
   padding: 40px 0 20px;
-`;
-
-export const WriteLink = styled(Link)`
-  display: inline-flex;
-  align-items: center;
-  height: 52px;
-  padding: 0 26px;
-  border-radius: 999px;
-  background: ${tokens.palette.ink};
-  color: #fff;
-  font-size: 15px;
-  font-weight: 700;
-  text-decoration: none;
 `;

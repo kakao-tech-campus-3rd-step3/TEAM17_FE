@@ -1,9 +1,8 @@
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
+import { color, media } from '@/styles/system';
 import { visuallyHidden } from '@/styles/visuallyHidden';
 
-const MOBILE = '@media (max-width: 768px)';
 // 답글은 프로필(34px)과 간격(12px)만큼 들인다. 답글의 프로필과 답글 입력칸이 댓글 글과 같은 선에 온다.
 const INDENT = '46px';
 
@@ -14,7 +13,7 @@ export const Form = styled.form`
   align-items: center;
   gap: 12px;
   padding: 8px 8px 8px 22px;
-  border: 1.5px solid #f1e4d9;
+  border: 1.5px solid ${color.line};
   border-radius: 999px;
 `;
 
@@ -29,34 +28,15 @@ export const Input = styled.input`
   padding: 0;
   border: 0;
   background: none;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   font-size: 15px;
 
   &::placeholder {
-    color: #a0a0a0;
+    color: ${color.textHint};
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     font-size: 16px;
-  }
-`;
-
-// 꺼진 상태(빈 입력, 보내는 중)는 시안에 없어서 같은 버튼을 흐리게 둔다.
-export const Submit = styled.button`
-  flex: none;
-  height: 44px;
-  padding: 0 20px;
-  border: 0;
-  border-radius: 999px;
-  background: ${tokens.palette.ink};
-  color: #fff;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &:disabled {
-    opacity: 0.4;
-    cursor: default;
   }
 `;
 
@@ -90,7 +70,7 @@ export const Avatar = styled.img`
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: ${tokens.palette.peach};
+  background: ${color.surfaceSubHover};
   object-fit: cover;
 `;
 
@@ -117,23 +97,4 @@ export const Actions = styled.div`
   display: flex;
   gap: 12px;
   margin-top: 2px;
-`;
-
-// 눌린 좋아요는 글자를 바꾸지 않고 하트를 채운다(PackTop과 같다).
-export const SmallButton = styled.button`
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: #6b6b6b;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-
-  &[aria-pressed='true'] svg {
-    fill: currentColor;
-  }
 `;

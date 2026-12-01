@@ -1,10 +1,8 @@
 import { Link } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
+import { color, media } from '@/styles/system';
 import { visuallyHidden } from '@/styles/visuallyHidden';
-
-const MOBILE = '@media (max-width: 768px)';
 
 // 모양은 확정 시안 hero-a-v2. 보드(3) : 사이드 카드(1), 모바일은 보드 아래 사이드 카드가 가로 띠.
 export const Wrap = styled.section`
@@ -12,7 +10,7 @@ export const Wrap = styled.section`
   gap: 16px;
   padding-top: 8px;
 
-  ${MOBILE} {
+  ${media.mobile} {
     flex-direction: column;
     gap: 10px;
     padding-top: 4px;
@@ -23,11 +21,11 @@ export const Board = styled.div`
   flex: 3 1 0;
   min-width: 0;
   border-radius: 24px;
-  background: ${tokens.palette.board};
+  background: ${color.brandSoft};
   overflow: hidden;
   container-type: inline-size;
 
-  ${MOBILE} {
+  ${media.mobile} {
     flex: none;
   }
 `;
@@ -117,7 +115,7 @@ export const Word = styled.span`
   line-height: var(--u);
   font-weight: 900;
   letter-spacing: -0.04em;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   white-space: nowrap;
 `;
 
@@ -130,11 +128,11 @@ export const Side = styled.div`
   align-items: flex-start;
   padding: 32px 28px;
   border-radius: 24px;
-  background: ${tokens.palette.orange};
-  color: #fff;
+  background: ${color.brand};
+  color: ${color.onFill};
   overflow: hidden;
 
-  ${MOBILE} {
+  ${media.mobile} {
     flex: none;
     flex-direction: row;
     align-items: center;
@@ -150,7 +148,7 @@ export const SideText = styled.p`
   line-height: 1.3;
   letter-spacing: -0.02em;
 
-  ${MOBILE} {
+  ${media.mobile} {
     font-size: 16px;
   }
 `;
@@ -165,13 +163,13 @@ export const SideLink = styled(Link)`
   margin-top: auto;
   padding: 0 24px;
   border-radius: 999px;
-  background: #fff;
-  color: ${tokens.palette.ink};
+  background: ${color.surface};
+  color: ${color.text};
   font-size: 16px;
   font-weight: 800;
   text-decoration: none;
 
-  ${MOBILE} {
+  ${media.mobile} {
     height: 42px;
     margin-top: 0;
     padding: 0 16px;
@@ -192,7 +190,7 @@ export const SideDeco = styled.span`
     height: auto;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     display: none;
   }
 `;

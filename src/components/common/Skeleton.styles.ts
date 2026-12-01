@@ -1,5 +1,7 @@
 import styled, { keyframes } from 'styled-components';
 
+import { color, media } from '@/styles/system';
+
 const shimmer = keyframes`
   0% {
     background-position: -200px 0;
@@ -12,15 +14,24 @@ const shimmer = keyframes`
 export const SkeletonContainer = styled.div`
   position: relative;
   overflow: hidden;
-  background-color: #f3f4f6;
+  background-color: ${color.surfaceSub};
 `;
 
 export const SkeletonItem = styled.div`
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #f3f4f6 0px, #e5e7eb 40px, #f3f4f6 80px);
+  background: linear-gradient(
+    90deg,
+    ${color.surfaceSub} 0px,
+    ${color.surfaceSubHover} 40px,
+    ${color.surfaceSub} 80px
+  );
   background-size: 200px 100%;
   animation: ${shimmer} 1.5s infinite;
+
+  ${media.reducedMotion} {
+    animation: none;
+  }
 `;
 
 export default {
