@@ -1,3 +1,5 @@
+import { getSubtleIconColor } from '@/constants/categories';
+import { color } from '@/styles/system';
 import { tokens } from '@/styles/tokens';
 
 import type { ReactNode } from 'react';
@@ -89,13 +91,26 @@ export function HobbyChip({ hobby, size }: { hobby: Hobby; size: number }) {
   );
 }
 
-export function HobbyFill({ hobby, iconSize = '44%' }: { hobby: Hobby; iconSize?: string }) {
+// tone 'fill'은 취미 색으로 채운 칸(취미 칩, 홈의 취미 칸)이고,
+// 'subtle'은 사진 없는 팩 자리라 회색 바탕에 취미 색 아이콘을 둔다.
+export function HobbyFill({
+  hobby,
+  iconSize = '44%',
+  tone = 'fill',
+}: {
+  hobby: Hobby;
+  iconSize?: string;
+  tone?: 'fill' | 'subtle';
+}) {
+  const fill =
+    tone === 'subtle'
+      ? { bg: color.surfaceSub, fg: tokens.palette[getSubtleIconColor(hobby)] }
+      : {
+          bg: tokens.palette[hobby.color],
+          fg: hobby.iconColor === 'white' ? color.onFill : tokens.palette[hobby.iconColor],
+        };
   return (
-    <Fill
-      $bg={tokens.palette[hobby.color]}
-      $fg={hobby.iconColor === 'white' ? '#fff' : tokens.palette[hobby.iconColor]}
-      $iconSize={iconSize}
-    >
+    <Fill $bg={fill.bg} $fg={fill.fg} $iconSize={iconSize}>
       <HobbyIcon name={hobby.icon} />
     </Fill>
   );

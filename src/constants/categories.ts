@@ -37,3 +37,8 @@ export const getHobbyBySlug = (slug: string | null): Hobby | undefined =>
 export const OPTIONS = [...HOBBIES]
   .sort((a, b) => a.id - b.id)
   .map(({ id, name }) => ({ id, name }));
+
+// 사진 없는 자리(회색 바탕) 위 아이콘 색. 취미 색을 쓰되, 회색 위에서 흐린 peach와 apricot은 orange로 쓴다.
+const FAINT_ON_GREY: readonly PaletteKey[] = ['peach', 'apricot'];
+export const getSubtleIconColor = (hobby: Hobby): PaletteKey =>
+  FAINT_ON_GREY.includes(hobby.color) ? 'orange' : hobby.color;

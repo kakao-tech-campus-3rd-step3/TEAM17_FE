@@ -44,8 +44,6 @@ const files = [
 
 // 아직 옮기지 않은 파일. 옮길 때마다 줄이고, 다 옮기면 빈 배열이 된다.
 const PENDING: string[] = [
-  'src/components/pack/HobbyVisual.tsx',
-  'src/components/pack/PackCard.styles.ts',
   'src/components/packdetail/PackComments.styles.ts',
   'src/components/packdetail/PackItems.styles.ts',
   'src/components/packdetail/PackReviews.styles.ts',
