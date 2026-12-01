@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, test } from 'vitest';
 
 import { TextField } from '@/components/common/TextField';
@@ -46,6 +46,13 @@ describe('TextField', () => {
     renderWithProviders(<TextField label="팩 이름" limit={3} value="캠핑장비" onChange={noop} />);
     expect(screen.getByText('4/3')).toHaveAttribute('data-over', 'true');
     expect(screen.getByLabelText('팩 이름')).not.toHaveAttribute('maxLength');
+  });
+
+  test('value 없이 쓰는 입력칸도 입력한 만큼 글자 수가 바뀐다', () => {
+    renderWithProviders(<TextField label="팩 이름" limit={3} defaultValue="캠핑" />);
+    expect(screen.getByText('2/3')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('팩 이름'), { target: { value: '캠핑장비' } });
+    expect(screen.getByText('4/3')).toHaveAttribute('data-over', 'true');
   });
 
   test('multiline이면 textarea다', () => {

@@ -1,10 +1,10 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 
-import type { ComponentPropsWithRef } from 'react';
+import type { ChangeEvent, ComponentPropsWithRef } from 'react';
 
 import { Count, ErrorText, Field, Foot, Label, Wrap } from '@/components/common/TextField.styles';
 
-type TextFieldProps = {
+type CommonProps = {
   label: string;
   // true면 이름표를 화면에서 숨기고 화면 읽기에만 남긴다
   hideLabel?: boolean;
@@ -12,25 +12,30 @@ type TextFieldProps = {
   error?: string;
   // 주면 입력칸 아래 오른쪽에 "글자수/한도"를 보인다. 입력을 막지는 않는다
   limit?: number;
-  multiline?: boolean;
   value?: string;
-} & Omit<ComponentPropsWithRef<'input'>, 'value'>;
+};
 
-export function TextField({
-  label,
-  hideLabel = false,
-  error,
-  limit,
-  multiline = false,
-  value,
-  id,
-  ...rest
-}: TextFieldProps) {
+type TextFieldProps =
+  | (CommonProps & { multiline?: false } & Omit<ComponentPropsWithRef<'input'>, 'value'>)
+  | (CommonProps & { multiline: true } & Omit<ComponentPropsWithRef<'textarea'>, 'value'>);
+
+type AnyChange = ChangeEvent<HTMLInputElement & HTMLTextAreaElement>;
+
+export function TextField(props: TextFieldProps) {
+  const { label, hideLabel = false, error, limit, multiline = false, value, id, ...rest } = props;
   const autoId = useId();
   const fieldId = id ?? autoId;
   const errorId = `${fieldId}-error`;
   const countId = `${fieldId}-count`;
-  const length = (value ?? '').length;
+
+  // value를 주지 않은 입력칸은 입력할 때마다 길이를 따로 센다.
+  const [typedLength, setTypedLength] = useState(String(rest.defaultValue ?? '').length);
+  const length = value !== undefined ? value.length : typedLength;
+  const onChange = (event: AnyChange) => {
+    setTypedLength(event.target.value.length);
+    (rest.onChange as ((event: AnyChange) => void) | undefined)?.(event);
+  };
+
   const describedBy = [error && errorId, limit !== undefined && countId].filter(Boolean).join(' ');
 
   return (
@@ -39,10 +44,11 @@ export function TextField({
         {label}
       </Label>
       <Field
-        {...rest}
+        {...(rest as ComponentPropsWithRef<'input'>)}
         as={multiline ? 'textarea' : 'input'}
         id={fieldId}
         value={value}
+        onChange={onChange}
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
       />
