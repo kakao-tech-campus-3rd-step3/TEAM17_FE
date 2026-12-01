@@ -21,6 +21,12 @@ export const color = {
   brandSoft: tokens.palette.board,
 } as const;
 
+// 검정 버튼의 hover와 눌림. 색 역할이 아니라 solid 버튼의 상태 값이라 따로 둔다.
+export const shade = {
+  solidHover: '#333333',
+  solidPressed: '#000000',
+} as const;
+
 export const fontSize = {
   display: '32px',
   title1: '30px',
