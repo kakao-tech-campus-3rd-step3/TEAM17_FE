@@ -111,6 +111,36 @@ describe('PackComments', () => {
     expect(submit).toBeDisabled();
   });
 
+  test('등록을 보내는 동안 버튼은 바쁘다고 알리고, 끝나면 돌아온다', async () => {
+    // 등록 요청을 붙잡아 두었다가 확인한 뒤 원래 처리로 넘긴다.
+    let release = () => {};
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    server.use(
+      http.post('*/api/starterPack/:packId/comments', async () => {
+        await held;
+        return undefined;
+      })
+    );
+    signInMock();
+    renderComments(DEMO_AUTH);
+
+    const submit = await screen.findByRole('button', { name: '등록' });
+    expect(submit).not.toHaveAttribute('aria-busy');
+    fireEvent.change(screen.getByRole('textbox', { name: '댓글' }), {
+      target: { value: '첫 댓글' },
+    });
+    fireEvent.click(submit);
+
+    await waitFor(() => expect(submit).toHaveAttribute('aria-busy', 'true'));
+    expect(submit).toBeDisabled();
+
+    release();
+    expect(await screen.findByText('첫 댓글')).toBeInTheDocument();
+    await waitFor(() => expect(submit).not.toHaveAttribute('aria-busy'));
+  });
+
   test('등록에 실패하면 쓴 글을 지우지 않는다', async () => {
     // createPackComment는 실패를 console.error로 남긴다. 기록 전체를 비교해서 다른 오류가 가려지지 않게 한다.
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});

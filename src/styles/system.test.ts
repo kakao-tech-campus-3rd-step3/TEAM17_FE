@@ -43,14 +43,7 @@ const files = [
 ];
 
 // 아직 옮기지 않은 파일. 옮길 때마다 줄이고, 다 옮기면 빈 배열이 된다.
-const PENDING: string[] = [
-  'src/components/packdetail/PackComments.styles.ts',
-  'src/components/packdetail/PackItems.styles.ts',
-  'src/components/packdetail/PackReviews.styles.ts',
-  'src/components/packdetail/PackTop.styles.ts',
-  'src/components/packdetail/PriceLadder.styles.ts',
-  'src/pages/PackDetailPage.styles.ts',
-];
+const PENDING: string[] = [];
 
 // 히어로는 브랜드 면이라 그 자리에만 있는 색 두 개를 남긴다.
 const ALLOWED: Record<string, string[]> = {

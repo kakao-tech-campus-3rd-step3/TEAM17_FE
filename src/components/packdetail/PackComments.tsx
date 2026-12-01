@@ -1,6 +1,7 @@
 import { Heart } from 'lucide-react';
 import { useId, useState } from 'react';
 
+import { Button } from '@/components/common/Button';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
 import {
   usePackCommentActions,
@@ -24,8 +25,6 @@ import {
   Name,
   Replies,
   ReplyBox,
-  SmallButton,
-  Submit,
   Text,
 } from '@/components/packdetail/PackComments.styles';
 import defaultProfile from '@/assets/defaultProfile.png';
@@ -55,7 +54,8 @@ export default function PackComments({ packId }: { packId: number }) {
         <Text>{comment.content}</Text>
         <Actions>
           {replyButton}
-          <SmallButton
+          <Button
+            variant="text"
             type="button"
             aria-label={`좋아요 ${comment.likeCount}`}
             aria-pressed={comment.isLiked}
@@ -63,7 +63,7 @@ export default function PackComments({ packId }: { packId: number }) {
           >
             <Heart size={14} />
             {comment.likeCount}
-          </SmallButton>
+          </Button>
         </Actions>
       </Body>
     </Line>
@@ -92,7 +92,8 @@ export default function PackComments({ packId }: { packId: number }) {
               <li key={id}>
                 {line(
                   comment,
-                  <SmallButton
+                  <Button
+                    variant="text"
                     type="button"
                     aria-expanded={replyTo === id}
                     onClick={() =>
@@ -100,7 +101,7 @@ export default function PackComments({ packId }: { packId: number }) {
                     }
                   >
                     답글
-                  </SmallButton>
+                  </Button>
                 )}
                 {replyTo === id && (
                   <ReplyBox>
@@ -168,9 +169,9 @@ function CommentForm({
         autoFocus={autoFocus}
         onChange={(event) => setDraft(event.target.value)}
       />
-      <Submit type="submit" disabled={!content || busy}>
+      <Button type="submit" variant="solid" disabled={!content} loading={busy}>
         등록
-      </Submit>
+      </Button>
     </Form>
   );
 }

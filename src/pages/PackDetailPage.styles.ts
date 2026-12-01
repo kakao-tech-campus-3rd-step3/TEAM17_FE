@@ -1,8 +1,6 @@
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
-
-const MOBILE = '@media (max-width: 768px)';
+import { color, media } from '@/styles/system';
 
 // 모양은 확정 시안 pack-detail-v4c. 본문 최대 폭 1160px, 좌우 여백 40px(모바일 16px).
 // 줄 높이·줄바꿈·숫자 폭은 시안의 기본값으로, GlobalStyle의 body 값(line-height 1.5)을 덮는다.
@@ -10,12 +8,12 @@ export const Main = styled.main`
   max-width: 1160px;
   margin: 0 auto;
   padding: 8px 40px 80px;
-  color: ${tokens.palette.ink};
+  color: ${color.text};
   line-height: normal;
   word-break: keep-all;
   font-variant-numeric: tabular-nums;
 
-  ${MOBILE} {
+  ${media.mobile} {
     padding: 4px 16px 40px;
   }
 `;
@@ -29,7 +27,7 @@ export const Crumb = styled.p`
   gap: 8px;
   margin: 0;
   font-size: 14px;
-  color: #6b6b6b;
+  color: ${color.textSub};
   overflow-wrap: anywhere;
 
   span {
@@ -38,7 +36,7 @@ export const Crumb = styled.p`
   }
 
   b {
-    color: ${tokens.palette.ink};
+    color: ${color.text};
     font-weight: 600;
   }
 `;

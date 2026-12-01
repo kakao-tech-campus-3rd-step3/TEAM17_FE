@@ -1,9 +1,10 @@
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
+import { Button } from '@/components/common/Button';
+
+import { color, media } from '@/styles/system';
 import { visuallyHidden } from '@/styles/visuallyHidden';
 
-const MOBILE = '@media (max-width: 768px)';
 // 두 단이 한 단이 되는 폭. 한 단에서도 글자 크기는 데스크톱 값이고 사진만 4:3이 된다(시안의 900px 규칙).
 // 시안은 900px에서 나누지만, 오른쪽 단이 요약 칸 세 개(합계 290,000원 기준 437px)를 한 줄에 담으려면
 // 화면이 1040px은 되어야 해서 그 아래는 한 단으로 둔다.
@@ -22,17 +23,17 @@ export const Top = styled.div`
     gap: 28px;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     gap: 20px;
     margin-top: 12px;
   }
 `;
 
-// 사진도 취미 색도 없으면 board 바탕만 보인다.
+// 사진도 취미도 없으면 회색 바탕만 보인다.
 export const Photo = styled.div`
   aspect-ratio: 1;
   border-radius: 32px;
-  background: ${tokens.palette.board};
+  background: ${color.surfaceSub};
   overflow: hidden;
 
   > img {
@@ -45,7 +46,7 @@ export const Photo = styled.div`
     aspect-ratio: 4 / 3;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     border-radius: 24px;
   }
 `;
@@ -63,8 +64,8 @@ export const Tag = styled.span`
   height: 32px;
   padding: 0 14px;
   border-radius: 999px;
-  background: ${tokens.palette.board};
-  color: ${tokens.palette.brown};
+  background: ${color.surfaceSub};
+  color: ${color.text};
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
@@ -88,7 +89,7 @@ export const Title = styled.h1`
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
 
-  ${MOBILE} {
+  ${media.mobile} {
     margin-top: 12px;
     font-size: 28px;
   }
@@ -106,7 +107,7 @@ export const Author = styled.div`
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    background: ${tokens.palette.apricot};
+    background: ${color.surfaceSubHover};
     object-fit: cover;
   }
 
@@ -120,7 +121,7 @@ export const Description = styled.p`
   margin: 20px 0 0;
   font-size: 16px;
   line-height: 1.7;
-  color: #333;
+  color: ${color.text};
   overflow-wrap: anywhere;
 `;
 
@@ -136,7 +137,7 @@ export const Summary = styled.dl`
     flex: 1;
     padding: 20px 22px;
     border-radius: 24px;
-    background: ${tokens.palette.board};
+    background: ${color.surfaceSub};
   }
 
   > div:first-child {
@@ -146,7 +147,7 @@ export const Summary = styled.dl`
   dt {
     font-size: 14px;
     font-weight: 600;
-    color: ${tokens.palette.brown};
+    color: ${color.textSub};
   }
 
   dd {
@@ -157,7 +158,7 @@ export const Summary = styled.dl`
     white-space: nowrap;
   }
 
-  ${MOBILE} {
+  ${media.mobile} {
     gap: 8px;
     margin-top: 20px;
 
@@ -186,40 +187,10 @@ export const Actions = styled.div`
   margin-top: 14px;
 `;
 
-// 눌린 저장·좋아요는 글자를 바꾸지 않고 아이콘을 채운다.
-export const Button = styled.button`
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  height: 54px;
-  padding: 0 22px;
-  border: 1.5px solid ${tokens.palette.ink};
-  border-radius: 999px;
-  background: #fff;
-  color: ${tokens.palette.ink};
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-
-  &[aria-pressed='true'] svg {
-    fill: currentColor;
-  }
-
-  ${MOBILE} {
-    height: 48px;
-    padding: 0 16px;
-    font-size: 14px;
-  }
-`;
-
 // 남는 폭을 가져가는 버튼이라, 320px 폭에서는 글자 길이보다 조금 줄어들어 세 버튼이 한 줄에 든다.
 export const SaveButton = styled(Button)`
   flex: 1;
   min-width: 0;
-  border-color: ${tokens.palette.orange};
-  background: ${tokens.palette.orange};
-  color: #fff;
 `;
 
 export const LiveMessage = styled.p`

@@ -1,6 +1,6 @@
 import styled from 'styled-components';
 
-import { tokens } from '@/styles/tokens';
+import { color } from '@/styles/system';
 
 // 모양은 확정 시안 pack-detail-v4c의 후기 카드. 시안처럼 900px 이하는 한 칸이다.
 export const Cards = styled.ul`
@@ -18,7 +18,7 @@ export const Cards = styled.ul`
 
 export const Card = styled.li`
   border-radius: 28px;
-  background: ${tokens.palette.board};
+  background: ${color.surfaceSub};
   overflow: hidden;
 `;
 
@@ -47,7 +47,7 @@ export const Who = styled.div`
   gap: 8px;
   margin-top: 12px;
   font-size: 13px;
-  color: ${tokens.palette.brown};
+  color: ${color.textSub};
   overflow-wrap: anywhere;
 
   img {
@@ -55,7 +55,7 @@ export const Who = styled.div`
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: ${tokens.palette.peach};
+    background: ${color.surfaceSubHover};
     object-fit: cover;
   }
 `;
