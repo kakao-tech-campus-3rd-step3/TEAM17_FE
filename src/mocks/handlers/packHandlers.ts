@@ -45,21 +45,21 @@ const livePacks = () => getDb().packs.filter((pack) => !pack.deleted);
 const findPack = (id: unknown) => livePacks().find((pack) => pack.id === Number(id));
 
 // 요청이 입력 규칙(팩 작성 설계 5.2)을 지키는지 본다. 폼과 같은 스키마를 쓴다.
-const isValidRequest = (body: PackRequest): boolean =>
-  HOBBIES.some((hobby) => hobby.id === body.categoryId) &&
-  Array.isArray(body.items) &&
-  body.items.length > 0 &&
-  packFormSchema.safeParse({
+// 값을 글자로 바꾸지 않고 넘겨서, 숫자 이름처럼 타입이 틀린 요청도 400이 되게 한다.
+const isValidRequest = (body: PackRequest): boolean => {
+  const items: unknown[] = Array.isArray(body.items) ? body.items : [];
+  return packFormSchema.safeParse({
     categoryId: body.categoryId,
-    name: String(body.name ?? ''),
-    description: String(body.description ?? ''),
-    items: body.items.map((item) => ({
-      name: String(item.name ?? ''),
-      price: Number.isInteger(item.price) && item.price >= 0 ? String(item.price) : 'x',
-      linkUrl: String(item.linkUrl ?? ''),
-    })),
-    hashtags: Array.isArray(body.hashtagNames) ? body.hashtagNames : ['!'],
+    name: body.name,
+    description: body.description,
+    items: items.map((item) => {
+      const { name, price, linkUrl } = (item ?? {}) as Partial<PackRequest['items'][number]>;
+      const validPrice = typeof price === 'number' && Number.isInteger(price) && price >= 0;
+      return { name, price: validPrice ? String(price) : 'x', linkUrl };
+    }),
+    hashtags: body.hashtagNames,
   }).success;
+};
 
 // 요청 본문을 목 팩 필드로. 합계는 품목 합이다.
 const toPackFields = (body: PackRequest) => {
