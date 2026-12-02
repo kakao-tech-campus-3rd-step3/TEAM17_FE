@@ -1,10 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { createReview, deleteReview, fetchFeeds, updateReview } from '@/api/feedApi';
-import { getPresignedUrls, uploadToS3 } from '@/api/s3Api';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 import { createUserFriendlyMessage, parseAxiosError } from '@/utils/errorHandling';
-import { resizeImage } from '@/utils/image';
+import { uploadPhoto } from '@/utils/uploadPhoto';
 
 import type { FeedPost } from '@/types/Feed';
 
@@ -32,14 +31,10 @@ export function useReviews(filter: ReviewFilter) {
 // file이 있으면 줄여서 올리고 그 주소로 imageUrl을 바꾼다. file이 없으면 imageUrl 그대로("" = 사진 없음).
 export type ReviewDraft = { description: string; imageUrl: string; file: File | null };
 
-const toRequest = async ({ description, imageUrl, file }: ReviewDraft) => {
-  if (!file) return { description, imageUrl };
-  // 브라우저가 그리지 못하는 형식(데스크톱의 HEIC, SVG 등)은 줄이지 못하므로 원본을 그대로 올린다.
-  const photo = await resizeImage(file).catch(() => file);
-  const [{ presignedUrl, fileUrl }] = await getPresignedUrls('feed', [photo]);
-  await uploadToS3(presignedUrl, photo);
-  return { description, imageUrl: fileUrl };
-};
+const toRequest = async ({ description, imageUrl, file }: ReviewDraft) => ({
+  description,
+  imageUrl: file ? await uploadPhoto(file, 'feed') : imageUrl,
+});
 
 // 성공하면 모든 후기 목록과 팩(reviewCount)을 다시 받는다.
 export function useReviewActions() {

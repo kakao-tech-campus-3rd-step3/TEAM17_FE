@@ -86,6 +86,8 @@ export const useStarterPackById = (id: number) => {
     starterPack,
     // 응답을 받았는지. 다시 받기에 실패해도 받아 둔 응답은 남는다.
     loaded: starterPack !== undefined,
+    // 마지막 응답이 404였는지(없는 팩, 지운 팩). 다른 오류와 나눠 404 화면을 보이려고 쓴다.
+    notFound: error ? parseAxiosError(error).status === 404 : false,
     loading,
     error: error
       ? createUserFriendlyMessage(
