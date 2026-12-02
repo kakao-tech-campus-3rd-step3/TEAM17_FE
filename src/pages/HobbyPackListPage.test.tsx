@@ -110,14 +110,13 @@ describe('HobbyPackListPage', () => {
     expect(screen.getByText('[임시] 캠핑 B').closest('a')?.textContent).toContain('후기 1개');
   });
 
-  test('두 조건을 같이 걸어 0개면 버튼 하나만', async () => {
+  test('팩이 0개면 "아직 팩이 없어요"와 그 취미가 붙은 "팩 올리기"', async () => {
     const { container } = renderList('/starterpack?category=camping&cond=oneStore&cond=hasReview');
 
     expect(await findMeta('팩 0개')).toBeInTheDocument();
+    expect(screen.getByText('아직 팩이 없어요')).toBeInTheDocument();
     const write = screen.getByRole('link', { name: '팩 올리기' });
-    expect(write).toHaveAttribute('href', '/starterpack/new');
-    // 빈 상태에는 설명 문구 없이 버튼만 있다.
-    expect(write.parentElement?.textContent).toBe('팩 올리기');
+    expect(write).toHaveAttribute('href', '/starterpack/new?category=camping');
     expect(
       container.querySelector('a[href^="/starterpack/"]:not([href^="/starterpack/new"])')
     ).toBeNull();
