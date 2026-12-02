@@ -7,14 +7,23 @@ import { uploadPhoto } from '@/utils/uploadPhoto';
 
 import type { FeedPost } from '@/types/Feed';
 
-export type ReviewFilter = { packId?: number; categoryId?: number; size: number };
+export type ReviewFilter = {
+  packId?: number;
+  categoryId?: number;
+  memberId?: number;
+  size: number;
+};
 
-// 후기를 필요한 만큼만 묻는다(팩별, 취미별, 최신 몇 개). 목록은 언제나 최신순이다.
+// 후기를 필요한 만큼만 묻는다(팩별, 취미별, 쓴 회원별, 최신 몇 개). 목록은 언제나 최신순이다.
 export function useReviews(filter: ReviewFilter) {
   const { data, error, refetch } = useQuery({
     queryKey: QUERY_KEYS.feeds.reviews(filter),
     queryFn: () =>
-      fetchFeeds(0, filter.size, { packId: filter.packId, categoryId: filter.categoryId }),
+      fetchFeeds(0, filter.size, {
+        packId: filter.packId,
+        categoryId: filter.categoryId,
+        memberId: filter.memberId,
+      }),
   });
 
   return {

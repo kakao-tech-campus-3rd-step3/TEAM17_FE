@@ -35,6 +35,15 @@ describe('피드 핸들러', () => {
     expect(content[0].category.categoryId).toBe(2);
   });
 
+  test('memberId로 거르면 그 회원이 쓴 후기만 최신순으로 준다', async () => {
+    const db = getDb();
+    db.members.push({ ...db.members[0], userId: 2, nickname: '다른 회원' });
+    db.feeds.find((f) => f.feedId === 3)!.memberId = 2;
+    const { content } = await fetchFeeds(0, 100, { memberId: 1 });
+    expect(content.map((f) => f.feedId)).toEqual([2, 1]);
+    expect(content.every((f) => f.author.userId === 1)).toBe(true);
+  });
+
   test('최신순이고 size만큼 준다', async () => {
     const { content } = await fetchFeeds(0, 2);
     expect(content.map((f) => f.feedId)).toEqual([2, 1]);

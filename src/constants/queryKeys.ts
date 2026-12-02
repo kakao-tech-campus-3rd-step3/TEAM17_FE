@@ -23,7 +23,7 @@ export const QUERY_KEYS = {
     all: ['feeds'] as const,
     lists: ['feeds', 'list'] as const,
     // 'feeds','list'로 시작해서 lists 범위의 무효화와 좋아요 낙관적 갱신이 닿는다.
-    reviews: (filter: { packId?: number; categoryId?: number; size: number }) =>
+    reviews: (filter: { packId?: number; categoryId?: number; memberId?: number; size: number }) =>
       ['feeds', 'list', 'reviews', filter] as const,
   },
 

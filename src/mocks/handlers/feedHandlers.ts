@@ -53,15 +53,17 @@ const dropImage = (url: string) => {
 
 const findFeed = (id: unknown) => getDb().feeds.find((feed) => feed.feedId === Number(id));
 
-// 쿼리: packId, categoryId로 거르고, 언제나 최신순, size만큼(없으면 전부). page는 쓰지 않는다.
+// 쿼리: packId, categoryId, memberId(쓴 회원)로 거르고, 언제나 최신순, size만큼(없으면 전부). page는 쓰지 않는다.
 const listFeeds = (url: URL) => {
   const packId = url.searchParams.get('packId');
   const categoryId = url.searchParams.get('categoryId');
+  const memberId = url.searchParams.get('memberId');
   const size = url.searchParams.get('size');
   const posts = getDb()
     .feeds.map(toFeedPost)
     .filter((post) => packId === null || post.packId === Number(packId))
     .filter((post) => categoryId === null || post.category.categoryId === Number(categoryId))
+    .filter((post) => memberId === null || post.author.userId === Number(memberId))
     .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0));
   return size === null ? posts : posts.slice(0, Number(size));
 };
