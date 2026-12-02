@@ -1,5 +1,5 @@
 import { X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Button } from '@/components/common/Button';
 import { TextField } from '@/components/common/TextField';
@@ -35,6 +35,8 @@ export default function ReviewForm({
   layout: 'wide' | 'card';
   busy: boolean;
   // 열리자마자 글 칸에 초점을 둔다(새 후기). 초점이 가면 브라우저가 그 자리로 스크롤한다.
+  // autoFocus 속성은 쓰지 않는다. 그건 Layout의 "맨 위로"(layout effect)보다 먼저 돌아서,
+  // 화면이 바뀌는 그림에서 열리면 맨 위로 되돌아가 입력칸이 화면 밖에 남는다. effect는 그 뒤에 돈다.
   autoFocus?: boolean;
   onSubmit: (draft: ReviewDraft) => void;
   onCancel: () => void;
@@ -43,6 +45,11 @@ export default function ReviewForm({
   const [imageUrl, setImageUrl] = useState(initial?.imageUrl ?? '');
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
+  const textRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    if (autoFocus) textRef.current?.focus();
+  }, [autoFocus]);
 
   useEffect(() => {
     if (!file) return setPreview(null);
@@ -90,7 +97,7 @@ export default function ReviewForm({
           label="후기"
           hideLabel
           limit={LIMIT}
-          autoFocus={autoFocus}
+          ref={textRef}
           value={text}
           onChange={(event) => setText(event.target.value)}
         />

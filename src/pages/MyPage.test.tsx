@@ -3,6 +3,8 @@ import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, test } from 'vitest';
 
+import Layout from '@/components/common/Layout';
+
 import { getDb } from '@/mocks/db';
 import MyPage from '@/pages/MyPage';
 import PackDetailPage from '@/pages/PackDetailPage';
@@ -151,5 +153,41 @@ describe('MyPage', () => {
     );
     fireEvent.click(await screen.findByRole('link', { name: '후기 남기기' }));
     expect(await screen.findByRole('textbox', { name: '후기' })).toHaveFocus();
+  });
+
+  // 상세를 받아 둔 채로 오면 상세가 주소가 바뀌는 그 그림에서 입력칸까지 그린다.
+  // 글 칸 초점(그 자리로 스크롤)이 Layout의 "맨 위로"보다 먼저 오면 입력칸이 화면 밖에 남는다.
+  test('팩 상세를 받아 둔 채로 "후기 남기기"를 눌러도 맨 위로 옮긴 뒤에 글 칸에 초점이 간다', async () => {
+    getDb().bookmarks.packIds = [1];
+    const order: string[] = [];
+    const root = document.documentElement;
+    Object.defineProperty(root, 'scrollTop', {
+      configurable: true,
+      get: () => 0,
+      set: () => order.push('scroll'),
+    });
+    const onFocus = (event: FocusEvent) => {
+      if (event.target instanceof HTMLTextAreaElement) order.push('focus');
+    };
+    document.addEventListener('focusin', onFocus);
+    try {
+      renderWithProviders(
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/mypage" element={<MyPage />} />
+            <Route path="/starterpack/:id" element={<PackDetailPage />} />
+          </Route>
+        </Routes>,
+        { route: '/starterpack/1', auth: DEMO_AUTH }
+      );
+      await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 A' });
+      fireEvent.click(screen.getByRole('button', { name: '프로필 열기' }));
+      fireEvent.click(await screen.findByRole('link', { name: '후기 남기기' }));
+      await waitFor(() => expect(screen.getByRole('textbox', { name: '후기' })).toHaveFocus());
+      expect(order.slice(-2)).toEqual(['scroll', 'focus']);
+    } finally {
+      document.removeEventListener('focusin', onFocus);
+      delete (root as { scrollTop?: number }).scrollTop;
+    }
   });
 });
