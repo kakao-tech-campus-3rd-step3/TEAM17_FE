@@ -4,6 +4,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import PackForm from '@/components/packform/PackForm';
 import { getHobbyBySlug } from '@/constants/categories';
 import { ROUTE_PATHS } from '@/constants/routePaths';
+import { hasHistory } from '@/utils/history';
 import { useAuth } from '@/hooks/useAuth';
 import { usePackActions } from '@/hooks/usePackActions';
 import { clearPackDraft, loadPackDraft, savePackDraft } from '@/utils/packDraft';
@@ -30,7 +31,6 @@ export default function PackWritePage() {
 
 function WriteForm({ userId }: { userId: number }) {
   const navigate = useNavigate();
-  const location = useLocation();
   const [searchParams] = useSearchParams();
   const { create } = usePackActions();
 
@@ -44,7 +44,7 @@ function WriteForm({ userId }: { userId: number }) {
 
   const leave = () => {
     clearPackDraft(userId);
-    if (location.key !== 'default') navigate(-1);
+    if (hasHistory()) navigate(-1);
     else navigate(ROUTE_PATHS.home);
   };
 

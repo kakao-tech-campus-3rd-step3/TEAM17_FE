@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { describe, expect, test, vi } from 'vitest';
 
 import { server } from '@/mocks/server';
@@ -34,6 +34,7 @@ const renderWrite = (route = '/starterpack/new', auth: Partial<AuthContextType> 
       <Route path="/starterpack/new" element={<PackWritePage />} />
       <Route path="/starterpack/:id" element={<Landed />} />
       <Route path="/login" element={<LoginProbe />} />
+      <Route path="/hop" element={<Navigate to="/starterpack/new" replace />} />
     </Routes>,
     { route, auth }
   );
@@ -138,5 +139,11 @@ describe('PackWritePage', () => {
     await waitFor(() => expect(submit).toBeEnabled());
     expect(screen.getByRole('textbox', { name: '팩 이름' })).toHaveValue('러닝 첫 구성');
     expect(screen.queryByTestId('landed')).toBeNull();
+  });
+
+  test('바꿔 이동(replace)으로 들어온 첫 기록에서 취소하면 홈으로 간다', async () => {
+    renderWrite('/hop');
+    fireEvent.click(await screen.findByRole('button', { name: '취소' }));
+    expect(await screen.findByTestId('landed')).toHaveTextContent(/^\/$/);
   });
 });

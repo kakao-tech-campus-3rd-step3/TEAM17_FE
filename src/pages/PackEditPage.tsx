@@ -5,6 +5,7 @@ import ErrorUI from '@/components/common/ErrorUI';
 import Skeleton from '@/components/common/Skeleton';
 import PackForm from '@/components/packform/PackForm';
 import { ROUTE_PATHS } from '@/constants/routePaths';
+import { hasHistory } from '@/utils/history';
 import { useAuth } from '@/hooks/useAuth';
 import { usePackActions } from '@/hooks/usePackActions';
 import { useStarterPackById } from '@/hooks/useStarterPacks';
@@ -60,7 +61,7 @@ export default function PackEditPage() {
         initial={fromPack(pack)}
         initialImageUrl={pack.mainImageUrl}
         busy={update.isPending}
-        onCancel={() => (location.key !== 'default' ? navigate(-1) : navigate(detail))}
+        onCancel={() => (hasHistory() ? navigate(-1) : navigate(detail))}
         onSubmit={(values, photo) =>
           update.mutate(
             { id: pack.id, values, photo },
