@@ -9,11 +9,9 @@ import PackReviews from '@/components/packdetail/PackReviews';
 import PackTop from '@/components/packdetail/PackTop';
 import PriceLadder from '@/components/packdetail/PriceLadder';
 import { getHobbyById } from '@/constants/categories';
-import { useFeeds } from '@/hooks/useFeeds';
 import { useStarterPack, useStarterPackById } from '@/hooks/useStarterPacks';
 import ErrorPage from '@/pages/404Page';
 import { parsePackId } from '@/utils/packId';
-import { getLinkedReviews } from '@/utils/packReviews';
 
 import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 
@@ -24,12 +22,11 @@ import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 // 시작해서, 앞 팩에 보낸 저장·좋아요 요청의 응답이 새 팩에 들어가거나 복사 표시가 넘어오지 않는다.
 // 댓글 입력과 열린 답글 칸도 팩마다 새로 시작한다.
 // 가격 사다리에 쓰는 팩 전체는 받는 중이거나 받지 못하면 빈 배열이라 사다리만 빠지고 나머지는 그대로다.
-// 후기에 쓰는 피드도 같아서, 받는 중이거나 받지 못하면 후기 섹션만 빠진다.
+// 후기 섹션은 이 팩의 후기를 스스로 받는다(PackReviews).
 export default function PackDetailPage() {
   const id = parsePackId(useParams().id);
   const { starterPack: pack, loaded, error, refresh } = useStarterPackById(id ?? 0);
   const { starterPack: packs } = useStarterPack();
-  const { feeds } = useFeeds();
 
   if (id === null) return <ErrorPage />;
 
@@ -59,7 +56,7 @@ export default function PackDetailPage() {
             <PackTop pack={pack} />
             <PackItems pack={pack} />
             <PriceLadder pack={pack} packs={packs} />
-            <PackReviews reviews={getLinkedReviews(feeds, pack.id)} />
+            <PackReviews pack={pack} />
             <PackComments packId={pack.id} />
           </Fragment>
         )
