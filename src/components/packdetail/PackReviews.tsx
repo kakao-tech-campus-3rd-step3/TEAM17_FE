@@ -44,6 +44,13 @@ export default function PackReviews({ pack }: { pack: StarterPack }) {
   if (!loaded && error) return null;
 
   const close = () => setOpen(null);
+  // 요청이 끝났을 때 그 요청을 보낸 입력칸이 아직 열려 있을 때만 닫는다. 그 사이 다른 칸을 열었으면 그대로 둔다.
+  const closeIfStill = (kind: 'new' | 'edit' | 'confirmDelete', feedId?: number) =>
+    setOpen((cur) =>
+      cur?.kind === kind && (kind === 'new' || (cur.kind !== 'new' && cur.feedId === feedId))
+        ? null
+        : cur
+    );
   const writeButton = open?.kind !== 'new' && (
     <Button
       variant="outline"
@@ -66,7 +73,9 @@ export default function PackReviews({ pack }: { pack: StarterPack }) {
           layout="wide"
           busy={create.isPending}
           onCancel={close}
-          onSubmit={(draft) => create.mutate({ packId: pack.id, draft }, { onSuccess: close })}
+          onSubmit={(draft) =>
+            create.mutate({ packId: pack.id, draft }, { onSuccess: () => closeIfStill('new') })
+          }
         />
       )}
       {loaded &&
@@ -82,13 +91,24 @@ export default function PackReviews({ pack }: { pack: StarterPack }) {
                 review={review}
                 mine={user?.userId === review.author.userId}
                 open={open?.kind !== 'new' && open?.feedId === review.feedId ? open.kind : null}
-                busy={update.isPending || remove.isPending}
+                busy={
+                  (update.isPending && update.variables?.feedId === review.feedId) ||
+                  (remove.isPending && remove.variables?.feedId === review.feedId)
+                }
                 onOpen={(kind) => setOpen({ kind, feedId: review.feedId })}
                 onClose={close}
                 onSave={(draft) =>
-                  update.mutate({ feedId: review.feedId, draft }, { onSuccess: close })
+                  update.mutate(
+                    { feedId: review.feedId, draft },
+                    { onSuccess: () => closeIfStill('edit', review.feedId) }
+                  )
                 }
-                onDelete={() => remove.mutate({ feedId: review.feedId }, { onSuccess: close })}
+                onDelete={() =>
+                  remove.mutate(
+                    { feedId: review.feedId },
+                    { onSuccess: () => closeIfStill('confirmDelete', review.feedId) }
+                  )
+                }
               />
             ))}
           </Cards>

@@ -155,4 +155,32 @@ describe('PackReviews', () => {
     fireEvent.click(await screen.findByRole('button', { name: /좋아요/ }));
     expect(screen.getByTestId('location')).toHaveTextContent('/login|/starterpack/2');
   });
+
+  test('새 후기를 보내는 동안 고치기를 열면, 등록이 끝나도 고치던 입력칸은 닫히지 않는다', async () => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    server.use(
+      http.post('*/api/feeds', async () => {
+        await held;
+        return undefined;
+      })
+    );
+    signInMock();
+    renderReviews(2, DEMO_AUTH);
+    fireEvent.click(await screen.findByRole('button', { name: '후기 남기기' }));
+    fireEvent.change(screen.getByRole('textbox', { name: '후기' }), {
+      target: { value: '새 후기' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: '등록' }));
+
+    fireEvent.click(screen.getByRole('button', { name: '고치기' }));
+    const box = screen.getByRole('textbox', { name: '후기' });
+    fireEvent.change(box, { target: { value: '고치는 중' } });
+    // 다른 카드의 요청이 아니므로 저장 버튼은 보내는 중이 아니다.
+    expect(screen.getByRole('button', { name: '저장' })).not.toHaveAttribute('aria-busy');
+
+    release();
+    expect(await screen.findByText('새 후기', { selector: 'p' })).toBeInTheDocument();
+    expect(screen.getByRole('textbox', { name: '후기' })).toHaveValue('고치는 중');
+  });
 });
