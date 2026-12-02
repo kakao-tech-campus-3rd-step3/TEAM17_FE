@@ -36,6 +36,14 @@ export const AppRouter = () => (
       <Route path={`${ROUTE_PATHS.starterPacks}/:id`} element={<PackDetailPage />} />
       <Route path={`${ROUTE_PATHS.starterPacks}/:id/edit`} element={<PackEditPage />} />
       <Route path="/pack-writing" element={<ToPackNew />} />
+      <Route
+        path={ROUTE_PATHS.myPage}
+        element={
+          <ProtectedRoute>
+            <MyPage />
+          </ProtectedRoute>
+        }
+      />
       {DesignShowcase && (
         <Route
           path="/dev/design"
@@ -50,19 +58,6 @@ export const AppRouter = () => (
         <Route path={ROUTE_PATHS.signupProfile} element={<SignupProfile />} />
         <Route path={ROUTE_PATHS.signupAccount} element={<SignupAccount />} />
         <Route path={ROUTE_PATHS.login} element={<Login />} />
-        <Route
-          path={`${ROUTE_PATHS.myPage}/:userId`}
-          element={<MyPage />} // 다른 사람 페이지는 로그인 없어도 조회 가능
-        />
-        <Route
-          path={`${ROUTE_PATHS.myPage}/*`}
-          element={
-            <ProtectedRoute>
-              <MyPage />
-            </ProtectedRoute>
-          }
-        />
-
         <Route path="*" element={<ErrorPage />} />
       </Route>
     </Route>

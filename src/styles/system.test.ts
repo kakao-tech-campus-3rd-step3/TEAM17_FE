@@ -31,6 +31,7 @@ const PAGES = new Set([
   'Home.styles.ts',
   'HobbyPackListPage.styles.ts',
   'PackDetailPage.styles.ts',
+  'MyPage.styles.ts',
 ]);
 
 // 색 규칙으로 옮긴 화면들. 이 파일들에는 토큰을 거치지 않은 색과 모바일 기준 문자열이 없어야 한다.
