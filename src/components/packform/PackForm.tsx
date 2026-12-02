@@ -64,7 +64,8 @@ export default function PackForm({
     register,
     handleSubmit,
     watch,
-    formState: { errors },
+    trigger,
+    formState: { errors, isSubmitted },
   } = useForm<PackFormValues>({
     resolver: zodResolver(packFormSchema),
     defaultValues: initial,
@@ -77,6 +78,13 @@ export default function PackForm({
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
   const categoryId = useWatch({ control, name: 'categoryId' });
+  const items = useWatch({ control, name: 'items' });
+
+  // 한 번 검사한 뒤로는 구성품이 바뀔 때 구성품 전체(빈 줄, 개수)를 다시 본다.
+  // 칸 하나만 다시 보면 "구성품을 하나 이상 적어 주세요" 같은 구성품 전체의 문구가 남는다.
+  useEffect(() => {
+    if (isSubmitted) void trigger('items');
+  }, [items, isSubmitted, trigger]);
   const hobby = categoryId === null ? undefined : getHobbyById(categoryId);
 
   useEffect(() => {

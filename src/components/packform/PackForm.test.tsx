@@ -136,7 +136,7 @@ describe('PackForm', () => {
 
   test('해시태그: 띄어쓰기·Enter로 확정, 맞지 않는 글자는 들어가지 않고, 중복은 더하지 않고, 10개면 입력칸이 꺼진다', async () => {
     renderForm();
-    const input = screen.getByRole('textbox', { name: '해시태그' });
+    const input = screen.getByRole('textbox', { name: '해시태그 입력' });
     type(input, '솔캠!');
     expect(input).toHaveValue('솔캠');
     fireEvent.keyDown(input, { key: 'Enter' });
@@ -173,5 +173,63 @@ describe('PackForm', () => {
     await waitFor(() =>
       expect(onChange).toHaveBeenLastCalledWith(expect.objectContaining({ name: '바꾼 이름' }))
     );
+  });
+
+  test('한글 태그는 조합이 끝난 뒤 들어온 띄어쓰기·쉼표로도 확정되고, 붙여 넣은 여러 태그는 나뉜다', () => {
+    renderForm();
+    const input = screen.getByRole('textbox', { name: '해시태그 입력' });
+    type(input, '캠핑 ');
+    type(input, '#솔캠,#등산');
+    const tags = screen.getByRole('list', { name: '해시태그' });
+    expect(
+      within(tags)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent)
+    ).toEqual(['#캠핑', '#솔캠']);
+    expect(input).toHaveValue('등산');
+  });
+
+  test('확정하지 않은 태그도 칸을 떠나면 확정되어 올릴 때 빠지지 않는다', async () => {
+    const { onSubmit } = renderForm(filled);
+    const input = screen.getByRole('textbox', { name: '해시태그 입력' });
+    type(input, '입문');
+    fireEvent.blur(input);
+    submit();
+    await waitFor(() => expect(onSubmit).toHaveBeenCalled());
+    expect(onSubmit.mock.calls[0][0].hashtags).toEqual(['입문']);
+  });
+
+  test('가격 칸: 가운데에 넣어도 커서가 넣은 자리 뒤에 남고, 쉼표 뒤 Backspace는 앞 숫자를 지우고, 8자리에서 더 넣지 않는다', () => {
+    renderForm({ ...filled, items: [{ name: '텐트', price: '1234', linkUrl: '' }] });
+    const price = priceBoxes()[0] as HTMLInputElement;
+    expect(price).toHaveValue('1,234');
+    // "1|,234"에 5를 넣어 "15,234"가 되면 커서는 5 뒤(2)
+    fireEvent.change(price, { target: { value: '15,234', selectionStart: 2, selectionEnd: 2 } });
+    expect(price).toHaveValue('15,234');
+    expect(price.selectionStart).toBe(2);
+
+    // "15,|234"에서 Backspace → 5를 지워 "1,234"
+    price.setSelectionRange(3, 3);
+    fireEvent.keyDown(price, { key: 'Backspace' });
+    expect(price).toHaveValue('1,234');
+
+    fireEvent.change(price, { target: { value: '12345678' } });
+    fireEvent.change(price, { target: { value: '123456789', selectionStart: 9, selectionEnd: 9 } });
+    expect(price).toHaveValue('12,345,678');
+  });
+
+  test('구성품을 채우면 "구성품을 하나 이상 적어 주세요"가 사라진다', async () => {
+    renderForm();
+    submit();
+    expect(await screen.findByText('구성품을 하나 이상 적어 주세요')).toBeInTheDocument();
+    type(nameBoxes()[0], '텐트');
+    await waitFor(() => expect(screen.queryByText('구성품을 하나 이상 적어 주세요')).toBeNull());
+  });
+
+  test('구성품 칸에는 칸 이름이 안내 글자로 들어 있다(휴대폰에서는 머리 줄이 없다)', () => {
+    renderForm();
+    expect(nameBoxes()[0]).toHaveAttribute('placeholder', '이름');
+    expect(priceBoxes()[0]).toHaveAttribute('placeholder', '가격');
+    expect(linkBoxes()[0]).toHaveAttribute('placeholder', '구매 링크 (선택)');
   });
 });

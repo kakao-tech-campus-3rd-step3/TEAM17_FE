@@ -4,7 +4,8 @@ import { Controller, useFieldArray } from 'react-hook-form';
 
 import { Button } from '@/components/common/Button';
 import { getStoreName } from '@/utils/store';
-import { emptyItem, formatPrice, digitsOnly, PACK_LIMITS, SILENT } from '@/utils/packForm';
+import PriceInput from '@/components/packform/PriceInput';
+import { emptyItem, PACK_LIMITS, SILENT } from '@/utils/packForm';
 
 import type { KeyboardEvent } from 'react';
 import type { Control, FieldErrors, UseFormRegister } from 'react-hook-form';
@@ -97,6 +98,7 @@ export default function ItemRows({
                 <Input
                   id={`${field.id}-name`}
                   aria-label={`구성품 ${n} 이름`}
+                  placeholder="이름"
                   aria-invalid={rowErrors?.name ? true : undefined}
                   maxLength={PACK_LIMITS.itemName}
                   {...register(`items.${index}.name`)}
@@ -109,14 +111,13 @@ export default function ItemRows({
                   name={`items.${index}.price`}
                   render={({ field: price }) => (
                     <PriceBox>
-                      <Input
-                        ref={price.ref}
+                      <PriceInput
+                        inputRef={price.ref}
                         name={price.name}
-                        aria-label={`구성품 ${n} 가격`}
-                        aria-invalid={rowErrors?.price ? true : undefined}
-                        inputMode="numeric"
-                        value={formatPrice(price.value)}
-                        onChange={(event) => price.onChange(digitsOnly(event.target.value))}
+                        label={`구성품 ${n} 가격`}
+                        invalid={Boolean(rowErrors?.price)}
+                        value={price.value}
+                        onChange={price.onChange}
                         onBlur={price.onBlur}
                         onKeyDown={(event) => onPriceKeyDown(event, index)}
                       />
@@ -135,6 +136,7 @@ export default function ItemRows({
                       ref={link.ref}
                       name={link.name}
                       aria-label={`구성품 ${n} 구매 링크`}
+                      placeholder="구매 링크 (선택)"
                       aria-invalid={rowErrors?.linkUrl ? true : undefined}
                       inputMode="url"
                       value={focusedLink === index ? link.value : linkLabel(link.value)}

@@ -272,13 +272,19 @@ export const Side = styled.div`
   flex-direction: column;
   gap: 16px;
 
+  // 휴대폰은 한 칸이다. 대표 사진은 맨 위, 합계와 버튼은 맨 아래(팩 작성 설계 6.1).
   ${media.mobile} {
-    position: static;
+    display: contents;
   }
 `;
 
 export const Photo = styled.div`
   position: relative;
+
+  ${media.mobile} {
+    order: -1;
+  }
+
   aspect-ratio: 1;
   border-radius: ${radius.card};
   background: ${color.surfaceSub};
