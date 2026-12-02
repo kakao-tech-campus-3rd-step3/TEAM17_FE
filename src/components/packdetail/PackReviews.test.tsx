@@ -59,9 +59,9 @@ describe('PackReviews', () => {
   test('후기를 받지 못하면 섹션을 그리지 않는다', async () => {
     server.use(http.get('*/api/feeds', () => HttpResponse.json({}, { status: 500 })));
     renderReviews(1);
-    await waitFor(() => expect(getDb()).toBeTruthy());
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
+    // 받는 중에는 머리가 있다가, 실패 응답이 오면 섹션이 빠진다.
+    await screen.findByRole('heading', { level: 2 });
+    await waitFor(() => expect(screen.queryByRole('heading', { level: 2 })).toBeNull());
   });
 
   test('로그아웃에서 "후기 남기기"를 누르면 로그인으로 간다', async () => {
