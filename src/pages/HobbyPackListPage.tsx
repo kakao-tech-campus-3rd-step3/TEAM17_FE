@@ -1,6 +1,7 @@
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { ButtonLink } from '@/components/common/Button';
+import { EmptyState } from '@/components/common/EmptyState';
 import ErrorUI from '@/components/common/ErrorUI';
 import Skeleton from '@/components/common/Skeleton';
 import { SegmentedOption, TogglePill } from '@/components/common/Toggle';
@@ -18,7 +19,7 @@ import type { PackCondition } from '@/constants/packConditions';
 import type { ListSort } from '@/utils/listParams';
 
 import { PackGrid } from '@/components/pack/PackCard.styles';
-import { Conditions, Empty, Head, Main, Meta, Sort, Title } from '@/pages/HobbyPackListPage.styles';
+import { Conditions, Head, Main, Meta, Sort, Title } from '@/pages/HobbyPackListPage.styles';
 
 // 상태는 주소에만 있다. 조건·정렬을 바꾸면 새 주소로 이동해서(replace 없이) 뒤로 가기와 링크 공유가 된다.
 // 머리와 조건 알약은 주소만으로 그리고, 팩 수와 카드는 팩을 받은 뒤에 그린다. 받았는지는 받은 것이
@@ -93,11 +94,15 @@ export default function HobbyPackListPage() {
           <Skeleton height="240px" borderRadius="28px" />
         </div>
       ) : visible.length === 0 ? (
-        <Empty>
-          <ButtonLink variant="solid" size="lg" to={ROUTE_PATHS.packNew}>
+        <EmptyState message="아직 팩이 없어요">
+          <ButtonLink
+            variant="solid"
+            size="lg"
+            to={`${ROUTE_PATHS.packNew}?category=${hobby.slug}`}
+          >
             팩 올리기
           </ButtonLink>
-        </Empty>
+        </EmptyState>
       ) : (
         <PackGrid>
           {visible.map((pack) => (

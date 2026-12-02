@@ -54,12 +54,6 @@ export const emptyPackForm = (): PackFormValues => ({
 export const isBlankItem = (item: PackFormItem): boolean =>
   !item.name.trim() && !item.price.trim() && !item.linkUrl.trim();
 
-// 숫자만 남기고 앞의 0을 정리하고 8자리까지(1억 원 미만).
-export const digitsOnly = (raw: string): string => {
-  const digits = raw.replace(/\D/g, '').slice(0, PACK_LIMITS.priceDigits);
-  return digits === '' ? '' : String(Number(digits));
-};
-
 export const formatPrice = (digits: string): string =>
   digits === '' ? '' : Number(digits).toLocaleString('ko-KR');
 

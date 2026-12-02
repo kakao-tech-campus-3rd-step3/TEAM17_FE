@@ -44,6 +44,9 @@ export default function LoginForm() {
   const navigate = useNavigate();
   const location = useLocation();
   const { login } = useAuth();
+  // 로그인이 필요한 동작에서 왔으면(useRequireLogin의 state.from) 그 경로와 쿼리로 돌아간다.
+  const from = location.state?.from;
+  const returnPath = from ? `${from.pathname ?? '/'}${from.search ?? ''}` : '/';
   const { mutate: loginMutate, isPending, isError } = useLogin();
 
   const onSubmit = (data: LoginValues) => {
@@ -52,8 +55,7 @@ export default function LoginForm() {
         login(userData);
 
         alert('로그인 성공!');
-        // 로그인이 필요한 동작에서 왔으면(useRequireLogin의 state.from) 그곳으로 돌아간다. 데모 로그인과 같다.
-        navigate(location.state?.from?.pathname ?? '/', { replace: true });
+        navigate(returnPath, { replace: true });
       },
       onError: () => {
         alert('이메일/비밀번호를 확인해주세요.');
@@ -67,7 +69,7 @@ export default function LoginForm() {
       {
         onSuccess: (userData) => {
           login(userData);
-          navigate(location.state?.from?.pathname ?? '/', { replace: true });
+          navigate(returnPath, { replace: true });
         },
       }
     );
