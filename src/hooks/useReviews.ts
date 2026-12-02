@@ -34,7 +34,8 @@ export type ReviewDraft = { description: string; imageUrl: string; file: File | 
 
 const toRequest = async ({ description, imageUrl, file }: ReviewDraft) => {
   if (!file) return { description, imageUrl };
-  const photo = await resizeImage(file);
+  // 브라우저가 그리지 못하는 형식(데스크톱의 HEIC, SVG 등)은 줄이지 못하므로 원본을 그대로 올린다.
+  const photo = await resizeImage(file).catch(() => file);
   const [{ presignedUrl, fileUrl }] = await getPresignedUrls('feed', [photo]);
   await uploadToS3(presignedUrl, photo);
   return { description, imageUrl: fileUrl };

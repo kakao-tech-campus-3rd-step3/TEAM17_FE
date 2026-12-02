@@ -8,10 +8,14 @@ import { server } from '@/mocks/server';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
+import { resizeImage } from '@/utils/image';
+
 import type { ReviewDraft } from '@/hooks/useReviews';
 
 // jsdom에는 캔버스가 없으므로 줄이기는 받은 파일을 그대로 돌려준다.
-vi.mock('@/utils/image', () => ({ resizeImage: (file: File) => Promise.resolve(file) }));
+vi.mock('@/utils/image', () => ({
+  resizeImage: vi.fn((file: File) => Promise.resolve(file)),
+}));
 
 setupMockServer();
 
@@ -60,6 +64,24 @@ describe('useReviews', () => {
   test('사진 파일이 있으면 올리고 그 주소로 후기를 쓴다', async () => {
     signInMock();
     const file = new File(['abc'], 'a.jpg', { type: 'image/jpeg' });
+    renderWithProviders(
+      <Probe action={({ create }) => create.mutate({ packId: 5, draft: draft({ file }) })} />,
+      { auth: DEMO_AUTH }
+    );
+    await waitFor(() => expect(screen.getByTestId('ids')).toHaveTextContent(/^2$/));
+
+    fireEvent.click(screen.getByRole('button', { name: '실행' }));
+    await waitFor(() =>
+      expect(screen.getByTestId('first')).toHaveTextContent(
+        /^https:\/\/mock-uploads\.local\/files\//
+      )
+    );
+  });
+
+  test('사진을 줄이지 못하는 형식(HEIC 등)이면 원본을 그대로 올린다', async () => {
+    vi.mocked(resizeImage).mockRejectedValueOnce(new Error('decode failed'));
+    signInMock();
+    const file = new File(['heic'], 'a.heic', { type: 'image/heic' });
     renderWithProviders(
       <Probe action={({ create }) => create.mutate({ packId: 5, draft: draft({ file }) })} />,
       { auth: DEMO_AUTH }
