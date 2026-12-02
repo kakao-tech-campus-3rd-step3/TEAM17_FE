@@ -1,13 +1,17 @@
 import { Bookmark, Check, Heart, Share } from 'lucide-react';
 import { useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-import { Button } from '@/components/common/Button';
+import { Button, ButtonLink } from '@/components/common/Button';
 import { HobbyChip, HobbyFill } from '@/components/pack/HobbyVisual';
 import { getHobbyById } from '@/constants/categories';
+import { ROUTE_PATHS } from '@/constants/routePaths';
+import { useAuth } from '@/hooks/useAuth';
+import { usePackActions } from '@/hooks/usePackActions';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
 import { useStarterPackBookmark, useStarterPackLike } from '@/hooks/useStarterPacks';
 import { getItemCount, getPackTotal } from '@/utils/packPrice';
+import { buildListPath } from '@/utils/listParams';
 import { sharePage } from '@/utils/share';
 import { getStoreCount } from '@/utils/store';
 
@@ -16,6 +20,9 @@ import type { StarterPack } from '@/types/StarterPack';
 import {
   Actions,
   Author,
+  Confirm,
+  Danger,
+  Mine,
   Description,
   Hobby,
   LiveMessage,
@@ -37,6 +44,22 @@ export default function PackTop({ pack }: { pack: StarterPack }) {
   const hobby = getHobbyById(pack.categoryId);
   const { pathname } = useLocation();
   const requireLogin = useRequireLogin();
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const { remove } = usePackActions();
+  const [confirming, setConfirming] = useState(false);
+  // 내 팩이면 작성자 줄에 고치기·지우기를 둔다(팩 작성 설계 6.5). 지우면 그 취미 목록으로 바꿔 이동한다.
+  const mine = user?.userId === pack.memberId;
+  const deletePack = () =>
+    remove.mutate(
+      { id: pack.id },
+      {
+        onSuccess: () => {
+          const hobby = getHobbyById(pack.categoryId);
+          navigate(hobby ? buildListPath(hobby) : ROUTE_PATHS.starterPacks, { replace: true });
+        },
+      }
+    );
   const { toggleBookmark } = useStarterPackBookmark(pack.id);
   const { toggleLike } = useStarterPackLike(pack.id);
   const [copied, setCopied] = useState(false);
@@ -81,7 +104,28 @@ export default function PackTop({ pack }: { pack: StarterPack }) {
         <Author>
           <img src={pack.authorProfileImageUrl || defaultProfile} alt="" />
           <b>{pack.authorNickname}</b>
+          {mine && (
+            <Mine>
+              <ButtonLink variant="text" to={ROUTE_PATHS.packEdit(pack.id)}>
+                고치기
+              </ButtonLink>
+              <Button variant="text" onClick={() => setConfirming(true)}>
+                지우기
+              </Button>
+            </Mine>
+          )}
         </Author>
+        {mine && confirming && (
+          <Confirm>
+            이 팩을 지울까요?
+            <Button variant="text" loading={remove.isPending} onClick={deletePack}>
+              <Danger>지우기</Danger>
+            </Button>
+            <Button variant="text" onClick={() => setConfirming(false)}>
+              취소
+            </Button>
+          </Confirm>
+        )}
         {pack.description && <Description>{pack.description}</Description>}
         <Summary>
           <div>

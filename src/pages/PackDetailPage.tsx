@@ -25,10 +25,11 @@ import { Crumb, Main } from '@/pages/PackDetailPage.styles';
 // 후기 섹션은 이 팩의 후기를 스스로 받는다(PackReviews).
 export default function PackDetailPage() {
   const id = parsePackId(useParams().id);
-  const { starterPack: pack, loaded, error, refresh } = useStarterPackById(id ?? 0);
+  const { starterPack: pack, loaded, error, notFound, refresh } = useStarterPackById(id ?? 0);
   const { starterPack: packs } = useStarterPack();
 
-  if (id === null) return <ErrorPage />;
+  // 없는 팩과 지운 팩은 404 화면이다. 받아 둔 팩이 남아 있어도(지운 뒤 다시 받아 404) 404가 먼저다.
+  if (id === null || notFound) return <ErrorPage />;
 
   const hobbyName = pack && getHobbyById(pack.categoryId)?.name;
 
