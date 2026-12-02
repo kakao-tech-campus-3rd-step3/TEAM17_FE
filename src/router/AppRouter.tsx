@@ -8,14 +8,11 @@ import HobbyPackListPage from '@/pages/HobbyPackListPage';
 import PackDetailPage from '@/pages/PackDetailPage';
 import SignupProfile from '@/pages/SignupProfile';
 import SignupAccount from '@/pages/SignupAccount';
-import FeedPageSuspense from '@/pages/suspense/FeedPageSuspense';
-import FeedDetailPageSuspense from '@/pages/suspense/FeedDetailPageSuspense';
 import Layout from '@/components/common/Layout';
 import LegacyPageContainer from '@/components/common/LegacyPageContainer';
 import Login from '@/pages/Login';
 import MyPage from '@/pages/MyPage';
 import PackWriting from '@/pages/PackWriting';
-import FeedWriting from '@/pages/FeedWriting';
 import ErrorPage from '@/pages/404Page';
 
 // 개발 서버에서만 연다. 배포 빌드에서는 import.meta.env.DEV가 false로 바뀌어 페이지 코드가 묶음에서 빠진다.
@@ -56,10 +53,7 @@ export const AppRouter = () => (
           }
         />
 
-        <Route path={ROUTE_PATHS.feeds} element={<FeedPageSuspense />} />
-        <Route path={`${ROUTE_PATHS.feeds}/:id`} element={<FeedDetailPageSuspense />} />
         <Route path={ROUTE_PATHS.packWriting} element={<PackWriting />} />
-        <Route path={ROUTE_PATHS.feedWriting} element={<FeedWriting />} />
         <Route path="*" element={<ErrorPage />} />
       </Route>
     </Route>
