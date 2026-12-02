@@ -94,7 +94,7 @@ export default function HobbyPackListPage() {
         </div>
       ) : visible.length === 0 ? (
         <Empty>
-          <ButtonLink variant="solid" size="lg" to={ROUTE_PATHS.packWriting}>
+          <ButtonLink variant="solid" size="lg" to={ROUTE_PATHS.packNew}>
             팩 올리기
           </ButtonLink>
         </Empty>

@@ -3,7 +3,7 @@ import { screen } from '@testing-library/react';
 import { expect, test } from 'vitest';
 
 import { AppRouter } from '@/router/AppRouter';
-import { setupMockServer } from '@/test/mockServer';
+import { DEMO_AUTH, setupMockServer } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 setupMockServer();
@@ -15,3 +15,9 @@ test.each(['/feed', '/feed/1', '/feed-writing'])(
     expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
   }
 );
+
+test('/pack-writing?category=camping은 /starterpack/new?category=camping으로 간다', async () => {
+  renderWithProviders(<AppRouter />, { route: '/pack-writing?category=camping', auth: DEMO_AUTH });
+  expect(await screen.findByRole('heading', { name: '팩 올리기' })).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '캠핑' })).toHaveAttribute('aria-pressed', 'true');
+});
