@@ -1,4 +1,5 @@
 import seed from './fixtures/seed.json';
+import { clearImages } from './images';
 
 import type { RawStarterPack } from '@/adapters/starterPackAdapter';
 import type { FeedPost, Member } from '@/types/Feed';
@@ -28,8 +29,6 @@ export type MockDb = {
   session: { memberId: number } | null;
   likes: { packIds: number[]; feedIds: number[] };
   bookmarks: { packIds: number[]; feedIds: number[] };
-  // 목 업로드로 받은 사진. 키는 올릴 주소의 경로, data는 base64.
-  images: Record<string, { type: string; data: string }>;
 };
 
 const STORAGE_KEY = 'jangbibbal-mock-db-v1';
@@ -65,5 +64,6 @@ export const saveDb = (): void => {
 
 export const resetDb = (): void => {
   db = fromSeed();
+  clearImages();
   saveDb();
 };

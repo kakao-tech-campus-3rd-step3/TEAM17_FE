@@ -1,6 +1,7 @@
 import { http, HttpResponse } from 'msw';
 
 import { getDb, saveDb } from '../db';
+import { imageKeyOf, removeImage } from '../images';
 import {
   badRequest,
   checkCsrf,
@@ -43,6 +44,12 @@ export const toFeedPost = ({ memberId, categoryId, ...feed }: MockFeed) => {
 const readDescription = (value: unknown): string | null => {
   const text = typeof value === 'string' ? value.trim() : '';
   return text.length >= 1 && text.length <= 500 ? text : null;
+};
+
+// 후기가 더 쓰지 않는 목 업로드 사진을 지운다.
+const dropImage = (url: string) => {
+  const key = imageKeyOf(url);
+  if (key) removeImage(key);
 };
 
 const findFeed = (id: unknown) => getDb().feeds.find((feed) => feed.feedId === Number(id));
@@ -126,7 +133,10 @@ export const feedHandlers = [
     if (description === null) return badRequest();
 
     feed.description = description;
-    if (typeof body.imageUrl === 'string') feed.imageUrl = body.imageUrl;
+    if (typeof body.imageUrl === 'string' && body.imageUrl !== feed.imageUrl) {
+      dropImage(feed.imageUrl);
+      feed.imageUrl = body.imageUrl;
+    }
     saveDb();
     return HttpResponse.json(toFeedPost(feed));
   }),
@@ -142,6 +152,7 @@ export const feedHandlers = [
 
     const db = getDb();
     db.feeds = db.feeds.filter((f) => f !== feed);
+    dropImage(feed.imageUrl);
     db.likes.feedIds = db.likes.feedIds.filter((id) => id !== feed.feedId);
     saveDb();
     return new HttpResponse(null, { status: 204 });

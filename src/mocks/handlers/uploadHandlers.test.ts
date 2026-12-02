@@ -1,5 +1,6 @@
 import { afterAll, beforeAll, beforeEach, expect, test } from 'vitest';
 
+import axiosInstance from '@/api/axiosInstance';
 import { getPresignedUrls, uploadToS3 } from '@/api/s3Api';
 import { getDb, resetDb } from '../db';
 import { server } from '../server';
@@ -38,4 +39,35 @@ test('로그인하지 않으면 올릴 주소를 주지 않는다', async () => 
   await expect(
     getPresignedUrls('feed', [new File(['x'], 'c.jpg', { type: 'image/jpeg' })])
   ).rejects.toMatchObject({ response: { status: 401 } });
+});
+
+const upload = async () => {
+  const file = new File(['abc'], 'a.jpg', { type: 'image/jpeg' });
+  const [{ presignedUrl, fileUrl }] = await getPresignedUrls('feed', [file]);
+  await uploadToS3(presignedUrl, file);
+  return fileUrl;
+};
+
+test('사진은 목 DB 밖에 둔다. DB 저장소가 사진으로 차지 않는다', async () => {
+  await upload();
+  expect(JSON.stringify(getDb())).not.toContain(btoa('abc'));
+});
+
+test('후기를 지우거나 사진을 바꾸면 예전 사진도 지운다', async () => {
+  const first = await upload();
+  const { data } = await axiosInstance.post('/api/feeds', {
+    packId: 5,
+    description: '사진 후기',
+    imageUrl: first,
+  });
+  const second = await upload();
+  await axiosInstance.patch(`/api/feeds/${data.feedId}`, {
+    description: '사진 바꿈',
+    imageUrl: second,
+  });
+  expect((await fetch(first)).status).toBe(404);
+  expect((await fetch(second)).status).toBe(200);
+
+  await axiosInstance.delete(`/api/feeds/${data.feedId}`);
+  expect((await fetch(second)).status).toBe(404);
 });
