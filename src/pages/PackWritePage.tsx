@@ -59,22 +59,28 @@ function WriteForm({ userId }: { userId: number }) {
         busy={create.isPending}
         onChange={keep}
         onCancel={leave}
-        onSubmit={(values, photo) =>
-          // 보관본은 화면이 사라져도 지운다(mutate의 콜백은 화면이 남아 있을 때만 불린다).
-          // 이동은 화면에 남아 있을 때만 한다. 실패하면 보관본을 그대로 둔다.
+        onSubmit={(values, photo) => {
+          // 화면에 남아 있으면(mutate의 콜백은 그때만 불린다) 보관본을 지우고 새 팩으로 간다.
+          // 떠난 뒤에 올라가면 보낸 때의 보관본 그대로일 때만 지운다. 다시 와서 고친 보관본은 남긴다.
+          // 실패하면 보관본을 그대로 둔다.
+          const sent = JSON.stringify(loadPackDraft(userId));
           create
             .mutateAsync(
               { values, photo },
               {
-                onSuccess: (pack) =>
-                  navigate(ROUTE_PATHS.starterPackDetail(pack.id), { replace: true }),
+                onSuccess: (pack) => {
+                  clearPackDraft(userId);
+                  navigate(ROUTE_PATHS.starterPackDetail(pack.id), { replace: true });
+                },
               }
             )
             .then(
-              () => clearPackDraft(userId),
+              () => {
+                if (JSON.stringify(loadPackDraft(userId)) === sent) clearPackDraft(userId);
+              },
               () => {}
-            )
-        }
+            );
+        }}
       />
     </>
   );
