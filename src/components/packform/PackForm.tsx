@@ -107,7 +107,10 @@ export default function PackForm({
     handleSubmit((values) => onSubmit(values, { imageUrl, file }))(event);
 
   const blockEnterSubmit = (event: KeyboardEvent<HTMLFormElement>) => {
-    if (event.key === 'Enter' && event.target instanceof HTMLInputElement) event.preventDefault();
+    // 사진 고르기 칸은 Enter로 파일 창을 연다.
+    const { target } = event;
+    if (event.key === 'Enter' && target instanceof HTMLInputElement && target.type !== 'file')
+      event.preventDefault();
   };
 
   return (

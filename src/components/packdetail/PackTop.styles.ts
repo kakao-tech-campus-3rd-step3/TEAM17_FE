@@ -117,6 +117,29 @@ export const Author = styled.div`
   }
 `;
 
+// 내 팩의 고치기·지우기는 작성자 줄 오른쪽 끝에 둔다.
+export const Mine = styled.span`
+  display: inline-flex;
+  gap: 14px;
+  margin-left: auto;
+`;
+
+// 지우기 확인은 작성자 줄 아래 한 줄이다(후기 지우기 확인과 같은 모양).
+export const Confirm = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid ${color.line};
+  font-size: 13px;
+  font-weight: 700;
+`;
+
+export const Danger = styled.span`
+  color: ${color.danger};
+`;
+
 export const Description = styled.p`
   margin: 20px 0 0;
   font-size: 16px;

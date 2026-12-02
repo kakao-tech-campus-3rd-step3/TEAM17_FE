@@ -279,8 +279,9 @@ describe('PackDetailPage', () => {
 
     const consoleError = spyConsoleError();
     renderDetail('/starterpack/999');
-    expect(await screen.findByText('오류가 발생했습니다')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '다시 시도' })).toBeInTheDocument();
+    // 404는 "다시 시도" 오류 화면이 아니라 404 화면이다(팩 작성 설계 5.3).
+    expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '다시 시도' })).toBeNull();
     expect(consoleError.mock.calls.map(([message]) => message)).toEqual([
       'Failed to fetch starter pack 999:',
     ]);
@@ -352,5 +353,60 @@ describe('PackDetailPage', () => {
     expect(ladder.getAllByText(/^\[임시\]/).map((name) => name.textContent)).toEqual(
       ['A', 'D', 'C', 'E', 'F'].map((name) => `[임시] 캠핑 ${name}`)
     );
+  });
+
+  describe('내 팩 고치기·지우기', () => {
+    test('내 팩에만 고치기·지우기가 있고, 고치기는 /starterpack/2/edit', async () => {
+      signInMock();
+      renderDetail('/starterpack/2', DEMO_AUTH);
+      const edit = await screen.findByRole('link', { name: '고치기' });
+      expect(edit).toHaveAttribute('href', '/starterpack/2/edit');
+      expect(screen.getAllByRole('button', { name: '지우기' }).length).toBeGreaterThan(0);
+    });
+
+    test('남의 팩이나 로그아웃이면 고치기·지우기가 없다', async () => {
+      const db = getDb();
+      db.members.push({ ...db.members[0], userId: 2, nickname: '다른 회원' });
+      db.packs.find((p) => p.id === 2)!.memberId = 2;
+      signInMock();
+      const mine = renderDetail('/starterpack/2', DEMO_AUTH);
+      await screen.findByRole('heading', { level: 1 });
+      expect(screen.queryByRole('link', { name: '고치기' })).toBeNull();
+      mine.unmount();
+
+      renderDetail('/starterpack/3');
+      await screen.findByRole('heading', { level: 1 });
+      expect(screen.queryByRole('button', { name: '지우기' })).toBeNull();
+    });
+
+    test('지우기는 "이 팩을 지울까요?"를 거쳐 지우고 그 취미 목록으로 간다', async () => {
+      signInMock();
+      renderDetail('/starterpack/2', DEMO_AUTH);
+      // 팩 2에는 데모 계정이 쓴 후기도 있어서 "지우기"가 둘이다. 위쪽(팩 머리)이 팩 지우기다.
+      await screen.findByRole('link', { name: '고치기' });
+      fireEvent.click(screen.getAllByRole('button', { name: '지우기' })[0]);
+      expect(screen.getByText('이 팩을 지울까요?')).toBeInTheDocument();
+      const confirmRow = screen.getByText('이 팩을 지울까요?');
+      fireEvent.click(within(confirmRow).getByRole('button', { name: '지우기' }));
+
+      await waitFor(() =>
+        expect(screen.getByTestId('location')).toHaveTextContent(
+          /^\/starterpack\?category=camping\|/
+        )
+      );
+      expect(getDb().packs.find((p) => p.id === 2)?.deleted).toBe(true);
+    });
+
+    test('지운 팩과 없는 팩은 404 화면이고 "다시 시도"가 없다', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      getDb().packs.find((p) => p.id === 2)!.deleted = true;
+      const gone = renderDetail('/starterpack/2');
+      expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: '다시 시도' })).toBeNull();
+      gone.unmount();
+
+      renderDetail('/starterpack/999');
+      expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+    });
   });
 });
