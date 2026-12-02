@@ -18,4 +18,3 @@ export const TabButton = styled.button<{ $active: boolean }>`
   border-bottom: ${({ $active }) => ($active ? '0.125rem solid #174A7E' : 'none')};
   cursor: pointer;
 `;
-

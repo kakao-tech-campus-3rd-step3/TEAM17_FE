@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'; 
+import { useState, useEffect, useRef } from 'react';
 import { useUpdateUserProfile } from '@/hooks/useUser';
 import { getPresignedUrls, uploadToS3 } from '@/api/s3Api';
 import {
@@ -13,11 +13,11 @@ import {
   FileInput,
 } from '@/components/mypage/ProfileEditModal.styles';
 import defaultProfile from '@/assets/defaultProfile.png';
-import type { UserProfile, SessionUser } from '@/types/User'; 
-import { useAuth } from '@/hooks/useAuth'; 
+import type { UserProfile, SessionUser } from '@/types/User';
+import { useAuth } from '@/hooks/useAuth';
 type Props = {
   profile: Partial<UserProfile>;
-  userId: number; 
+  userId: number;
   onClose: () => void;
 };
 
@@ -25,7 +25,7 @@ const ProfileEditModal = ({ profile, userId, onClose }: Props) => {
   const { mutate } = useUpdateUserProfile(userId);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const { user } = useAuth();
-  const currentMember = user as SessionUser | null; 
+  const currentMember = user as SessionUser | null;
 
   const [formData, setFormData] = useState({
     nickname: profile.nickname ?? '',

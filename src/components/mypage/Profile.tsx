@@ -33,7 +33,11 @@ const Profile = () => {
 
   const targetId = paramId ? Number(paramId) : user?.userId;
 
-  const { data: profile, isLoading, isError } = useUserProfile(targetId, {
+  const {
+    data: profile,
+    isLoading,
+    isError,
+  } = useUserProfile(targetId, {
     enabled: !!targetId,
   });
 
@@ -74,11 +78,8 @@ const Profile = () => {
 
   const displayNickname = profile.nickname?.trim() || '정보 없음';
   const displayHobby = profile.hobby?.trim() || '정보 없음';
-  const displayBio = profile.bio?.trim()
-    ? profile.bio
-    : '프로필 정보를 수정해주세요.';
-  const displayImage =
-    profile.profileImageUrl?.trim() || defaultProfile;
+  const displayBio = profile.bio?.trim() ? profile.bio : '프로필 정보를 수정해주세요.';
+  const displayImage = profile.profileImageUrl?.trim() || defaultProfile;
   const displayCount = profile.totalPostCount ?? 0;
   const displayPackCount = profile.packCount ?? 0;
   const displayFeedCount = profile.feedCount ?? 0;
@@ -117,9 +118,7 @@ const Profile = () => {
 
         {isOwner && (
           <ButtonWrapper>
-            <EditButton onClick={() => setIsModalOpen(true)}>
-              정보 수정
-            </EditButton>
+            <EditButton onClick={() => setIsModalOpen(true)}>정보 수정</EditButton>
           </ButtonWrapper>
         )}
       </Container>

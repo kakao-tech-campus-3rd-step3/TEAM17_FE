@@ -23,10 +23,10 @@ describe('Hero', () => {
     expect(screen.getByText('취미 스타터팩, 장비빨').closest('[aria-hidden="true"]')).toBeNull();
   });
 
-  test('"내 조합 올리기"는 팩 작성으로 간다', () => {
+  test('"팩 올리기"는 팩 작성으로 간다', () => {
     renderWithProviders(<Hero />);
 
-    expect(screen.getByRole('link', { name: '내 조합 올리기' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: '팩 올리기' })).toHaveAttribute(
       'href',
       '/pack-writing'
     );

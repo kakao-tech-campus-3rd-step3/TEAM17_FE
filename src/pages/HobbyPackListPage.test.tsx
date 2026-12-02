@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { onlineManager } from '@tanstack/react-query';
-import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { useNavigate } from 'react-router-dom';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
@@ -25,8 +25,12 @@ const renderList = (route: string, extra?: ReactNode) =>
     { route, path: '/starterpack' }
   );
 
-// 카드 제목 칸만 "[임시] …" 글자를 직접 갖는다.
-const cardTitles = () => screen.getAllByText(/^\[임시\]/).map((title) => title.textContent);
+// 팩 카드 제목 칸만 "[임시] …" 글자를 직접 갖는다. 최근 후기 섹션(<section>)의 후기 글과 팩 알약은 뺀다.
+const cardTitles = () =>
+  screen
+    .getAllByText(/^\[임시\]/)
+    .filter((title) => !title.closest('section'))
+    .map((title) => title.textContent);
 
 // "팩 N개"의 N은 따로 굵게 칠한 요소라서, 글자가 아니라 그 줄 전체의 내용으로 찾는다.
 const findMeta = (text: string) => screen.findByText((_, el) => el?.textContent === text);
@@ -110,10 +114,10 @@ describe('HobbyPackListPage', () => {
     const { container } = renderList('/starterpack?category=camping&cond=oneStore&cond=hasReview');
 
     expect(await findMeta('팩 0개')).toBeInTheDocument();
-    const write = screen.getByRole('link', { name: '내 조합 올리기' });
+    const write = screen.getByRole('link', { name: '팩 올리기' });
     expect(write).toHaveAttribute('href', '/pack-writing');
     // 빈 상태에는 설명 문구 없이 버튼만 있다.
-    expect(write.parentElement?.textContent).toBe('내 조합 올리기');
+    expect(write.parentElement?.textContent).toBe('팩 올리기');
     expect(container.querySelector('a[href^="/starterpack/"]')).toBeNull();
   });
 
@@ -138,7 +142,7 @@ describe('HobbyPackListPage', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: '독서' })).toBeInTheDocument();
     expect(await findMeta('팩 0개')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: '내 조합 올리기' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '팩 올리기' })).toBeInTheDocument();
   });
 
   test('모르는 값은 기본값으로', async () => {
@@ -212,37 +216,43 @@ describe('HobbyPackListPage', () => {
     await act(async () => {});
     expect(container.querySelector('[aria-busy="true"]')).not.toBeNull();
     expect(screen.queryByText((_, el) => el?.textContent === '팩 0개')).toBeNull();
-    expect(screen.queryByRole('link', { name: '내 조합 올리기' })).toBeNull();
+    expect(screen.queryByRole('link', { name: '팩 올리기' })).toBeNull();
 
     act(() => onlineManager.setOnline(true));
     expect(await findMeta('팩 6개 · 15만원부터')).toBeInTheDocument();
   });
 
-  test('후기 있는 팩 조건에서 후기를 못 받으면 "팩 0개" 대신 오류 화면, 다시 시도로 후기를 다시 받는다', async () => {
-    // fetchFeeds가 실패를 console.error로 남긴다. 기록 전체를 비교해서 다른 오류가 가려지지 않게 한다.
-    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+  test('후기를 받지 못해도 팩과 "후기 있는 팩" 조건은 그대로 동작하고, 최근 후기만 빠진다', async () => {
     server.use(http.get('*/api/feeds', () => HttpResponse.json({}, { status: 500 })));
+    vi.spyOn(console, 'error').mockImplementation(() => {});
     renderList('/starterpack?category=camping&cond=hasReview');
 
-    expect(await screen.findByRole('button', { name: '다시 시도' })).toBeInTheDocument();
-    expect(screen.queryByText((_, el) => el?.textContent === '팩 0개')).toBeNull();
-    expect(screen.queryByRole('link', { name: '내 조합 올리기' })).toBeNull();
-
-    server.resetHandlers();
-    fireEvent.click(screen.getByRole('button', { name: '다시 시도' }));
     expect(await findMeta('팩 1개 · 15만원부터')).toBeInTheDocument();
     expect(cardTitles()).toEqual(['[임시] 캠핑 B']);
-    expect(consoleError.mock.calls.map(([message]) => message)).toEqual(['Failed to fetch feeds:']);
+    await act(async () => {});
+    expect(screen.queryByRole('heading', { name: '최근 후기' })).toBeNull();
+    expect(screen.queryByRole('button', { name: '다시 시도' })).toBeNull();
   });
 
-  test('후기를 못 받아도 후기 조건이 없으면 후기 수 없이 팩을 보인다', async () => {
-    vi.spyOn(console, 'error').mockImplementation(() => {});
-    server.use(http.get('*/api/feeds', () => HttpResponse.json({}, { status: 500 })));
-    renderList('/starterpack');
+  test('팩 카드 아래에 그 취미의 "최근 후기"가 최신순으로 있고, 다른 취미의 후기는 없다', async () => {
+    renderList('/starterpack?category=camping');
 
-    expect(await findMeta('팩 6개 · 15만원부터')).toBeInTheDocument();
-    expect(cardTitles()).toEqual(CAMPING_ASC);
-    expect(screen.queryByText(/후기 \d+개/)).toBeNull();
+    const section = (await screen.findByRole('heading', { name: '최근 후기' })).closest('section')!;
+    await waitFor(() => expect(section.querySelectorAll('li')).toHaveLength(2));
+    const quotes = [...section.querySelectorAll('li p')].map((p) => p.textContent);
+    expect(quotes).toEqual(['[임시] 피드 1', '[임시] 피드 3']);
+    expect(section.textContent).not.toContain('[임시] 피드 2');
+    // 목록은 이미 그 취미 화면이라 취미 태그를 붙이지 않는다.
+    expect(section.querySelectorAll('li span')[0]?.textContent).not.toBe('캠핑');
+  });
+
+  test('그 취미에 후기가 없으면 "아직 후기가 없어요"이고 버튼은 없다', async () => {
+    renderList('/starterpack?category=fitness');
+
+    const section = (await screen.findByRole('heading', { name: '최근 후기' })).closest('section')!;
+    expect(await within(section).findByText('아직 후기가 없어요')).toBeInTheDocument();
+    expect(within(section).queryByRole('button')).toBeNull();
+    expect(within(section).queryByRole('link')).toBeNull();
   });
 
   test('다시 불러오기에 실패해도 불러온 목록은 그대로 둔다', async () => {

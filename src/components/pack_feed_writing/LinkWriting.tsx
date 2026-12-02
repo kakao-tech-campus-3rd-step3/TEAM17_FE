@@ -61,8 +61,8 @@ const LinkWriting = ({ onChange }: LinkWritingProps) => {
       setFormData({
         products: data.products.map((product, idx) => ({
           ...product,
-          imageFile: undefined, 
-          imageUrl: productsWithRealUrls[idx].imageUrl, 
+          imageFile: undefined,
+          imageUrl: productsWithRealUrls[idx].imageUrl,
         })),
       });
 
