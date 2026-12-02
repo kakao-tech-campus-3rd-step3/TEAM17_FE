@@ -19,7 +19,10 @@ export interface FeedPost {
   isLiked: boolean;
   isBookmarked: boolean;
   createdAt: string;
+  // 후기가 속한 팩. 팩 없이 쓴 예전 피드는 없다.
   packId?: number;
+  // 팩이 지워졌으면 true. 팩이 없는 예전 피드는 false다.
+  packDeleted?: boolean;
 }
 
 export interface PageableResponse {

@@ -34,6 +34,13 @@ describe('팩 핸들러', () => {
     expect(packs.every((pack) => typeof pack.isLiked === 'boolean')).toBe(true);
   });
 
+  test('팩 응답에 그 팩의 후기 수가 있다', async () => {
+    const packs = await fetchStarterPack();
+    expect(packs.find((p) => p.id === 2)?.reviewCount).toBe(1);
+    expect(packs.find((p) => p.id === 1)?.reviewCount).toBe(0);
+    expect((await fetchStarterPackById(5)).reviewCount).toBe(1);
+  });
+
   test('카테고리 2(캠핑)는 팩 6개다', async () => {
     expect(await fetchStarterPackByCategory(2)).toHaveLength(6);
   });

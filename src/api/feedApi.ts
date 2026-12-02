@@ -99,7 +99,7 @@ const normalizeFeedDetail = (feed: RawFeedDetail): FeedDetail => {
 export const fetchFeeds = async (
   page: number = FEED_API_CONSTANTS.DEFAULT_PAGE,
   size: number = FEED_API_CONSTANTS.DEFAULT_PAGE_SIZE,
-  options?: { sort?: string }
+  options?: { sort?: string; packId?: number; categoryId?: number }
 ): Promise<FeedResponse> => {
   try {
     const params: Record<string, string | number> = {
@@ -110,6 +110,8 @@ export const fetchFeeds = async (
     if (options?.sort) {
       params.sort = options.sort;
     }
+    if (options?.packId !== undefined) params.packId = options.packId;
+    if (options?.categoryId !== undefined) params.categoryId = options.categoryId;
 
     const response = await axiosInstance.get<FeedResponse & { content: Array<RawFeedPost> }>(
       '/api/feeds',

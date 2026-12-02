@@ -5,13 +5,21 @@ type Flag = boolean | null | undefined;
 // BE PackDetailResponseDto 모양. stats·interactionStatus는 옛 응답 호환용이다.
 export type RawStarterPack = Omit<
   StarterPack,
-  'items' | 'hashtags' | 'likeCount' | 'bookmarkCount' | 'commentCount' | 'isLiked' | 'isBookmarked'
+  | 'items'
+  | 'hashtags'
+  | 'likeCount'
+  | 'bookmarkCount'
+  | 'commentCount'
+  | 'reviewCount'
+  | 'isLiked'
+  | 'isBookmarked'
 > & {
   items?: (Omit<StarterPackItem, 'price'> & { price?: number | null })[] | null;
   hashtags?: StarterPackHashtag[] | null;
   likeCount?: number;
   bookmarkCount?: number;
   commentCount?: number;
+  reviewCount?: number;
   interactionStatusResponseDto?: { isLiked: Flag; isBookmarked: Flag } | null;
   stats?: { likeCount?: number; bookmarkCount?: number; commentCount?: number };
   interactionStatus?: { isLiked?: Flag; isBookmarked?: Flag };
@@ -33,6 +41,7 @@ export const toStarterPack = ({
     likeCount: rest.likeCount ?? stats?.likeCount ?? 0,
     bookmarkCount: rest.bookmarkCount ?? stats?.bookmarkCount ?? 0,
     commentCount: rest.commentCount ?? stats?.commentCount ?? 0,
+    reviewCount: rest.reviewCount ?? 0,
     isLiked: status?.isLiked ?? false,
     isBookmarked: status?.isBookmarked ?? false,
   };

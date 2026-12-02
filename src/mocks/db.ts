@@ -9,7 +9,8 @@ export type MockFeed = Pick<
   'feedId' | 'description' | 'feedType' | 'likeCount' | 'commentCount' | 'bookmarkCount'
 > & {
   memberId: number;
-  imageUrl: string[];
+  // 사진 한 장의 주소. 없으면 빈 문자열.
+  imageUrl: string;
   categoryId: number;
   hashtags: string[];
   createdAt: string;
@@ -27,11 +28,13 @@ export type MockDb = {
   session: { memberId: number } | null;
   likes: { packIds: number[]; feedIds: number[] };
   bookmarks: { packIds: number[]; feedIds: number[] };
+  // 목 업로드로 받은 사진. 키는 올릴 주소의 경로, data는 base64.
+  images: Record<string, { type: string; data: string }>;
 };
 
 const STORAGE_KEY = 'jangbibbal-mock-db-v1';
 // seed.json이나 MockDb 모양을 바꾸면 올린다. 저장 키의 "-v1"은 그대로 둔다.
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 const fromSeed = (): MockDb => structuredClone(seed) as unknown as MockDb;
 
