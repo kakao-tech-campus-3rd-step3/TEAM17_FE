@@ -18,13 +18,7 @@ import {
 import defaultProfile from '@/assets/defaultProfile.png';
 
 // 카드 전체가 링크 하나이고 링크 이름은 카드 글자로 충분하므로, 두 사진은 alt를 비운다.
-export default function PackCard({
-  pack,
-  reviewCount,
-}: {
-  pack: StarterPack;
-  reviewCount: number;
-}) {
+export default function PackCard({ pack }: { pack: StarterPack }) {
   const hobby = getHobbyById(pack.categoryId);
 
   return (
@@ -46,10 +40,10 @@ export default function PackCard({
       <Total>{getPackTotal(pack).toLocaleString('ko-KR')}원</Total>
       <Stores>
         구매처 {getStoreCount(pack)}곳
-        {reviewCount > 0 && (
+        {pack.reviewCount > 0 && (
           <>
             {' · '}
-            <b>후기 {reviewCount}개</b>
+            <b>후기 {pack.reviewCount}개</b>
           </>
         )}
       </Stores>

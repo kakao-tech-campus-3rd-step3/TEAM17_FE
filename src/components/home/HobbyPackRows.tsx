@@ -12,13 +12,7 @@ import { Section, SectionHead, SectionTitle } from '@/components/common/Section.
 import { PackGrid } from '@/components/pack/PackCard.styles';
 
 // 팩이 있는 취미만 GNB 순서로 한 행씩 그린다. 카드는 저장 수가 많은 순(같으면 id 순)으로 4개까지.
-export default function HobbyPackRows({
-  packs,
-  reviewCounts,
-}: {
-  packs: StarterPack[];
-  reviewCounts: ReadonlyMap<number, number>;
-}) {
+export default function HobbyPackRows({ packs }: { packs: StarterPack[] }) {
   const idPrefix = useId();
 
   return (
@@ -52,7 +46,7 @@ export default function HobbyPackRows({
             </SectionHead>
             <PackGrid>
               {rowPacks.map((pack) => (
-                <PackCard key={pack.id} pack={pack} reviewCount={reviewCounts.get(pack.id) ?? 0} />
+                <PackCard key={pack.id} pack={pack} />
               ))}
             </PackGrid>
           </Section>

@@ -58,11 +58,11 @@ export const FileInput = styled.input`
 
 export const Input = styled.input`
   width: 100%;
-  margin-top: 0.625rem; 
+  margin-top: 0.625rem;
   padding: 0.5rem;
-  border-radius: 0.375rem; 
+  border-radius: 0.375rem;
   border: 0.0625rem solid #ddd;
-  font-size: 0.875rem; 
+  font-size: 0.875rem;
 
   &:focus {
     outline: none;
@@ -74,10 +74,10 @@ export const Textarea = styled.textarea`
   width: 100%;
   height: 5rem;
   margin-top: 0.625rem;
-  padding: 0.5rem; 
-  border-radius: 0.375rem; 
-  border: 0.0625rem solid #ddd; 
-  font-size: 0.875rem; 
+  padding: 0.5rem;
+  border-radius: 0.375rem;
+  border: 0.0625rem solid #ddd;
+  font-size: 0.875rem;
   resize: none;
 
   &:focus {
@@ -89,7 +89,7 @@ export const Textarea = styled.textarea`
 export const ButtonRow = styled.div`
   display: flex;
   gap: 0.5rem;
-  margin-top: 0.75rem; 
+  margin-top: 0.75rem;
   justify-content: flex-end;
 `;
 
@@ -97,7 +97,7 @@ export const ActionButton = styled.button<{ $secondary?: boolean }>`
   flex: 1;
   padding: 0.5rem 0.75rem;
   border-radius: 0.375rem;
-  font-size: 0.875rem; 
+  font-size: 0.875rem;
   border: none;
   cursor: pointer;
   background-color: ${({ $secondary }) => ($secondary ? '#eee' : '#174A7E')};

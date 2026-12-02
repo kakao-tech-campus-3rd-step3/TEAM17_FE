@@ -50,7 +50,7 @@ export const Gap2 = styled.div`
 `;
 
 export const GapVertical = styled.div`
-  height: 0.5rem ;
+  height: 0.5rem;
 `;
 
 export const SubInfo = styled.div`

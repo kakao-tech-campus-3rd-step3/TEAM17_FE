@@ -18,7 +18,7 @@ const cardTitles = (section: HTMLElement) =>
 describe('HobbyPackRows', () => {
   test('팩이 있는 취미만 GNB 순서로, 캠핑은 저장 수가 많은 순으로 4개', () => {
     // 거꾸로 넘겨서 저장 수가 같은 B(id 2)와 D(id 4)의 순서를 입력 순서가 아니라 id가 정하게 한다.
-    renderWithProviders(<HobbyPackRows packs={[...packs].reverse()} reviewCounts={new Map()} />);
+    renderWithProviders(<HobbyPackRows packs={[...packs].reverse()} />);
 
     expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
       '캠핑 입문 팩',
@@ -47,8 +47,9 @@ describe('HobbyPackRows', () => {
     ]);
   });
 
-  test('카드에 그 팩의 후기 수를 넘긴다', () => {
-    renderWithProviders(<HobbyPackRows packs={packs} reviewCounts={new Map([[2, 1]])} />);
+  test('카드에 그 팩의 후기 수(팩 응답의 reviewCount)가 나온다', () => {
+    const withCount = packs.map((pack) => ({ ...pack, reviewCount: pack.id === 2 ? 1 : 0 }));
+    renderWithProviders(<HobbyPackRows packs={withCount} />);
 
     const camping = screen.getByRole('region', { name: '캠핑 입문 팩' });
     const cardB = within(camping).getByText('[임시] 캠핑 B').closest('a');

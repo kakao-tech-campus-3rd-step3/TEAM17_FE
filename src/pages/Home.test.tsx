@@ -1,10 +1,18 @@
 // @vitest-environment jsdom
 import { onlineManager } from '@tanstack/react-query';
-import { act, fireEvent, screen, waitForElementToBeRemoved } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  screen,
+  waitFor,
+  waitForElementToBeRemoved,
+  within,
+} from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
 import { useStarterPack } from '@/hooks/useStarterPacks';
+import { getDb } from '@/mocks/db';
 import { pageOf } from '@/mocks/handlers/utils';
 import { server } from '@/mocks/server';
 import Home from '@/pages/Home';
@@ -35,6 +43,7 @@ function PackErrorProbe() {
 describe('Home', () => {
   test('섹션이 정해진 순서로 나온다', async () => {
     await renderLoadedHome();
+    await screen.findByRole('heading', { name: '최근 후기' });
 
     expect(screen.getAllByRole('heading').map((h) => [h.tagName, h.textContent])).toEqual([
       ['H1', '캠핑도 러닝도 처음이라면 장비빨부터'],
@@ -42,16 +51,44 @@ describe('Home', () => {
       ['H2', '캠핑 입문 팩'],
       ['H2', '러닝 입문 팩'],
       ['H2', '헬스 입문 팩'],
-      ['H2', '이 조합으로 시작한 사람들'],
+      ['H2', '최근 후기'],
     ]);
   });
 
-  test('연결된 후기가 없으면 섹션이 없다', async () => {
+  test('후기가 없으면 "최근 후기" 섹션이 없다', async () => {
     server.use(http.get('*/api/feeds', () => HttpResponse.json(pageOf([]))));
     await renderLoadedHome();
+    await act(async () => {});
 
     expect(screen.getByRole('heading', { level: 2, name: '캠핑 입문 팩' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: '이 조합으로 시작한 사람들' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: '최근 후기' })).toBeNull();
+  });
+
+  test('"최근 후기"에 팩이 지워진 후기와 팩 없는 예전 피드도 최신순으로 보인다', async () => {
+    getDb().packs = getDb().packs.filter((pack) => pack.id !== 5);
+    await renderLoadedHome();
+
+    const section = (await screen.findByRole('heading', { name: '최근 후기' })).closest('section')!;
+    await waitFor(() => expect(section.querySelectorAll('li')).toHaveLength(3));
+    const cards = [...section.querySelectorAll('li')];
+    expect(cards.map((card) => card.querySelector('p')?.textContent)).toEqual([
+      '[임시] 피드 2',
+      '[임시] 피드 1',
+      '[임시] 피드 3',
+    ]);
+    expect(cards[0]).toHaveTextContent('삭제된 팩이에요');
+    expect(within(cards[1]).getByRole('link')).toHaveAttribute('href', '/starterpack/2');
+    expect(within(cards[2]).queryByRole('link')).toBeNull();
+    // 홈은 여러 취미가 섞여서 카드 위에 취미 태그가 붙는다.
+    expect(cards[1]).toHaveTextContent('캠핑');
+  });
+
+  test('홈은 후기를 기다리지 않고 팩부터 그린다', async () => {
+    server.use(http.get('*/api/feeds', () => new Promise<never>(() => {})));
+    renderWithProviders(<Home />, { route: '/' });
+
+    expect(await screen.findByRole('heading', { name: '캠핑 입문 팩' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '최근 후기' })).toBeNull();
   });
 
   test('처음 받기가 오프라인으로 멈춰 있으면 가격 없는 칸 대신 로딩을 보인다', async () => {

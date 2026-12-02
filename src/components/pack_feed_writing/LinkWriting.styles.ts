@@ -54,7 +54,7 @@ export const Product = styled.div`
 
 export const ProductImage = styled.img`
   width: 50%;
-  height: auto; 
+  height: auto;
   object-fit: cover;
   border-radius: 8px;
   margin-left: 0.4rem;

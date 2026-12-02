@@ -35,55 +35,53 @@ describe('matchesCondition', () => {
     expect(
       matchesCondition(
         withLinks('\u00A0https://www.coupang.com/a', 'https://www.coupang.com/b'),
-        'oneStore',
-        0
+        'oneStore'
       )
     ).toBe(true);
-    expect(matchesCondition(withLinks('https://www.coupang.com/a'), 'oneStore', 0)).toBe(true);
-    expect(matchesCondition(withLinks('nope', 'ftp://x.com'), 'oneStore', 0)).toBe(false);
-    expect(matchesCondition(withLinks('https://www.coupang.com/a', 'nope'), 'oneStore', 0)).toBe(
+    expect(matchesCondition(withLinks('https://www.coupang.com/a'), 'oneStore')).toBe(true);
+    expect(matchesCondition(withLinks('nope', 'ftp://x.com'), 'oneStore')).toBe(false);
+    expect(matchesCondition(withLinks('https://www.coupang.com/a', 'nope'), 'oneStore')).toBe(
       false
     );
     expect(
       matchesCondition(
         withLinks('https://www.coupang.com/a', 'https://www.11st.co.kr/b'),
-        'oneStore',
-        0
+        'oneStore'
       )
     ).toBe(false);
   });
 
   test('hasReview는 후기가 1개 이상일 때만 true다', () => {
-    const pack = makePack({ id: 7 });
-    expect(matchesCondition(pack, 'hasReview', 1)).toBe(true);
-    expect(matchesCondition(pack, 'hasReview', 0)).toBe(false);
+    expect(matchesCondition(makePack({ id: 7, reviewCount: 1 }), 'hasReview')).toBe(true);
+    expect(matchesCondition(makePack({ id: 7, reviewCount: 0 }), 'hasReview')).toBe(false);
   });
 });
 
 describe('filterPacks', () => {
   test('빈 조건이면 그대로 돌려준다', () => {
     const packs = [makePack({ id: 1 }), makePack({ id: 2 })];
-    expect(filterPacks(packs, [], new Map())).toEqual(packs);
+    expect(filterPacks(packs, [])).toEqual(packs);
   });
 
-  test('여러 조건은 모두 만족하는 팩만 남기고, 후기 수가 없는 팩은 0개로 본다', () => {
+  test('여러 조건은 모두 만족하는 팩만 남긴다', () => {
     const coupang = 'https://www.coupang.com/a';
-    const oneStoreReviewed = makePack({ id: 1, items: [{ name: 'x', linkUrl: coupang }] });
+    const oneStoreReviewed = makePack({
+      id: 1,
+      reviewCount: 2,
+      items: [{ name: 'x', linkUrl: coupang }],
+    });
     const oneStoreOnly = makePack({ id: 2, items: [{ name: 'x', linkUrl: coupang }] });
     const multiReviewed = makePack({
       id: 3,
+      reviewCount: 1,
       items: [
         { name: 'x', linkUrl: coupang },
         { name: 'y', linkUrl: 'https://www.11st.co.kr/b' },
       ],
     });
-    const counts = new Map([
-      [1, 2],
-      [3, 1],
-    ]);
     const all = [oneStoreReviewed, oneStoreOnly, multiReviewed];
-    expect(filterPacks(all, ['oneStore', 'hasReview'], counts)).toEqual([oneStoreReviewed]);
-    expect(filterPacks([oneStoreOnly], ['hasReview'], new Map())).toEqual([]);
+    expect(filterPacks(all, ['oneStore', 'hasReview'])).toEqual([oneStoreReviewed]);
+    expect(filterPacks([oneStoreOnly], ['hasReview'])).toEqual([]);
   });
 });
 

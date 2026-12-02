@@ -9,7 +9,7 @@ export const PriceContainer = styled.div`
 
 export const PriceBox = styled.div`
   display: flex;
-  flex-wrap: wrap; 
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
@@ -19,8 +19,8 @@ export const PriceBox = styled.div`
 `;
 
 export const Priceinput = styled.input`
-border: none;
-outline: none;
-font-size: 1rem;
-width: 100%;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  width: 100%;
 `;
