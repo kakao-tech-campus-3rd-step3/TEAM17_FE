@@ -52,7 +52,8 @@ export default function LoginForm() {
         login(userData);
 
         alert('로그인 성공!');
-        navigate('/');
+        // 로그인이 필요한 동작에서 왔으면(useRequireLogin의 state.from) 그곳으로 돌아간다. 데모 로그인과 같다.
+        navigate(location.state?.from?.pathname ?? '/', { replace: true });
       },
       onError: () => {
         alert('이메일/비밀번호를 확인해주세요.');
