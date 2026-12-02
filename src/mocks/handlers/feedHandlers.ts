@@ -1,7 +1,16 @@
 import { http, HttpResponse } from 'msw';
 
 import { getDb, saveDb } from '../db';
-import { checkCsrf, getSessionMemberId, notFound, pageOf, toggleId, unauthorized } from './utils';
+import {
+  badRequest,
+  checkCsrf,
+  forbidden,
+  getSessionMemberId,
+  notFound,
+  pageOf,
+  toggleId,
+  unauthorized,
+} from './utils';
 
 import type { MockFeed } from '../db';
 
@@ -28,6 +37,12 @@ export const toFeedPost = ({ memberId, categoryId, ...feed }: MockFeed) => {
     isLiked: getSessionMemberId() !== null && db.likes.feedIds.includes(feed.feedId),
     isBookmarked: false,
   };
+};
+
+// 후기 글은 앞뒤 공백을 뺀 뒤 1자 이상 500자 이하다. 맞지 않으면 null.
+const readDescription = (value: unknown): string | null => {
+  const text = typeof value === 'string' ? value.trim() : '';
+  return text.length >= 1 && text.length <= 500 ? text : null;
 };
 
 const findFeed = (id: unknown) => getDb().feeds.find((feed) => feed.feedId === Number(id));
@@ -61,5 +76,74 @@ export const feedHandlers = [
     feed.likeCount = Math.max(0, feed.likeCount + (isLiked ? 1 : -1));
     saveDb();
     return HttpResponse.json({ success: true, likeCount: feed.likeCount, isLiked });
+  }),
+
+  http.post('*/api/feeds', async ({ request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
+    const memberId = getSessionMemberId();
+    if (memberId === null) return unauthorized();
+    const body = (await request.json()) as {
+      packId?: number;
+      description?: string;
+      imageUrl?: string;
+    };
+    const pack = getDb().packs.find((p) => p.id === Number(body.packId));
+    if (!pack || (pack as { deleted?: boolean }).deleted === true) return notFound();
+    const description = readDescription(body.description);
+    if (description === null) return badRequest();
+
+    const db = getDb();
+    const feed: MockFeed = {
+      feedId: Math.max(0, ...db.feeds.map((f) => f.feedId)) + 1,
+      memberId,
+      packId: pack.id,
+      categoryId: pack.categoryId,
+      description,
+      imageUrl: typeof body.imageUrl === 'string' ? body.imageUrl : '',
+      feedType: 'REVIEW',
+      hashtags: [],
+      likeCount: 0,
+      commentCount: 0,
+      bookmarkCount: 0,
+      createdAt: new Date().toISOString(),
+    };
+    db.feeds.push(feed);
+    saveDb();
+    return HttpResponse.json(toFeedPost(feed));
+  }),
+
+  http.patch('*/api/feeds/:id', async ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
+    const memberId = getSessionMemberId();
+    if (memberId === null) return unauthorized();
+    const feed = findFeed(params.id);
+    if (!feed) return notFound();
+    if (feed.memberId !== memberId) return forbidden();
+    const body = (await request.json()) as { description?: string; imageUrl?: string };
+    const description = readDescription(body.description);
+    if (description === null) return badRequest();
+
+    feed.description = description;
+    if (typeof body.imageUrl === 'string') feed.imageUrl = body.imageUrl;
+    saveDb();
+    return HttpResponse.json(toFeedPost(feed));
+  }),
+
+  http.delete('*/api/feeds/:id', ({ params, request }) => {
+    const csrf = checkCsrf(request);
+    if (csrf) return csrf;
+    const memberId = getSessionMemberId();
+    if (memberId === null) return unauthorized();
+    const feed = findFeed(params.id);
+    if (!feed) return notFound();
+    if (feed.memberId !== memberId) return forbidden();
+
+    const db = getDb();
+    db.feeds = db.feeds.filter((f) => f !== feed);
+    db.likes.feedIds = db.likes.feedIds.filter((id) => id !== feed.feedId);
+    saveDb();
+    return new HttpResponse(null, { status: 204 });
   }),
 ];

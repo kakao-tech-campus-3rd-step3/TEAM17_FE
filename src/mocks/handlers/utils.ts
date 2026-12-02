@@ -13,6 +13,11 @@ export const checkCsrf = (request: Request) =>
     ? null
     : HttpResponse.json({ message: 'CSRF 토큰이 올바르지 않습니다.' }, { status: 403 });
 
+export const forbidden = () => HttpResponse.json({ message: '권한이 없습니다.' }, { status: 403 });
+
+export const badRequest = () =>
+  HttpResponse.json({ message: '요청이 올바르지 않습니다.' }, { status: 400 });
+
 export const notFound = () => HttpResponse.json({ message: '찾을 수 없습니다.' }, { status: 404 });
 
 export const getSessionMemberId = () => getDb().session?.memberId ?? null;
