@@ -39,10 +39,13 @@ export function usePackActions() {
     onSuccess: refreshAll,
   });
 
-  // 지운 팩의 상세는 다시 받으면 404가 되도록 무효화한다(뒤로 가기로 돌아와도 캐시의 팩을 보이지 않게).
+  // 다시 받기를 기다리지 않는다. 기다리면 그 팩이 먼저 404가 되어 부르는 화면(팩 상세)이 사라지고,
+  // 그 화면의 성공 콜백(목록으로 이동)이 불리지 않는다.
   const remove = useMutation<void, Error, { id: number }>({
     mutationFn: ({ id }) => deleteStarterPack(id),
-    onSuccess: refreshAll,
+    onSuccess: () => {
+      void refreshAll();
+    },
   });
 
   return { create, update, remove };

@@ -91,4 +91,23 @@ describe('usePackActions', () => {
     await new Promise((resolve) => setTimeout(resolve, 50));
     expect(screen.getByTestId('notFound')).toHaveTextContent('false');
   });
+
+  test('지우기 성공 콜백은 그 팩이 404가 되어 부르는 화면이 사라지기 전에 불린다', async () => {
+    signInMock();
+    const done = vi.fn();
+    function Deleter() {
+      const { remove } = usePackActions();
+      return <button onClick={() => remove.mutate({ id: 2 }, { onSuccess: done })}>지우기</button>;
+    }
+    // 실제 팩 상세처럼, 팩이 404가 되면 지우기 버튼이 있는 부분이 사라진다.
+    function Page() {
+      const { notFound, loaded } = useStarterPackById(2);
+      if (notFound) return <p>404</p>;
+      return loaded ? <Deleter /> : null;
+    }
+    renderWithProviders(<Page />, { auth: DEMO_AUTH });
+    fireEvent.click(await screen.findByRole('button', { name: '지우기' }));
+    await screen.findByText('404');
+    expect(done).toHaveBeenCalled();
+  });
 });
