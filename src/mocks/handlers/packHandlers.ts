@@ -46,7 +46,10 @@ const findPack = (id: unknown) => livePacks().find((pack) => pack.id === Number(
 
 // 요청이 입력 규칙(팩 작성 설계 5.2)을 지키는지 본다. 폼과 같은 스키마를 쓴다.
 // 값을 글자로 바꾸지 않고 넘겨서, 숫자 이름처럼 타입이 틀린 요청도 400이 되게 한다.
-const isValidRequest = (body: PackRequest): boolean => {
+const isValidRequest = (raw: unknown): raw is PackRequest => {
+  if (typeof raw !== 'object' || raw === null) return false;
+  const body = raw as Partial<PackRequest>;
+  if (body.mainImageUrl !== undefined && typeof body.mainImageUrl !== 'string') return false;
   const items: unknown[] = Array.isArray(body.items) ? body.items : [];
   return packFormSchema.safeParse({
     categoryId: body.categoryId,
@@ -110,7 +113,7 @@ export const packHandlers = [
   http.post('*/api/starterPack/packs', async ({ request }) => {
     const checked = guard(request);
     if (checked.error) return checked.error;
-    const body = (await request.json()) as PackRequest;
+    const body: unknown = await request.json();
     if (!isValidRequest(body)) return badRequest();
 
     const db = getDb();
@@ -136,7 +139,7 @@ export const packHandlers = [
   http.patch('*/api/starterPack/packs/:id', async ({ params, request }) => {
     const checked = guard(request, params.id);
     if (checked.error) return checked.error;
-    const body = (await request.json()) as PackRequest;
+    const body: unknown = await request.json();
     if (!isValidRequest(body)) return badRequest();
 
     const pack = checked.pack!;

@@ -110,7 +110,7 @@ export const packFormSchema = z
       new Set(tags).size === tags.length &&
       tags.every((tag) => tag.length <= PACK_LIMITS.tagLength && TAG_PATTERN.test(tag));
     if (!tagsOk) fail(['hashtags']);
-  }) as unknown as z.ZodType<PackFormValues>;
+  }) as unknown as z.ZodType<PackFormValues, PackFormValues>;
 
 // 검사를 통과한 폼 값을 서버 본문으로 바꾼다. 빈 줄은 빼고, 링크는 정리된 주소로 보낸다.
 export const toPackRequest = (values: PackFormValues, mainImageUrl: string): PackRequest => ({

@@ -187,6 +187,11 @@ describe('팩 핸들러', () => {
       expect(await status(createStarterPack(wrongType({ name: 123 })))).toBe(400);
       expect(await status(createStarterPack(wrongType({ description: null })))).toBe(400);
       expect(await status(createStarterPack(wrongType({ items: [null] })))).toBe(400);
+      expect(await status(createStarterPack(wrongType({ mainImageUrl: 123 })))).toBe(400);
+      const nullBody = { headers: { 'Content-Type': 'application/json' } };
+      expect(await status(axiosInstance.post('/api/starterPack/packs', 'null', nullBody))).toBe(
+        400
+      );
     });
 
     test('남의 팩을 고치거나 지우면 403', async () => {

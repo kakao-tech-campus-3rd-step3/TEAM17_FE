@@ -7,5 +7,6 @@ export const ROUTE_PATHS = {
   starterPackDetail: (id: number) => `/starterpack/${id}`,
   myPage: '/mypage',
   userPage: (userId: number) => `/mypage/${userId}`,
-  packWriting: '/pack-writing',
+  packNew: '/starterpack/new',
+  packEdit: (id: number) => `/starterpack/${id}/edit`,
 } as const;

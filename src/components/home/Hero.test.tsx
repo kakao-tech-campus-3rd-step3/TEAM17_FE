@@ -28,7 +28,7 @@ describe('Hero', () => {
 
     expect(screen.getByRole('link', { name: '팩 올리기' })).toHaveAttribute(
       'href',
-      '/pack-writing'
+      '/starterpack/new'
     );
   });
 });

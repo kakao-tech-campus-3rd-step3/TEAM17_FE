@@ -115,10 +115,12 @@ describe('HobbyPackListPage', () => {
 
     expect(await findMeta('팩 0개')).toBeInTheDocument();
     const write = screen.getByRole('link', { name: '팩 올리기' });
-    expect(write).toHaveAttribute('href', '/pack-writing');
+    expect(write).toHaveAttribute('href', '/starterpack/new');
     // 빈 상태에는 설명 문구 없이 버튼만 있다.
     expect(write.parentElement?.textContent).toBe('팩 올리기');
-    expect(container.querySelector('a[href^="/starterpack/"]')).toBeNull();
+    expect(
+      container.querySelector('a[href^="/starterpack/"]:not([href^="/starterpack/new"])')
+    ).toBeNull();
   });
 
   test('조건을 끄면 그 조건만 주소에서 빠지고 정렬은 남는다', async () => {

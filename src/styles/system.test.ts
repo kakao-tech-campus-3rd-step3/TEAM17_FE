@@ -40,6 +40,7 @@ const files = [
   ...listDir('src/components/pack', (name) => isStyles(name) || name === 'HobbyVisual.tsx'),
   ...listDir('src/components/packdetail', isStyles),
   ...listDir('src/components/review', isStyles),
+  ...listDir('src/components/packform', isStyles),
   ...listDir('src/pages', (name) => PAGES.has(name)),
   ...listDir('src/pages/dev', isStyles),
 ];

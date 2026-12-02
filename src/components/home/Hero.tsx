@@ -135,7 +135,7 @@ export default function Hero() {
           <br />
           기다리고 있어요
         </SideText>
-        <SideLink to={ROUTE_PATHS.packWriting}>팩 올리기</SideLink>
+        <SideLink to={ROUTE_PATHS.packNew}>팩 올리기</SideLink>
         <SideDeco aria-hidden="true">
           <HobbyIcon name="wrench" />
         </SideDeco>
