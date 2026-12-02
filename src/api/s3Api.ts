@@ -30,7 +30,7 @@ export const getPresignedUrls = async (
 };
 
 export const uploadToS3 = async (presignedUrl: string, file: File): Promise<void> => {
-  const s3Axios = axios.create(); 
+  const s3Axios = axios.create();
 
   try {
     const res = await s3Axios.put(presignedUrl, file, {

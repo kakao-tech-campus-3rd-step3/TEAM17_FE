@@ -4,6 +4,8 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi 
 import { MOCK_CSRF_TOKEN } from '@/mocks/handlers/utils';
 import { server } from '@/mocks/server';
 
+import type { PackRequest } from '@/types/StarterPack';
+
 let csrfRequests = 0;
 let seenTokens: Array<string | null> = [];
 
@@ -51,7 +53,7 @@ describe('요청 인터셉터의 CSRF 처리', () => {
   test('PATCH에도 헤더를 붙인다', async () => {
     const { updateStarterPack } = await import('@/api/starterPackApi');
 
-    await updateStarterPack(1, {});
+    await updateStarterPack(1, {} as PackRequest);
 
     expect(seenTokens).toEqual([MOCK_CSRF_TOKEN]);
   });

@@ -8,7 +8,7 @@ export const signup = async (data: SignupRequest): Promise<User> => {
 
 export const login = async (data: LoginRequest): Promise<User> => {
   await axiosInstance.post('/api/auth/login', data);
-  
+
   const res = await axiosInstance.get<User>('/api/auth/me');
   return res.data;
 };

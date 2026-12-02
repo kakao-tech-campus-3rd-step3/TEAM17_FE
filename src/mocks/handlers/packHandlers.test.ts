@@ -1,8 +1,11 @@
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest';
 
 import axiosInstance from '@/api/axiosInstance';
+import { fetchFeeds } from '@/api/feedApi';
 import {
   createPackComment,
+  createStarterPack,
+  deleteStarterPack,
   fetchPackComments,
   fetchStarterPack,
   fetchStarterPackById,
@@ -10,7 +13,10 @@ import {
   togglePackCommentLike,
   toggleStarterPackBookmark,
   toggleStarterPackLike,
+  updateStarterPack,
 } from '@/api/starterPackApi';
+
+import type { PackRequest } from '@/types/StarterPack';
 import { getDb, resetDb } from '../db';
 import { server } from '../server';
 import { MOCK_CSRF_TOKEN } from './utils';
@@ -116,5 +122,108 @@ describe('팩 핸들러', () => {
       headers: { 'X-XSRF-TOKEN': MOCK_CSRF_TOKEN },
     });
     expect(withToken.status).toBe(401);
+  });
+
+  describe('올리기·고치기·지우기', () => {
+    const body = (overrides: Partial<PackRequest> = {}): PackRequest => ({
+      categoryId: 3,
+      name: '러닝 첫 구성',
+      description: '',
+      mainImageUrl: '',
+      hashtagNames: ['입문'],
+      items: [
+        { name: '러닝화', price: 89000, linkUrl: 'https://www.coupang.com/vp/products/1' },
+        { name: '양말', price: 0, linkUrl: '' },
+      ],
+      ...overrides,
+    });
+    const status = (promise: Promise<unknown>) =>
+      promise.then(
+        () => 200,
+        (error: { response?: { status: number } }) => error.response?.status
+      );
+    const addOtherMember = () => {
+      const db = getDb();
+      db.members.push({ ...db.members[0], userId: 2, nickname: '다른 회원' });
+      db.packs.find((p) => p.id === 1)!.memberId = 2;
+    };
+
+    test('팩을 올리면 합계가 품목 합이고 작성자는 세션 회원이며 목록에 나온다', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      getDb().session = { memberId: 1 };
+      const created = await createStarterPack(body());
+      expect(created).toMatchObject({
+        name: '러닝 첫 구성',
+        categoryId: 3,
+        categoryName: '러닝',
+        price: 89000,
+        memberId: 1,
+        authorNickname: '데모 계정',
+        likeCount: 0,
+      });
+      expect(created.hashtags.map((t) => t.hashtagName)).toEqual(['입문']);
+      expect(created.id).toBe(Math.max(...getDb().packs.map((p) => p.id)));
+      expect((await fetchStarterPack()).map((p) => p.id)).toContain(created.id);
+    });
+
+    test('세션 없이 401, 규칙에 어긋나면 400', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      expect(await status(createStarterPack(body()))).toBe(401);
+      getDb().session = { memberId: 1 };
+      expect(await status(createStarterPack(body({ name: 'a'.repeat(41) })))).toBe(400);
+      expect(await status(createStarterPack(body({ items: [] })))).toBe(400);
+      expect(
+        await status(createStarterPack(body({ items: [{ name: '양말', price: -1, linkUrl: '' }] })))
+      ).toBe(400);
+      expect(
+        await status(
+          createStarterPack(
+            body({ items: [{ name: '양말', price: 1, linkUrl: 'javascript:alert(1)' }] })
+          )
+        )
+      ).toBe(400);
+      expect(await status(createStarterPack(body({ categoryId: 999 })))).toBe(400);
+      const wrongType = (patch: Record<string, unknown>) => body(patch as Partial<PackRequest>);
+      expect(await status(createStarterPack(wrongType({ name: 123 })))).toBe(400);
+      expect(await status(createStarterPack(wrongType({ description: null })))).toBe(400);
+      expect(await status(createStarterPack(wrongType({ items: [null] })))).toBe(400);
+    });
+
+    test('남의 팩을 고치거나 지우면 403', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      addOtherMember();
+      getDb().session = { memberId: 1 };
+      expect(await status(updateStarterPack(1, body()))).toBe(403);
+      expect(await status(deleteStarterPack(1))).toBe(403);
+    });
+
+    test('고치면 바뀐 값과 새 updatedAt, createdAt은 그대로', async () => {
+      getDb().session = { memberId: 1 };
+      const before = getDb().packs.find((p) => p.id === 1)!;
+      const createdAt = before.createdAt;
+      const updated = await updateStarterPack(1, body({ name: '고친 이름', categoryId: 2 }));
+      expect(updated).toMatchObject({ id: 1, name: '고친 이름', price: 89000, createdAt });
+      expect(updated.updatedAt).not.toBe(createdAt);
+    });
+
+    test('지우면 목록·취미별 목록에서 빠지고 상세는 404, 그 팩의 후기는 packDeleted', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      getDb().session = { memberId: 1 };
+      await deleteStarterPack(2);
+      expect((await fetchStarterPack()).map((p) => p.id)).not.toContain(2);
+      expect((await fetchStarterPackByCategory(2)).map((p) => p.id)).not.toContain(2);
+      expect(await status(fetchStarterPackById(2))).toBe(404);
+      expect(getDb().packs.find((p) => p.id === 2)?.deleted).toBe(true);
+      const { content } = await fetchFeeds(0, 100, { packId: 2 });
+      expect(content[0].packDeleted).toBe(true);
+    });
+
+    test('지운 팩을 다시 지우거나 고치면 404', async () => {
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      getDb().session = { memberId: 1 };
+      await deleteStarterPack(2);
+      expect(await status(deleteStarterPack(2))).toBe(404);
+      expect(await status(updateStarterPack(2, body()))).toBe(404);
+    });
   });
 });

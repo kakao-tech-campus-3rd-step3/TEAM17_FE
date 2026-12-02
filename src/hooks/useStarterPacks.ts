@@ -2,9 +2,6 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   fetchStarterPack,
   fetchStarterPackById,
-  createStarterPack,
-  updateStarterPack,
-  deleteStarterPack,
   toggleStarterPackLike,
   toggleStarterPackBookmark,
   fetchPackComments,
@@ -17,7 +14,6 @@ import { QUERY_KEYS } from '@/constants/queryKeys';
 import { parseAxiosError, createUserFriendlyMessage } from '@/utils/errorHandling';
 import type {
   StarterPack,
-  StarterPackRequest,
   LikeStarterPackResponse,
   BookmarkStarterPackResponse,
   PackCommentResponse,
@@ -90,6 +86,8 @@ export const useStarterPackById = (id: number) => {
     starterPack,
     // 응답을 받았는지. 다시 받기에 실패해도 받아 둔 응답은 남는다.
     loaded: starterPack !== undefined,
+    // 마지막 응답이 404였는지(없는 팩, 지운 팩). 다른 오류와 나눠 404 화면을 보이려고 쓴다.
+    notFound: error ? parseAxiosError(error).status === 404 : false,
     loading,
     error: error
       ? createUserFriendlyMessage(
@@ -99,108 +97,6 @@ export const useStarterPackById = (id: number) => {
       : null,
     refresh: refetch,
     reset,
-  };
-};
-
-// 스타터팩 CRUD 작업 관리하는 훅
-export const useStarterPackActions = () => {
-  const queryClient = useQueryClient();
-
-  const createMutation = useMutation({
-    mutationFn: createStarterPack,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.starterPacks.list });
-    },
-  });
-
-  const updateMutation = useMutation({
-    mutationFn: ({ id, data }: { id: number; data: Partial<StarterPackRequest> }) =>
-      updateStarterPack(id, data),
-    onSuccess: (updatedPack, { id }) => {
-      queryClient.setQueryData(QUERY_KEYS.starterPacks.detail(id), updatedPack);
-      queryClient.setQueryData(QUERY_KEYS.starterPacks.list, (old: StarterPack[] | undefined) => {
-        if (!old) return old;
-
-        return old.map((pack) => (pack.id === id ? updatedPack : pack));
-      });
-    },
-  });
-
-  const deleteMutation = useMutation({
-    mutationFn: deleteStarterPack,
-    onSuccess: (_, id) => {
-      queryClient.removeQueries({ queryKey: QUERY_KEYS.starterPacks.detail(id) });
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.starterPacks.list });
-    },
-  });
-
-  const toggleLikeMutation = useMutation({
-    mutationFn: toggleStarterPackLike,
-    onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.starterPacks.detail(id) });
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.starterPacks.list });
-    },
-  });
-
-  const create = async (data: StarterPackRequest) => {
-    return createMutation.mutateAsync(data);
-  };
-
-  const update = async (id: number, data: Partial<StarterPackRequest>) => {
-    return updateMutation.mutateAsync({ id, data });
-  };
-
-  const remove = async (id: number) => {
-    return deleteMutation.mutateAsync(id);
-  };
-
-  const toggleLike = async (id: number) => {
-    return toggleLikeMutation.mutateAsync(id);
-  };
-
-  const loading =
-    createMutation.isPending ||
-    updateMutation.isPending ||
-    deleteMutation.isPending ||
-    toggleLikeMutation.isPending;
-
-  const error = createMutation.error
-    ? createUserFriendlyMessage(
-        parseAxiosError(createMutation.error),
-        '스타터팩 작업 중 오류가 발생했습니다.'
-      )
-    : updateMutation.error
-      ? createUserFriendlyMessage(
-          parseAxiosError(updateMutation.error),
-          '스타터팩 수정 중 오류가 발생했습니다.'
-        )
-      : deleteMutation.error
-        ? createUserFriendlyMessage(
-            parseAxiosError(deleteMutation.error),
-            '스타터팩 삭제 중 오류가 발생했습니다.'
-          )
-        : toggleLikeMutation.error
-          ? createUserFriendlyMessage(
-              parseAxiosError(toggleLikeMutation.error),
-              '좋아요 처리에 실패했습니다.'
-            )
-          : null;
-
-  const clearError = () => {
-    createMutation.reset();
-    updateMutation.reset();
-    deleteMutation.reset();
-    toggleLikeMutation.reset();
-  };
-
-  return {
-    create,
-    update,
-    remove,
-    toggleLike,
-    loading,
-    error,
-    clearError,
   };
 };
 

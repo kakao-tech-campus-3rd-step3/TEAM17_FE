@@ -3,7 +3,7 @@ import { toStarterPack, toStarterPackList } from '@/adapters/starterPackAdapter'
 import type { RawStarterPack } from '@/adapters/starterPackAdapter';
 import type {
   StarterPack,
-  StarterPackRequest,
+  PackRequest,
   LikeStarterPackResponse,
   BookmarkStarterPackResponse,
   PagePackLikerResponse,
@@ -56,7 +56,7 @@ export const fetchStarterPackById = async (id: number): Promise<StarterPack> => 
 };
 
 // 스타터팩 생성
-export const createStarterPack = async (data: StarterPackRequest): Promise<StarterPack> => {
+export const createStarterPack = async (data: PackRequest): Promise<StarterPack> => {
   try {
     const response = await axiosInstance.post<RawStarterPack>('/api/starterPack/packs', data, {
       headers: {
@@ -71,10 +71,7 @@ export const createStarterPack = async (data: StarterPackRequest): Promise<Start
 };
 
 // 스타터팩 수정
-export const updateStarterPack = async (
-  id: number,
-  data: Partial<StarterPackRequest>
-): Promise<StarterPack> => {
+export const updateStarterPack = async (id: number, data: PackRequest): Promise<StarterPack> => {
   try {
     const response = await axiosInstance.patch<RawStarterPack>(
       `/api/starterPack/packs/${id}`,
