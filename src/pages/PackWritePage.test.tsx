@@ -117,6 +117,29 @@ describe('PackWritePage', () => {
     expect(loadPackDraft(1)).toBeNull();
   });
 
+  test('올리는 중에 화면을 떠나도, 올라가면 보관본이 지워진다', async () => {
+    signInMock();
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    // 응답을 붙잡아 두었다가 기본 목 핸들러로 넘긴다(undefined를 돌려주면 다음 핸들러로 간다).
+    server.use(
+      http.post('*/api/starterPack/packs', async () => {
+        await gate;
+      })
+    );
+    const view = renderWrite();
+    await screen.findByRole('textbox', { name: '팩 이름' });
+    fillMinimum();
+    await waitFor(() => expect(loadPackDraft(1)?.name).toBe('러닝 첫 구성'));
+    const submit = screen.getByRole('button', { name: '올리기' });
+    fireEvent.click(submit);
+    await waitFor(() => expect(submit).toHaveAttribute('aria-busy', 'true'));
+
+    view.unmount();
+    release();
+    await waitFor(() => expect(loadPackDraft(1)).toBeNull());
+  });
+
   test('취소하면 보관본이 지워지고, 들어오기 전 화면이 없으면 홈으로 간다', async () => {
     savePackDraft(1, { categoryId: 2, name: '쓰던 팩', description: '', hashtags: [], items: [] });
     renderWrite();

@@ -82,6 +82,10 @@ export const Items = styled.div`
   border-top: 2px solid ${color.text};
 `;
 
+// 데스크톱 줄은 고정 칸 388px에 이름 칸을 더한다. 오른쪽 320px 칸과 여백을 빼면 이름 칸은
+// (화면 폭 - 828px)이라, 이름 칸이 160px은 남도록 1000px 이하는 휴대폰처럼 이름 아래에 가격·링크를 둔다.
+const stackedRows = '@media (max-width: 1000px)';
+
 const rowColumns = `
   display: grid;
   grid-template-columns: 28px minmax(0, 1fr) 130px 170px 28px;
@@ -101,7 +105,7 @@ export const ItemHead = styled.div`
     font-style: normal;
   }
 
-  ${media.mobile} {
+  ${stackedRows} {
     display: none;
   }
 `;
@@ -112,7 +116,7 @@ export const ItemRow = styled.div`
   padding: 8px 0;
   border-bottom: 1px solid ${color.line};
 
-  ${media.mobile} {
+  ${stackedRows} {
     grid-template-columns: 24px minmax(0, 1fr) 28px;
     grid-template-areas:
       'n name x'
@@ -128,7 +132,7 @@ export const RowNumber = styled.span`
   color: ${color.textSub};
   font-weight: ${fontWeight.extrabold};
 
-  ${media.mobile} {
+  ${stackedRows} {
     grid-area: n;
   }
 `;
@@ -139,7 +143,7 @@ export const Cell = styled.div<{ $area: 'name' | 'price' | 'link' }>`
   gap: 4px;
   min-width: 0;
 
-  ${media.mobile} {
+  ${stackedRows} {
     grid-area: ${({ $area }) => $area};
   }
 `;
@@ -212,7 +216,7 @@ export const RemoveRow = styled.button`
   color: ${color.textSub};
   cursor: pointer;
 
-  ${media.mobile} {
+  ${stackedRows} {
     grid-area: x;
   }
 `;
