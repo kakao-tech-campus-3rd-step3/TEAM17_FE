@@ -39,6 +39,16 @@ export interface StarterPackResponse {
   packs: StarterPack[];
 }
 
+// 팩 올리기·고치기 본문(팩 작성 설계 5.1). 팩 price는 보내지 않는다(서버가 품목 합으로 채운다).
+export interface PackRequest {
+  categoryId: number;
+  name: string;
+  description: string;
+  mainImageUrl: string;
+  items: { name: string; price: number; linkUrl: string }[];
+  hashtagNames: string[];
+}
+
 export interface StarterPackRequest {
   name: string;
   description?: string;
