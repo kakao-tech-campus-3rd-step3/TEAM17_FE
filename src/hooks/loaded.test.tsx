@@ -4,7 +4,7 @@ import { act, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
-import { useFeeds } from '@/hooks/useFeeds';
+import { useReviews } from '@/hooks/useReviews';
 import { useStarterPack, useStarterPackById } from '@/hooks/useStarterPacks';
 import { server } from '@/mocks/server';
 import { setupMockServer } from '@/test/mockServer';
@@ -14,7 +14,11 @@ setupMockServer();
 
 // 세 훅의 loaded를 "팩 목록,팩 하나,피드" 순서로 보인다.
 function LoadedProbe() {
-  const loaded = [useStarterPack().loaded, useStarterPackById(1).loaded, useFeeds().loaded];
+  const loaded = [
+    useStarterPack().loaded,
+    useStarterPackById(1).loaded,
+    useReviews({ size: 3 }).loaded,
+  ];
   return <output data-testid="loaded">{loaded.join(',')}</output>;
 }
 

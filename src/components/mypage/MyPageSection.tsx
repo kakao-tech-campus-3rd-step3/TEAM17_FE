@@ -44,10 +44,9 @@ const MyPageSection = ({ title, items, type }: Props) => {
                 : (item as PackItem).mainImageUrl
               : (item as PackItem).mainImageUrl;
 
+          // 피드 상세 화면을 없앴고 피드 항목에는 팩 id가 없어서, 마이페이지를 다시 만들 때까지 피드는 누를 수 없다.
           const handleClick = () => {
-            if (type === 'feed' && 'feedId' in item) {
-              navigate(`/feed/${item.feedId}`);
-            } else if (type === 'pack' && 'packId' in item) {
+            if (type === 'pack' && 'packId' in item) {
               navigate(`/starterpack/${item.packId}`);
             }
           };
