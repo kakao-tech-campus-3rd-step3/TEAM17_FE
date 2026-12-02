@@ -45,7 +45,7 @@ export const Who = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 12px;
+  min-width: 0;
   font-size: 13px;
   color: ${color.textSub};
   overflow-wrap: anywhere;
@@ -58,4 +58,32 @@ export const Who = styled.div`
     background: ${color.surfaceSubHover};
     object-fit: cover;
   }
+`;
+
+// 작성자 줄 오른쪽 끝에 좋아요(후기 설계 6.1).
+export const Foot = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+
+  > :last-child {
+    margin-left: auto;
+  }
+`;
+
+// "고치기·지우기"와 지우기 확인은 같은 자리, 같은 선이다(후기 설계 6.5).
+export const Row = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid ${color.line};
+  font-size: 13px;
+  font-weight: 700;
+`;
+
+export const Danger = styled.span`
+  color: ${color.danger};
 `;

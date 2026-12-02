@@ -1,47 +1,158 @@
 // @vitest-environment jsdom
-import { render, screen } from '@testing-library/react';
-import { describe, expect, test } from 'vitest';
+import { fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
+import { describe, expect, test, vi } from 'vitest';
 
 import PackReviews from '@/components/packdetail/PackReviews';
+import { useStarterPackById } from '@/hooks/useStarterPacks';
+import { getDb } from '@/mocks/db';
+import { server } from '@/mocks/server';
+import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
+import { renderWithProviders } from '@/test/renderWithProviders';
 
-import type { FeedPost } from '@/types/Feed';
+import type { AuthContextType } from '@/types/auth';
 
-// 목 seed의 피드 1(팩 2에 연결된 후기)과 같은 값이다. 목 피드에는 사진이 없다.
-const review: FeedPost = {
-  feedId: 1,
-  author: { userId: 1, name: '데모 계정', profileImageUrl: '' },
-  description: '[임시] 피드 1',
-  imageUrl: '',
-  feedType: 'INFO',
-  category: { categoryId: 2, categoryName: '캠핑' },
-  likeCount: 0,
-  commentCount: 0,
-  bookmarkCount: 0,
-  isLiked: false,
-  isBookmarked: false,
-  createdAt: '2026-11-20T09:00:00',
-  packId: 2,
-};
+vi.mock('@/utils/image', () => ({ resizeImage: (file: File) => Promise.resolve(file) }));
 
-const PHOTO = 'https://example.com/review.jpg';
+// 시드: 팩 1은 후기 0개, 팩 2는 데모 계정이 쓴 피드 1 하나.
+setupMockServer();
 
-describe('PackReviews', () => {
-  test('후기 카드: 내용과 작성자, 사진은 있을 때만 그린다', () => {
-    const { container, rerender } = render(<PackReviews reviews={[review]} />);
+// 실제 화면처럼 팩을 받아서 넘긴다. 후기를 쓰면 팩의 reviewCount도 다시 받아진다.
+function Harness({ id }: { id: number }) {
+  const { starterPack } = useStarterPackById(id);
+  return starterPack ? <PackReviews pack={starterPack} /> : null;
+}
 
-    expect(
-      screen.getByRole('heading', { level: 2, name: '이 조합으로 시작한 사람들' })
-    ).toBeInTheDocument();
-    expect(screen.getByText('[임시] 피드 1')).toBeInTheDocument();
-    expect(screen.getByText('데모 계정')).toBeInTheDocument();
-    // 사진이 없으면 그림은 작성자 프로필 사진 하나뿐이다.
-    expect(container.querySelectorAll('img')).toHaveLength(1);
-
-    rerender(<PackReviews reviews={[{ ...review, imageUrl: PHOTO }]} />);
-    expect(container.querySelector(`img[src="${PHOTO}"]`)).not.toBeNull();
+const renderReviews = (id: number, auth?: Partial<AuthContextType>) =>
+  renderWithProviders(<Harness id={id} />, {
+    route: `/starterpack/${id}`,
+    path: '/starterpack/:id',
+    auth,
   });
 
-  test('후기가 없으면 그리지 않는다', () => {
-    expect(render(<PackReviews reviews={[]} />).container).toBeEmptyDOMElement();
+const heading = (name: string) => screen.findByRole('heading', { level: 2, name });
+
+describe('PackReviews', () => {
+  test('후기가 없으면 "후기 0", "아직 후기가 없어요", "후기 남기기"', async () => {
+    renderReviews(1);
+    expect(await heading('후기 0')).toBeInTheDocument();
+    expect(await screen.findByText('아직 후기가 없어요')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '후기 남기기' })).toBeInTheDocument();
+  });
+
+  test('불러오는 중에는 "아직 후기가 없어요"가 보이지 않는다', async () => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    server.use(
+      http.get('*/api/feeds', async () => {
+        await held;
+        return undefined;
+      })
+    );
+    renderReviews(1);
+    expect(await heading('후기 0')).toBeInTheDocument();
+    expect(screen.queryByText('아직 후기가 없어요')).toBeNull();
+    release();
+    expect(await screen.findByText('아직 후기가 없어요')).toBeInTheDocument();
+  });
+
+  test('후기를 받지 못하면 섹션을 그리지 않는다', async () => {
+    server.use(http.get('*/api/feeds', () => HttpResponse.json({}, { status: 500 })));
+    renderReviews(1);
+    await waitFor(() => expect(getDb()).toBeTruthy());
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.queryByRole('heading', { level: 2 })).toBeNull();
+  });
+
+  test('로그아웃에서 "후기 남기기"를 누르면 로그인으로 간다', async () => {
+    renderReviews(1);
+    fireEvent.click(await screen.findByRole('button', { name: '후기 남기기' }));
+    expect(screen.getByTestId('location')).toHaveTextContent('/login|/starterpack/1');
+  });
+
+  test('등록하면 입력칸이 닫히고 새 후기가 맨 앞에 오고 "후기 1"이 된다', async () => {
+    signInMock();
+    renderReviews(1, DEMO_AUTH);
+    fireEvent.click(await screen.findByRole('button', { name: '후기 남기기' }));
+    expect(screen.queryByRole('button', { name: '후기 남기기' })).toBeNull();
+    fireEvent.change(screen.getByRole('textbox', { name: '후기' }), {
+      target: { value: '첫 후기' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: '등록' }));
+
+    expect(await heading('후기 1')).toBeInTheDocument();
+    expect(await screen.findByText('첫 후기', { selector: 'p' })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: '후기' })).toBeNull();
+  });
+
+  test('등록에 실패하면 입력칸과 쓴 글이 남는다', async () => {
+    signInMock();
+    server.use(http.post('*/api/feeds', () => HttpResponse.json({}, { status: 500 })));
+    renderReviews(1, DEMO_AUTH);
+    fireEvent.click(await screen.findByRole('button', { name: '후기 남기기' }));
+    fireEvent.change(screen.getByRole('textbox', { name: '후기' }), {
+      target: { value: '첫 후기' },
+    });
+    const submit = screen.getByRole('button', { name: '등록' });
+    fireEvent.click(submit);
+
+    await waitFor(() => expect(submit).not.toHaveAttribute('aria-busy'));
+    expect(screen.getByRole('textbox', { name: '후기' })).toHaveValue('첫 후기');
+    expect(submit).toBeEnabled();
+  });
+
+  test('내 후기에만 고치기·지우기가 있고, 지우기는 "이 후기를 지울까요?"를 거쳐 지운다', async () => {
+    const db = getDb();
+    db.members.push({ ...db.members[0], userId: 2, nickname: '다른 회원' });
+    db.feeds.push({ ...db.feeds[0], feedId: 9, memberId: 2, description: '남의 후기' });
+    signInMock();
+    renderReviews(2, DEMO_AUTH);
+
+    const others = (await screen.findByText('남의 후기')).closest('li')!;
+    expect(within(others).queryByRole('button', { name: '고치기' })).toBeNull();
+
+    const mine = screen.getByText('[임시] 피드 1').closest('li')!;
+    fireEvent.click(within(mine).getByRole('button', { name: '지우기' }));
+    expect(within(mine).getByText('이 후기를 지울까요?')).toBeInTheDocument();
+    fireEvent.click(within(mine).getByRole('button', { name: '지우기' }));
+
+    await waitFor(() => expect(screen.queryByText('[임시] 피드 1')).toBeNull());
+    expect(await heading('후기 1')).toBeInTheDocument();
+  });
+
+  test('고치기를 누르면 그 카드가 채워진 입력칸이 되고, 새 후기 입력칸은 닫힌다', async () => {
+    signInMock();
+    renderReviews(2, DEMO_AUTH);
+    fireEvent.click(await screen.findByRole('button', { name: '후기 남기기' }));
+    expect(screen.getAllByRole('textbox', { name: '후기' })).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('button', { name: '고치기' }));
+    const boxes = screen.getAllByRole('textbox', { name: '후기' });
+    expect(boxes).toHaveLength(1);
+    expect(boxes[0]).toHaveValue('[임시] 피드 1');
+
+    fireEvent.change(boxes[0], { target: { value: '고친 글' } });
+    fireEvent.click(screen.getByRole('button', { name: '저장' }));
+    // 입력칸(textarea)도 같은 글을 담고 있어서, 카드의 글(<p>)로 찾는다.
+    expect(await screen.findByText('고친 글', { selector: 'p' })).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: '후기' })).toBeNull();
+  });
+
+  test('좋아요를 누르면 눌린 상태와 수가 바뀌고, 로그아웃이면 로그인으로 간다', async () => {
+    signInMock();
+    const view = renderReviews(2, DEMO_AUTH);
+    const like = await screen.findByRole('button', { name: '좋아요 0' });
+    fireEvent.click(like);
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: '좋아요 1' })).toHaveAttribute(
+        'aria-pressed',
+        'true'
+      )
+    );
+    view.unmount();
+
+    renderReviews(2);
+    fireEvent.click(await screen.findByRole('button', { name: /좋아요/ }));
+    expect(screen.getByTestId('location')).toHaveTextContent('/login|/starterpack/2');
   });
 });
