@@ -1,10 +1,23 @@
 import { http, HttpResponse } from 'msw';
 
 import { getDb, saveDb } from '../db';
-import { checkCsrf, getSessionMemberId, notFound, pageOf, toggleId, unauthorized } from './utils';
+import { imageKeyOf, removeImage } from '../images';
+import { HOBBIES } from '@/constants/categories';
+import { packFormSchema } from '@/utils/packForm';
+import {
+  badRequest,
+  checkCsrf,
+  forbidden,
+  getSessionMemberId,
+  notFound,
+  pageOf,
+  toggleId,
+  unauthorized,
+} from './utils';
 
 import type { RawStarterPack } from '@/adapters/starterPackAdapter';
-import type { StoredComment } from '../db';
+import type { MockPack, StoredComment } from '../db';
+import type { PackRequest } from '@/types/StarterPack';
 
 // 목의 저장·좋아요는 데모 계정 하나의 것이다. 세션이 없는 방문자에게는 누르지 않은 상태로 답한다.
 // 후기 수는 이 팩을 가리키는 후기의 수다.
@@ -27,17 +40,128 @@ const toCommentResponse = (comment: StoredComment, memberId: number | null): Sto
   isLiked: memberId !== null && comment.isLiked,
 });
 
-const findPack = (id: unknown) => getDb().packs.find((pack) => pack.id === Number(id));
+// 지운 팩은 없는 팩과 같다(목록에서 빠지고, 상세·좋아요·저장·댓글은 404).
+const livePacks = () => getDb().packs.filter((pack) => !pack.deleted);
+const findPack = (id: unknown) => livePacks().find((pack) => pack.id === Number(id));
+
+// 요청이 입력 규칙(팩 작성 설계 5.2)을 지키는지 본다. 폼과 같은 스키마를 쓴다.
+const isValidRequest = (body: PackRequest): boolean =>
+  HOBBIES.some((hobby) => hobby.id === body.categoryId) &&
+  Array.isArray(body.items) &&
+  body.items.length > 0 &&
+  packFormSchema.safeParse({
+    categoryId: body.categoryId,
+    name: String(body.name ?? ''),
+    description: String(body.description ?? ''),
+    items: body.items.map((item) => ({
+      name: String(item.name ?? ''),
+      price: Number.isInteger(item.price) && item.price >= 0 ? String(item.price) : 'x',
+      linkUrl: String(item.linkUrl ?? ''),
+    })),
+    hashtags: Array.isArray(body.hashtagNames) ? body.hashtagNames : ['!'],
+  }).success;
+
+// 요청 본문을 목 팩 필드로. 합계는 품목 합이다.
+const toPackFields = (body: PackRequest) => {
+  const db = getDb();
+  let nextTagId = Math.max(0, ...db.packs.flatMap((p) => (p.hashtags ?? []).map((t) => t.id))) + 1;
+  return {
+    categoryId: body.categoryId,
+    categoryName: HOBBIES.find((hobby) => hobby.id === body.categoryId)?.name ?? '',
+    name: body.name.trim(),
+    description: body.description.trim(),
+    mainImageUrl: body.mainImageUrl ?? '',
+    items: body.items.map((item) => ({
+      name: item.name.trim(),
+      price: item.price,
+      linkUrl: item.linkUrl,
+      description: '',
+      imageUrl: '',
+    })),
+    hashtags: body.hashtagNames.map((hashtagName) => ({ id: nextTagId++, hashtagName })),
+    price: body.items.reduce((sum, item) => sum + item.price, 0),
+  };
+};
+
+// 팩이 더 쓰지 않는 목 업로드 사진을 지운다.
+const dropImage = (url: string | undefined) => {
+  const key = imageKeyOf(url ?? '');
+  if (key) removeImage(key);
+};
+
+// 쓰기 요청의 공통 검사: CSRF 403 → 세션 401 → (대상이 있으면) 없음·지워짐 404 → 남의 팩 403.
+const guard = (request: Request, id?: unknown) => {
+  const csrf = checkCsrf(request);
+  if (csrf) return { error: csrf };
+  const memberId = getSessionMemberId();
+  if (memberId === null) return { error: unauthorized() };
+  if (id === undefined) return { memberId };
+  const pack = findPack(id);
+  if (!pack) return { error: notFound() };
+  if (pack.memberId !== memberId) return { error: forbidden() };
+  return { memberId, pack };
+};
 
 export const packHandlers = [
   http.get('*/api/starterPack/packs', () =>
-    HttpResponse.json({ packs: getDb().packs.map(withStatus) })
+    HttpResponse.json({ packs: livePacks().map(withStatus) })
   ),
+
+  http.post('*/api/starterPack/packs', async ({ request }) => {
+    const checked = guard(request);
+    if (checked.error) return checked.error;
+    const body = (await request.json()) as PackRequest;
+    if (!isValidRequest(body)) return badRequest();
+
+    const db = getDb();
+    const member = db.members.find((m) => m.userId === checked.memberId);
+    const now = new Date().toISOString();
+    const pack: MockPack = {
+      id: Math.max(0, ...db.packs.map((p) => p.id)) + 1,
+      ...toPackFields(body),
+      likeCount: 0,
+      bookmarkCount: 0,
+      commentCount: 0,
+      memberId: checked.memberId,
+      authorNickname: member?.nickname ?? '',
+      authorProfileImageUrl: member?.profileImageUrl ?? undefined,
+      createdAt: now,
+      updatedAt: now,
+    };
+    db.packs.push(pack);
+    saveDb();
+    return HttpResponse.json(withStatus(pack));
+  }),
+
+  http.patch('*/api/starterPack/packs/:id', async ({ params, request }) => {
+    const checked = guard(request, params.id);
+    if (checked.error) return checked.error;
+    const body = (await request.json()) as PackRequest;
+    if (!isValidRequest(body)) return badRequest();
+
+    const pack = checked.pack!;
+    const fields = toPackFields(body);
+    if (fields.mainImageUrl !== pack.mainImageUrl) dropImage(pack.mainImageUrl);
+    Object.assign(pack, fields, { updatedAt: new Date().toISOString() });
+    saveDb();
+    return HttpResponse.json(withStatus(pack));
+  }),
+
+  http.delete('*/api/starterPack/packs/:id', ({ params, request }) => {
+    const checked = guard(request, params.id);
+    if (checked.error) return checked.error;
+
+    const pack = checked.pack!;
+    pack.deleted = true;
+    dropImage(pack.mainImageUrl);
+    saveDb();
+    return new HttpResponse(null, { status: 204 });
+  }),
 
   http.get('*/api/starterPack/categories/:id/packs', ({ params }) =>
     HttpResponse.json({
-      packs: getDb()
-        .packs.filter((pack) => pack.categoryId === Number(params.id))
+      packs: livePacks()
+        .filter((pack) => pack.categoryId === Number(params.id))
         .map(withStatus),
     })
   ),

@@ -33,8 +33,7 @@ export const toFeedPost = ({ memberId, categoryId, ...feed }: MockFeed) => {
       categoryId: hobbyId,
       categoryName: db.categories.find((c) => c.id === hobbyId)?.name ?? '',
     },
-    packDeleted:
-      feed.packId !== undefined && (!pack || (pack as { deleted?: boolean }).deleted === true),
+    packDeleted: feed.packId !== undefined && (!pack || pack.deleted === true),
     isLiked: getSessionMemberId() !== null && db.likes.feedIds.includes(feed.feedId),
     isBookmarked: false,
   };
@@ -96,7 +95,7 @@ export const feedHandlers = [
       imageUrl?: string;
     };
     const pack = getDb().packs.find((p) => p.id === Number(body.packId));
-    if (!pack || (pack as { deleted?: boolean }).deleted === true) return notFound();
+    if (!pack || pack.deleted === true) return notFound();
     const description = readDescription(body.description);
     if (description === null) return badRequest();
 

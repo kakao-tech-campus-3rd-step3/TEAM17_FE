@@ -18,12 +18,15 @@ export type MockFeed = Pick<
   packId?: number;
 };
 
+// 팩은 지워도 DB에 남기고 지워짐 표시만 한다(도메인 문서 7.2).
+export type MockPack = RawStarterPack & { deleted?: boolean };
+
 export type StoredComment = PackCommentResponse & { packId: number };
 
 export type MockDb = {
   categories: { id: number; name: string }[];
   members: Member[];
-  packs: RawStarterPack[];
+  packs: MockPack[];
   packComments: StoredComment[];
   feeds: MockFeed[];
   session: { memberId: number } | null;

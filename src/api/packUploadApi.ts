@@ -7,10 +7,7 @@ import type { UploadPackRequest, UploadPackResponse } from '@/types/PackUpload';
  * @returns UploadPackResponse
  */
 export const uploadPack = async (packData: UploadPackRequest): Promise<UploadPackResponse> => {
-  const { data } = await axiosInstance.post<UploadPackResponse>(
-    '/api/starterPack/packs',
-    packData
-  );
+  const { data } = await axiosInstance.post<UploadPackResponse>('/api/starterPack/packs', packData);
 
   return data;
 };
