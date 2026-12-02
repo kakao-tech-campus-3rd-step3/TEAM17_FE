@@ -140,6 +140,36 @@ describe('PackWritePage', () => {
     await waitFor(() => expect(loadPackDraft(1)).toBeNull());
   });
 
+  test('올리는 중에 떠났다가 다시 와서 고치면, 먼저 보낸 팩이 올라가도 고친 보관본은 남는다', async () => {
+    signInMock();
+    let release = () => {};
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    let sent = false;
+    server.use(
+      http.post('*/api/starterPack/packs', async () => {
+        await gate;
+        sent = true;
+      })
+    );
+    const view = renderWrite();
+    await screen.findByRole('textbox', { name: '팩 이름' });
+    fillMinimum();
+    await waitFor(() => expect(loadPackDraft(1)?.name).toBe('러닝 첫 구성'));
+    const submit = screen.getByRole('button', { name: '올리기' });
+    fireEvent.click(submit);
+    await waitFor(() => expect(submit).toHaveAttribute('aria-busy', 'true'));
+    view.unmount();
+
+    renderWrite();
+    const name = await screen.findByRole('textbox', { name: '팩 이름' });
+    fireEvent.change(name, { target: { value: '고친 구성' } });
+    await waitFor(() => expect(loadPackDraft(1)?.name).toBe('고친 구성'));
+    release();
+    await waitFor(() => expect(sent).toBe(true));
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(loadPackDraft(1)?.name).toBe('고친 구성');
+  });
+
   test('취소하면 보관본이 지워지고, 들어오기 전 화면이 없으면 홈으로 간다', async () => {
     savePackDraft(1, { categoryId: 2, name: '쓰던 팩', description: '', hashtags: [], items: [] });
     renderWrite();

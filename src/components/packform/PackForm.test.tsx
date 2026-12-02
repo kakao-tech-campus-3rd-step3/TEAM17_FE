@@ -225,6 +225,14 @@ describe('PackForm', () => {
     expect(price.selectionStart).toBe(0);
   });
 
+  test('입력칸의 Enter는 폼을 보내지 않지만, 사진 고르기 칸의 Enter는 막지 않는다', () => {
+    renderForm();
+    expect(
+      fireEvent.keyDown(screen.getByRole('textbox', { name: '팩 이름' }), { key: 'Enter' })
+    ).toBe(false);
+    expect(fireEvent.keyDown(screen.getByLabelText(/대표 사진/), { key: 'Enter' })).toBe(true);
+  });
+
   test('구성품을 채우면 "구성품을 하나 이상 적어 주세요"가 사라진다', async () => {
     renderForm();
     submit();
