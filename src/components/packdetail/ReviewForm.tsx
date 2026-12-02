@@ -26,6 +26,7 @@ export default function ReviewForm({
   submitLabel,
   layout,
   busy,
+  autoFocus = false,
   onSubmit,
   onCancel,
 }: {
@@ -33,6 +34,8 @@ export default function ReviewForm({
   submitLabel: '등록' | '저장';
   layout: 'wide' | 'card';
   busy: boolean;
+  // 열리자마자 글 칸에 초점을 둔다(새 후기). 초점이 가면 브라우저가 그 자리로 스크롤한다.
+  autoFocus?: boolean;
   onSubmit: (draft: ReviewDraft) => void;
   onCancel: () => void;
 }) {
@@ -87,6 +90,7 @@ export default function ReviewForm({
           label="후기"
           hideLabel
           limit={LIMIT}
+          autoFocus={autoFocus}
           value={text}
           onChange={(event) => setText(event.target.value)}
         />

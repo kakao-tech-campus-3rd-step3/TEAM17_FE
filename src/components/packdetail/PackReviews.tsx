@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Button } from '@/components/common/Button';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -9,6 +10,7 @@ import { useFeedLike } from '@/hooks/useFeeds';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
 import { useReviewActions, useReviews } from '@/hooks/useReviews';
 
+import type { PackDetailState } from '@/constants/routePaths';
 import type { ReviewDraft } from '@/hooks/useReviews';
 import type { FeedPost } from '@/types/Feed';
 import type { StarterPack } from '@/types/StarterPack';
@@ -39,7 +41,17 @@ export default function PackReviews({ pack }: { pack: StarterPack }) {
   const { create, update, remove } = useReviewActions();
   const requireLogin = useRequireLogin();
   const { user } = useAuth();
-  const [open, setOpen] = useState<Open>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  // 마이페이지의 "후기 남기기"로 오면(이동 상태 writeReview) 로그인 상태일 때 새 후기 입력칸을 연 채로 시작한다.
+  const writeFromLink = (location.state as PackDetailState | null)?.writeReview === true;
+  const [open, setOpen] = useState<Open>(() => (writeFromLink && user ? { kind: 'new' } : null));
+
+  // 표시는 한 번만 쓴다. 새로 고침이나 뒤로·앞으로 가기로 다시 열리지 않게 바로 지운다.
+  const { pathname, search, hash } = location;
+  useEffect(() => {
+    if (writeFromLink) navigate({ pathname, search, hash }, { replace: true, state: null });
+  }, [writeFromLink, navigate, pathname, search, hash]);
 
   if (!loaded && error) return null;
 
@@ -71,6 +83,7 @@ export default function PackReviews({ pack }: { pack: StarterPack }) {
         <ReviewForm
           submitLabel="등록"
           layout="wide"
+          autoFocus
           busy={create.isPending}
           onCancel={close}
           onSubmit={(draft) =>

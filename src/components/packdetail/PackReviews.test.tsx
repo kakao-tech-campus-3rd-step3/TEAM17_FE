@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
+import { useLocation } from 'react-router-dom';
 import { describe, expect, test, vi } from 'vitest';
 
 import PackReviews from '@/components/packdetail/PackReviews';
@@ -32,7 +33,39 @@ const renderReviews = (id: number, auth?: Partial<AuthContextType>) =>
 
 const heading = (name: string) => screen.findByRole('heading', { level: 2, name });
 
+function StateProbe() {
+  return <output data-testid="state">{JSON.stringify(useLocation().state)}</output>;
+}
+
+// 마이페이지의 "후기 남기기"처럼 이동 상태 { writeReview: true }를 들고 팩 1 상세에 온다.
+const renderWithWriteState = (auth?: Partial<AuthContextType>) =>
+  renderWithProviders(
+    <>
+      <Harness id={1} />
+      <StateProbe />
+    </>,
+    {
+      route: { pathname: '/starterpack/1', state: { writeReview: true } },
+      path: '/starterpack/:id',
+      auth,
+    }
+  );
+
 describe('PackReviews', () => {
+  test('writeReview 표시를 들고 오면 새 후기 입력칸이 열려 있고 글 칸에 초점이 있으며, 표시는 바로 지워진다', async () => {
+    signInMock();
+    renderWithWriteState(DEMO_AUTH);
+    expect(await screen.findByRole('textbox', { name: '후기' })).toHaveFocus();
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('null'));
+  });
+
+  test('로그아웃 상태면 writeReview 표시가 있어도 입력칸을 열지 않고 로그인으로 보내지도 않는다', async () => {
+    renderWithWriteState();
+    expect(await heading('후기 0')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: '후기' })).toBeNull();
+    expect(screen.queryByTestId('location')).toBeNull();
+  });
+
   test('후기가 없으면 "후기 0", "아직 후기가 없어요", "후기 남기기"', async () => {
     renderReviews(1);
     expect(await heading('후기 0')).toBeInTheDocument();
