@@ -10,6 +10,7 @@ import type {
   CommentResponse,
   CreateCommentRequest,
   PageFeedLikerResponse,
+  ReviewRequest,
 } from '@/types/Feed';
 
 type FeedStats = {
@@ -174,6 +175,24 @@ export const deleteFeed = async (id: number): Promise<void> => {
     console.error(`Failed to delete feed ${id}:`, error);
     throw error;
   }
+};
+
+// 후기 쓰기·고치기·지우기(도메인 문서 7.3)
+export const createReview = async (data: ReviewRequest): Promise<FeedPost> => {
+  const response = await axiosInstance.post<RawFeedPost>('/api/feeds', data);
+  return normalizeFeedPost(response.data);
+};
+
+export const updateReview = async (
+  id: number,
+  data: Omit<ReviewRequest, 'packId'>
+): Promise<FeedPost> => {
+  const response = await axiosInstance.patch<RawFeedPost>(`/api/feeds/${id}`, data);
+  return normalizeFeedPost(response.data);
+};
+
+export const deleteReview = async (id: number): Promise<void> => {
+  await axiosInstance.delete(`/api/feeds/${id}`);
 };
 
 // 피드 좋아요 토글

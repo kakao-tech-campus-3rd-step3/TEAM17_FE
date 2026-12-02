@@ -25,6 +25,13 @@ export interface FeedPost {
   packDeleted?: boolean;
 }
 
+// 후기 쓰기 요청. 고치기는 packId를 빼고 보낸다.
+export interface ReviewRequest {
+  packId: number;
+  description: string;
+  imageUrl: string;
+}
+
 export interface PageableResponse {
   pageNumber: number;
   pageSize: number;
