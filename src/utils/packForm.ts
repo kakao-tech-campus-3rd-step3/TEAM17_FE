@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { getHobbyById } from '@/constants/categories';
 import { toSafeExternalUrl } from '@/utils/externalLink';
 
 import type { PackRequest, StarterPack } from '@/types/StarterPack';
@@ -75,7 +76,8 @@ export const packFormSchema = z
     const fail = (path: (string | number)[], message: string = SILENT) =>
       ctx.addIssue({ code: 'custom', path, message });
 
-    if (values.categoryId === null) fail(['categoryId'], PACK_MESSAGES.category);
+    if (values.categoryId === null || !getHobbyById(values.categoryId))
+      fail(['categoryId'], PACK_MESSAGES.category);
 
     const name = values.name.trim();
     if (!name) fail(['name'], PACK_MESSAGES.name);

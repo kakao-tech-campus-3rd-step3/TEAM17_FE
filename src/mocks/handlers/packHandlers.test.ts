@@ -183,6 +183,10 @@ describe('팩 핸들러', () => {
         )
       ).toBe(400);
       expect(await status(createStarterPack(body({ categoryId: 999 })))).toBe(400);
+      const wrongType = (patch: Record<string, unknown>) => body(patch as Partial<PackRequest>);
+      expect(await status(createStarterPack(wrongType({ name: 123 })))).toBe(400);
+      expect(await status(createStarterPack(wrongType({ description: null })))).toBe(400);
+      expect(await status(createStarterPack(wrongType({ items: [null] })))).toBe(400);
     });
 
     test('남의 팩을 고치거나 지우면 403', async () => {

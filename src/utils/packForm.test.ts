@@ -35,6 +35,7 @@ describe('packFormSchema', () => {
       ['categoryId', '취미를 골라 주세요'],
       ['name', '팩 이름을 적어 주세요'],
     ]);
+    expect(issues({ ...ok, categoryId: 999 })).toEqual([['categoryId', '취미를 골라 주세요']]);
   });
 
   test('팩 이름 40자는 통과, 41자는 실패(문구 없이 넘침), 설명 200자 통과 201자 실패', () => {
