@@ -24,6 +24,7 @@ const COMMON = new Set([
   'Button.styles.ts',
   'Toggle.styles.ts',
   'TextField.styles.ts',
+  'EmptyState.styles.ts',
   'ErrorUI.tsx',
 ]);
 const PAGES = new Set([
@@ -38,6 +39,7 @@ const files = [
   ...listDir('src/components/home', (name) => isStyles(name) || name === 'Hero.tsx'),
   ...listDir('src/components/pack', (name) => isStyles(name) || name === 'HobbyVisual.tsx'),
   ...listDir('src/components/packdetail', isStyles),
+  ...listDir('src/components/review', isStyles),
   ...listDir('src/pages', (name) => PAGES.has(name)),
   ...listDir('src/pages/dev', isStyles),
 ];
