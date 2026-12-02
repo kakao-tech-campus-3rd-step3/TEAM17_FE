@@ -7,11 +7,13 @@ import type { RawStarterPack } from '@/adapters/starterPackAdapter';
 import type { StoredComment } from '../db';
 
 // 목의 저장·좋아요는 데모 계정 하나의 것이다. 세션이 없는 방문자에게는 누르지 않은 상태로 답한다.
+// 후기 수는 이 팩을 가리키는 후기의 수다.
 const withStatus = (pack: RawStarterPack): RawStarterPack => {
-  const { likes, bookmarks } = getDb();
+  const { likes, bookmarks, feeds } = getDb();
   const signedIn = getSessionMemberId() !== null;
   return {
     ...pack,
+    reviewCount: feeds.filter((feed) => feed.packId === pack.id).length,
     interactionStatusResponseDto: {
       isLiked: signedIn && likes.packIds.includes(pack.id),
       isBookmarked: signedIn && bookmarks.packIds.includes(pack.id),

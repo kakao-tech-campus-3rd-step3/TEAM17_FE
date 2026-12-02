@@ -9,9 +9,9 @@ export type AuthUser = Pick<SessionUser, 'userId' | 'email' | 'nickname' | 'prof
  * AuthContext 전역 상태 타입
  */
 export type AuthContextType = {
-  user: AuthUser | null;                      
-  isLogin: boolean;                          
-  login: (userData: AuthUser) => void;          
-  logout: () => void;                          
-  loading: boolean;                           
+  user: AuthUser | null;
+  isLogin: boolean;
+  login: (userData: AuthUser) => void;
+  logout: () => void;
+  loading: boolean;
 };

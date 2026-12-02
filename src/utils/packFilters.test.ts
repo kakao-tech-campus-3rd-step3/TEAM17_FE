@@ -17,6 +17,7 @@ const makePack = (overrides: Partial<StarterPack> = {}): StarterPack => ({
   likeCount: 0,
   bookmarkCount: 0,
   commentCount: 0,
+  reviewCount: 0,
   authorNickname: 'a',
   memberId: 1,
   isLiked: false,

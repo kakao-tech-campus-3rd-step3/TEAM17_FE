@@ -24,6 +24,8 @@ export interface StarterPack {
   likeCount: number;
   bookmarkCount: number;
   commentCount: number;
+  // 이 팩을 가리키는 후기 수
+  reviewCount: number;
   authorNickname: string;
   authorProfileImageUrl?: string;
   memberId: number;

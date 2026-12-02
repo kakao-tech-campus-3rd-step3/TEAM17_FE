@@ -1,4 +1,5 @@
 import seed from './fixtures/seed.json';
+import { clearImages } from './images';
 
 import type { RawStarterPack } from '@/adapters/starterPackAdapter';
 import type { FeedPost, Member } from '@/types/Feed';
@@ -9,7 +10,8 @@ export type MockFeed = Pick<
   'feedId' | 'description' | 'feedType' | 'likeCount' | 'commentCount' | 'bookmarkCount'
 > & {
   memberId: number;
-  imageUrl: string[];
+  // 사진 한 장의 주소. 없으면 빈 문자열.
+  imageUrl: string;
   categoryId: number;
   hashtags: string[];
   createdAt: string;
@@ -31,7 +33,7 @@ export type MockDb = {
 
 const STORAGE_KEY = 'jangbibbal-mock-db-v1';
 // seed.json이나 MockDb 모양을 바꾸면 올린다. 저장 키의 "-v1"은 그대로 둔다.
-export const SEED_VERSION = 3;
+export const SEED_VERSION = 4;
 
 const fromSeed = (): MockDb => structuredClone(seed) as unknown as MockDb;
 
@@ -62,5 +64,6 @@ export const saveDb = (): void => {
 
 export const resetDb = (): void => {
   db = fromSeed();
+  clearImages();
   saveDb();
 };
