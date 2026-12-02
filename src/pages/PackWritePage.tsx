@@ -60,15 +60,20 @@ function WriteForm({ userId }: { userId: number }) {
         onChange={keep}
         onCancel={leave}
         onSubmit={(values, photo) =>
-          create.mutate(
-            { values, photo },
-            {
-              onSuccess: (pack) => {
-                clearPackDraft(userId);
-                navigate(ROUTE_PATHS.starterPackDetail(pack.id), { replace: true });
-              },
-            }
-          )
+          // 보관본은 화면이 사라져도 지운다(mutate의 콜백은 화면이 남아 있을 때만 불린다).
+          // 이동은 화면에 남아 있을 때만 한다. 실패하면 보관본을 그대로 둔다.
+          create
+            .mutateAsync(
+              { values, photo },
+              {
+                onSuccess: (pack) =>
+                  navigate(ROUTE_PATHS.starterPackDetail(pack.id), { replace: true }),
+              }
+            )
+            .then(
+              () => clearPackDraft(userId),
+              () => {}
+            )
         }
       />
     </>

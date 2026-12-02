@@ -9,9 +9,11 @@ import { Input } from '@/components/packform/PackForm.styles';
 const countDigits = (text: string) => text.replace(/\D/g, '').length;
 
 // 커서 오른쪽에 숫자가 k개 남는 가장 왼쪽 자리(넣은 숫자 바로 뒤).
+// 앞의 0이 털려 숫자가 줄면("0,023" → "23") k를 남은 숫자 수로 줄여 커서를 맨 앞에 둔다.
 const caretFor = (formatted: string, digitsRight: number) => {
+  const k = Math.min(digitsRight, countDigits(formatted));
   for (let p = 0; p <= formatted.length; p += 1) {
-    if (countDigits(formatted.slice(p)) === digitsRight) return p;
+    if (countDigits(formatted.slice(p)) === k) return p;
   }
   return formatted.length;
 };
