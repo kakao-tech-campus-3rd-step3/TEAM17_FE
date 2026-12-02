@@ -216,6 +216,13 @@ describe('PackForm', () => {
     fireEvent.change(price, { target: { value: '12345678' } });
     fireEvent.change(price, { target: { value: '123456789', selectionStart: 9, selectionEnd: 9 } });
     expect(price).toHaveValue('12,345,678');
+
+    // "1|0,023"에서 Backspace → "0,023"이 앞의 0을 털어 "23"이 돼도 커서는 맨 앞에 남는다
+    fireEvent.change(price, { target: { value: '10023' } });
+    price.focus();
+    fireEvent.change(price, { target: { value: '0,023', selectionStart: 0, selectionEnd: 0 } });
+    expect(price).toHaveValue('23');
+    expect(price.selectionStart).toBe(0);
   });
 
   test('구성품을 채우면 "구성품을 하나 이상 적어 주세요"가 사라진다', async () => {
