@@ -1,13 +1,6 @@
 import { describe, expect, test } from 'vitest';
 
-import {
-  digitsOnly,
-  formatPrice,
-  fromPack,
-  packFormSchema,
-  SILENT,
-  toPackRequest,
-} from '@/utils/packForm';
+import { formatPrice, fromPack, packFormSchema, SILENT, toPackRequest } from '@/utils/packForm';
 
 import type { PackFormValues } from '@/utils/packForm';
 import type { StarterPack } from '@/types/StarterPack';
@@ -131,12 +124,7 @@ describe('toPackRequest', () => {
 });
 
 describe('가격 글자', () => {
-  test('digitsOnly는 숫자만 남기고 앞의 0을 정리하고 8자리까지, formatPrice는 쉼표를 넣는다', () => {
-    expect(digitsOnly('₩69,900원 ')).toBe('69900');
-    expect(digitsOnly('000123')).toBe('123');
-    expect(digitsOnly('0')).toBe('0');
-    expect(digitsOnly('')).toBe('');
-    expect(digitsOnly('123456789')).toBe('12345678');
+  test('formatPrice는 쉼표를 넣는다', () => {
     expect(formatPrice('69900')).toBe('69,900');
     expect(formatPrice('')).toBe('');
   });

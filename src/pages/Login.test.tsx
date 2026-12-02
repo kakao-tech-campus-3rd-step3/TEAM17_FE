@@ -15,12 +15,14 @@ setupMockServer();
 function SentToLogin() {
   const navigate = useNavigate();
   useEffect(() => {
-    navigate('/login', { state: { from: { pathname: '/starterpack/2' } } });
+    navigate('/login', {
+      state: { from: { pathname: '/starterpack/new', search: '?category=running' } },
+    });
   }, [navigate]);
   return null;
 }
 
-test('가려던 곳을 받아 온 이메일 로그인은 그곳으로 돌아간다', async () => {
+test('가려던 곳을 받아 온 이메일 로그인은 그곳으로, 쿼리까지 붙여 돌아간다', async () => {
   vi.spyOn(window, 'alert').mockImplementation(() => {});
   renderWithProviders(
     <Routes>
@@ -42,5 +44,7 @@ test('가려던 곳을 받아 온 이메일 로그인은 그곳으로 돌아간�
   await waitFor(() => expect(submit).toBeEnabled());
   fireEvent.click(submit);
 
-  expect(await screen.findByTestId('location')).toHaveTextContent(/^\/starterpack\/2\|/);
+  expect(await screen.findByTestId('location')).toHaveTextContent(
+    /^\/starterpack\/new\?category=running\|/
+  );
 });

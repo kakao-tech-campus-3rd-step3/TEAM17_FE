@@ -95,7 +95,3 @@ export const Conditions = styled.div`
     }
   }
 `;
-
-export const Empty = styled.div`
-  padding: 40px 0 20px;
-`;
