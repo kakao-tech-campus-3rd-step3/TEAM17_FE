@@ -24,6 +24,8 @@ export function useReviews(filter: ReviewFilter) {
         categoryId: filter.categoryId,
         memberId: filter.memberId,
       }),
+    // 팩 목록처럼 다시 시도하지 않는다. 실패는 바로 알리고 다시 받기는 사용자가 고른다.
+    retry: false,
   });
 
   return {
