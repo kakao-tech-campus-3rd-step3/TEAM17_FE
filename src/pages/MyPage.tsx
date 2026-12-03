@@ -59,11 +59,19 @@ function MyPageView({ user }: { user: AuthUser }) {
     reviews: reviewList.loaded ? reviewList.reviews.length : null,
   };
 
-  const list = current === 'reviews' ? reviewList : packList;
+  // 후기 카드는 팩 이름과 링크를 팩 목록에서 찾으므로 후기 탭은 둘 다 받아야 그린다.
+  const lists = current === 'reviews' ? [reviewList, packList] : [packList];
+  const failed = lists.filter((list) => list.error && !list.loaded);
   let body: ReactNode;
-  if (list.error && !list.loaded) {
-    body = <ErrorUI type="unknown" message={list.error} onRetry={() => void list.refresh()} />;
-  } else if (!list.loaded) {
+  if (failed.length > 0) {
+    body = (
+      <ErrorUI
+        type="unknown"
+        message={failed[0].error ?? undefined}
+        onRetry={() => failed.forEach((list) => void list.refresh())}
+      />
+    );
+  } else if (lists.some((list) => !list.loaded)) {
     body = (
       <div aria-busy="true">
         <Skeleton height="240px" borderRadius="28px" />

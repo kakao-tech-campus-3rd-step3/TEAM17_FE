@@ -1,11 +1,13 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, test } from 'vitest';
 
 import Layout from '@/components/common/Layout';
 
 import { getDb } from '@/mocks/db';
+import { server } from '@/mocks/server';
 import MyPage from '@/pages/MyPage';
 import PackDetailPage from '@/pages/PackDetailPage';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
@@ -116,6 +118,15 @@ describe('MyPage', () => {
     ]);
     expect(screen.queryByText('남의 후기')).toBeNull();
     expect(screen.getByText('삭제된 팩이에요')).toBeInTheDocument();
+  });
+
+  // 후기 카드는 팩 이름과 링크를 팩 목록에서 찾으므로, 후기 탭은 팩 목록까지 받아야 그린다.
+  test('후기 탭은 팩 목록을 받지 못하면 후기 대신 "다시 시도"를 보인다', async () => {
+    addFeed(1, 1, 1, '첫 후기', '2026-11-01T00:00:00');
+    server.use(http.get('*/api/starterPack/packs', () => HttpResponse.json({}, { status: 500 })));
+    renderMyPage('/mypage?tab=reviews');
+    expect(await screen.findByRole('button', { name: '다시 시도' })).toBeInTheDocument();
+    expect(screen.queryByText('첫 후기')).toBeNull();
   });
 
   test('저장한 팩이 없으면 "아직 저장한 팩이 없어요"와 홈으로 가는 "팩 둘러보기"', async () => {
