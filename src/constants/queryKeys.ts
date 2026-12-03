@@ -28,9 +28,4 @@ export const QUERY_KEYS = {
     reviews: (filter: { packId?: number; categoryId?: number; memberId?: number; size: number }) =>
       ['feeds', 'list', 'reviews', filter] as const,
   },
-
-  user: {
-    all: ['user'] as const,
-    profile: (userId: number | string) => [...QUERY_KEYS.user.all, 'profile', userId] as const,
-  },
 } as const;
