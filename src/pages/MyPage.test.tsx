@@ -83,8 +83,18 @@ describe('MyPage', () => {
     expect(screen.getByText('[임시] 러닝 A')).toBeInTheDocument();
     expect(screen.queryByText('[임시] 캠핑 B')).toBeNull();
     expect(
-      screen.getAllByRole('link', { name: '후기 남기기' }).map((a) => a.getAttribute('href'))
+      screen.getAllByRole('link', { name: /후기 남기기$/ }).map((a) => a.getAttribute('href'))
     ).toEqual(['/starterpack/1', '/starterpack/5']);
+  });
+
+  // 화면 읽기의 링크 목록에서도 어느 팩의 "후기 남기기"인지 구분된다.
+  test('"후기 남기기" 링크 이름에는 팩 이름이 앞에 붙는다', async () => {
+    getDb().bookmarks.packIds = [1];
+    renderMyPage();
+    expect(await screen.findByRole('link', { name: '[임시] 캠핑 A 후기 남기기' })).toHaveAttribute(
+      'href',
+      '/starterpack/1'
+    );
   });
 
   test('프로필은 닉네임 제목이다', async () => {
@@ -98,7 +108,7 @@ describe('MyPage', () => {
     expect(await tab('내가 올린 팩 8')).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByText('[임시] 캠핑 B')).toBeNull();
     expect(packHrefs()[0]).toBe('/starterpack/9');
-    expect(screen.queryAllByRole('link', { name: '후기 남기기' })).toHaveLength(0);
+    expect(screen.queryAllByRole('link', { name: /후기 남기기$/ })).toHaveLength(0);
   });
 
   test('모르는 tab 값이면 저장한 팩 탭이다', async () => {
@@ -173,7 +183,7 @@ describe('MyPage', () => {
       </Routes>,
       { route: '/mypage', auth: DEMO_AUTH }
     );
-    fireEvent.click(await screen.findByRole('link', { name: '후기 남기기' }));
+    fireEvent.click(await screen.findByRole('link', { name: /후기 남기기$/ }));
     expect(await screen.findByRole('textbox', { name: '후기' })).toHaveFocus();
   });
 
@@ -204,7 +214,7 @@ describe('MyPage', () => {
       );
       await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 A' });
       fireEvent.click(screen.getByRole('button', { name: '프로필 열기' }));
-      fireEvent.click(await screen.findByRole('link', { name: '후기 남기기' }));
+      fireEvent.click(await screen.findByRole('link', { name: /후기 남기기$/ }));
       await waitFor(() => expect(screen.getByRole('textbox', { name: '후기' })).toHaveFocus());
       expect(order.slice(-2)).toEqual(['scroll', 'focus']);
     } finally {

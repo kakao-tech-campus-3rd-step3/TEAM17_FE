@@ -108,6 +108,7 @@ function MyPageView({ user }: { user: AuthUser }) {
                 size="sm"
                 to={ROUTE_PATHS.starterPackDetail(pack.id)}
                 state={WRITE_REVIEW}
+                aria-label={`${pack.name} 후기 남기기`}
               >
                 후기 남기기
               </WriteLink>
