@@ -1,0 +1,204 @@
+// @vitest-environment jsdom
+import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
+import { Route, Routes, useLocation } from 'react-router-dom';
+import { beforeEach, describe, expect, test } from 'vitest';
+
+import Layout from '@/components/common/Layout';
+
+import { getDb } from '@/mocks/db';
+import { server } from '@/mocks/server';
+import MyPage from '@/pages/MyPage';
+import PackDetailPage from '@/pages/PackDetailPage';
+import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
+import { renderWithProviders } from '@/test/renderWithProviders';
+
+setupMockServer();
+
+// 테스트 시드(seed.test.json): 팩 9개 모두 데모 계정(회원 1)이 올렸고, 저장한 팩은 없다. 시드 후기는 비우고 시험마다 넣는다.
+beforeEach(() => {
+  getDb().feeds = [];
+  signInMock();
+});
+
+const addFeed = (
+  feedId: number,
+  memberId: number,
+  packId: number,
+  description: string,
+  createdAt: string
+) =>
+  getDb().feeds.push({
+    feedId,
+    memberId,
+    packId,
+    description,
+    createdAt,
+    feedType: 'REVIEW',
+    likeCount: 0,
+    commentCount: 0,
+    bookmarkCount: 0,
+    imageUrl: '',
+    categoryId: 1,
+    hashtags: [],
+  });
+
+function SearchProbe() {
+  return <output data-testid="search">{useLocation().search}</output>;
+}
+
+const renderMyPage = (route = '/mypage') =>
+  renderWithProviders(
+    <>
+      <MyPage />
+      <SearchProbe />
+    </>,
+    { route, path: '/mypage', auth: DEMO_AUTH }
+  );
+
+const tab = (name: string) => screen.findByRole('button', { name });
+const packHrefs = () =>
+  screen
+    .getAllByRole('link')
+    .map((a) => a.getAttribute('href'))
+    .filter((href) => href?.startsWith('/starterpack/'));
+
+describe('MyPage', () => {
+  test('처음 열면 저장한 팩 탭이고, 저장한 팩만 카드와 "후기 남기기"로 보인다', async () => {
+    getDb().bookmarks.packIds = [1, 5];
+    renderMyPage();
+    expect(await tab('저장한 팩 2')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('[임시] 캠핑 A')).toBeInTheDocument();
+    expect(screen.getByText('[임시] 러닝 A')).toBeInTheDocument();
+    expect(screen.queryByText('[임시] 캠핑 B')).toBeNull();
+    expect(
+      screen.getAllByRole('link', { name: '후기 남기기' }).map((a) => a.getAttribute('href'))
+    ).toEqual(['/starterpack/1', '/starterpack/5']);
+  });
+
+  test('프로필은 닉네임 제목이다', async () => {
+    renderMyPage();
+    expect(await screen.findByRole('heading', { level: 1, name: '데모 계정' })).toBeInTheDocument();
+  });
+
+  test('?tab=mine이면 내가 올린 팩만 새로 올린 것부터 보이고 "후기 남기기"는 없다', async () => {
+    getDb().packs.find((p) => p.id === 2)!.memberId = 2;
+    renderMyPage('/mypage?tab=mine');
+    expect(await tab('내가 올린 팩 8')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByText('[임시] 캠핑 B')).toBeNull();
+    expect(packHrefs()[0]).toBe('/starterpack/9');
+    expect(screen.queryAllByRole('link', { name: '후기 남기기' })).toHaveLength(0);
+  });
+
+  test('모르는 tab 값이면 저장한 팩 탭이다', async () => {
+    renderMyPage('/mypage?tab=zzz');
+    expect(await tab('저장한 팩 0')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('탭을 누르면 주소의 tab이 바뀐다', async () => {
+    renderMyPage();
+    fireEvent.click(await tab('내가 쓴 후기 0'));
+    expect(screen.getByTestId('search')).toHaveTextContent('?tab=reviews');
+    expect(await tab('내가 쓴 후기 0')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('내가 쓴 후기만 최신순으로 보이고, 지운 팩의 후기는 "삭제된 팩이에요"', async () => {
+    const db = getDb();
+    db.members.push({ ...db.members[0], userId: 2, nickname: '다른 회원' });
+    addFeed(1, 1, 1, '첫 후기', '2026-11-01T00:00:00');
+    addFeed(2, 1, 3, '지운 팩 후기', '2026-11-02T00:00:00');
+    addFeed(3, 2, 1, '남의 후기', '2026-11-03T00:00:00');
+    db.packs.find((p) => p.id === 3)!.deleted = true;
+    renderMyPage('/mypage?tab=reviews');
+    expect(await tab('내가 쓴 후기 2')).toHaveAttribute('aria-pressed', 'true');
+    const texts = (await screen.findAllByText(/후기$/)).map((el) => el.textContent);
+    expect(texts.filter((t) => t === '첫 후기' || t === '지운 팩 후기')).toEqual([
+      '지운 팩 후기',
+      '첫 후기',
+    ]);
+    expect(screen.queryByText('남의 후기')).toBeNull();
+    expect(screen.getByText('삭제된 팩이에요')).toBeInTheDocument();
+  });
+
+  // 후기 카드는 팩 이름과 링크를 팩 목록에서 찾으므로, 후기 탭은 팩 목록까지 받아야 그린다.
+  test('후기 탭은 팩 목록을 받지 못하면 후기 대신 "다시 시도"를 보인다', async () => {
+    addFeed(1, 1, 1, '첫 후기', '2026-11-01T00:00:00');
+    server.use(http.get('*/api/starterPack/packs', () => HttpResponse.json({}, { status: 500 })));
+    renderMyPage('/mypage?tab=reviews');
+    expect(await screen.findByRole('button', { name: '다시 시도' })).toBeInTheDocument();
+    expect(screen.queryByText('첫 후기')).toBeNull();
+  });
+
+  test('저장한 팩이 없으면 "아직 저장한 팩이 없어요"와 홈으로 가는 "팩 둘러보기"', async () => {
+    renderMyPage();
+    expect(await screen.findByText('아직 저장한 팩이 없어요')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '팩 둘러보기' })).toHaveAttribute('href', '/');
+  });
+
+  test('올린 팩이 없으면 "아직 올린 팩이 없어요"와 "팩 올리기"', async () => {
+    getDb().packs.forEach((p) => (p.memberId = 2));
+    renderMyPage('/mypage?tab=mine');
+    expect(await screen.findByText('아직 올린 팩이 없어요')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '팩 올리기' })).toHaveAttribute(
+      'href',
+      '/starterpack/new'
+    );
+  });
+
+  test('쓴 후기가 없으면 "아직 쓴 후기가 없어요"와, 저장한 팩 탭으로 바꾸는 "저장한 팩 보기"', async () => {
+    renderMyPage('/mypage?tab=reviews');
+    expect(await screen.findByText('아직 쓴 후기가 없어요')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '저장한 팩 보기' }));
+    await waitFor(() => expect(screen.getByTestId('search')).toHaveTextContent('?tab=saved'));
+    expect(await tab('저장한 팩 0')).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  test('"후기 남기기"를 누르면 팩 상세에서 새 후기 입력칸이 열려 있다', async () => {
+    getDb().bookmarks.packIds = [1];
+    renderWithProviders(
+      <Routes>
+        <Route path="/mypage" element={<MyPage />} />
+        <Route path="/starterpack/:id" element={<PackDetailPage />} />
+      </Routes>,
+      { route: '/mypage', auth: DEMO_AUTH }
+    );
+    fireEvent.click(await screen.findByRole('link', { name: '후기 남기기' }));
+    expect(await screen.findByRole('textbox', { name: '후기' })).toHaveFocus();
+  });
+
+  // 상세를 받아 둔 채로 오면 상세가 주소가 바뀌는 그 그림에서 입력칸까지 그린다.
+  // 글 칸 초점(그 자리로 스크롤)이 Layout의 "맨 위로"보다 먼저 오면 입력칸이 화면 밖에 남는다.
+  test('팩 상세를 받아 둔 채로 "후기 남기기"를 눌러도 맨 위로 옮긴 뒤에 글 칸에 초점이 간다', async () => {
+    getDb().bookmarks.packIds = [1];
+    const order: string[] = [];
+    const root = document.documentElement;
+    Object.defineProperty(root, 'scrollTop', {
+      configurable: true,
+      get: () => 0,
+      set: () => order.push('scroll'),
+    });
+    const onFocus = (event: FocusEvent) => {
+      if (event.target instanceof HTMLTextAreaElement) order.push('focus');
+    };
+    document.addEventListener('focusin', onFocus);
+    try {
+      renderWithProviders(
+        <Routes>
+          <Route element={<Layout />}>
+            <Route path="/mypage" element={<MyPage />} />
+            <Route path="/starterpack/:id" element={<PackDetailPage />} />
+          </Route>
+        </Routes>,
+        { route: '/starterpack/1', auth: DEMO_AUTH }
+      );
+      await screen.findByRole('heading', { level: 1, name: '[임시] 캠핑 A' });
+      fireEvent.click(screen.getByRole('button', { name: '프로필 열기' }));
+      fireEvent.click(await screen.findByRole('link', { name: '후기 남기기' }));
+      await waitFor(() => expect(screen.getByRole('textbox', { name: '후기' })).toHaveFocus());
+      expect(order.slice(-2)).toEqual(['scroll', 'focus']);
+    } finally {
+      document.removeEventListener('focusin', onFocus);
+      delete (root as { scrollTop?: number }).scrollTop;
+    }
+  });
+});

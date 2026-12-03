@@ -12,10 +12,19 @@ import type { ReactElement, ReactNode } from 'react';
 import type { AuthContextType } from '@/types/auth';
 
 // path를 주면 ui는 그 경로에만 그려지고, 다른 주소로 가면 LocationProbe가 그 주소를 보인다.
+// route는 주소 문자열이거나, 이동 상태(state)까지 담은 위치다.
 // Provider들은 wrapper로 넘겨서 rerender해도 그대로 남는다(QueryClient와 라우터 위치도 유지).
 export function renderWithProviders(
   ui: ReactElement,
-  { route, path, auth }: { route?: string; path?: string; auth?: Partial<AuthContextType> } = {}
+  {
+    route,
+    path,
+    auth,
+  }: {
+    route?: string | { pathname: string; search?: string; state?: unknown };
+    path?: string;
+    auth?: Partial<AuthContextType>;
+  } = {}
 ): RenderResult {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const authValue: AuthContextType = {
