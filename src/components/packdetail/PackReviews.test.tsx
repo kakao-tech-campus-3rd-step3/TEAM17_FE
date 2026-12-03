@@ -1,10 +1,12 @@
 // @vitest-environment jsdom
 import { fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { describe, expect, test, vi } from 'vitest';
 
 import PackReviews from '@/components/packdetail/PackReviews';
+import { AuthContext } from '@/contexts/AuthContext';
 import { useStarterPackById } from '@/hooks/useStarterPacks';
 import { getDb } from '@/mocks/db';
 import { server } from '@/mocks/server';
@@ -51,7 +53,38 @@ const renderWithWriteState = (auth?: Partial<AuthContextType>) =>
     }
   );
 
+// 새로 고친 직후처럼 세션 확인이 끝나기 전에 팩부터 그려진다. 버튼을 누르면 세션 확인이 끝나 로그인 상태가 된다.
+function LateSession() {
+  const [auth, setAuth] = useState<AuthContextType>({
+    user: null,
+    isLogin: false,
+    loading: true,
+    login() {},
+    logout() {},
+    clearSession() {},
+  });
+  return (
+    <AuthContext.Provider value={auth}>
+      <button onClick={() => setAuth({ ...auth, ...DEMO_AUTH })}>세션 확인 끝</button>
+      <Harness id={1} />
+      <StateProbe />
+    </AuthContext.Provider>
+  );
+}
+
 describe('PackReviews', () => {
+  test('세션 확인이 끝나기 전에 writeReview 표시를 들고 오면, 확인이 끝나 로그인이면 입력칸을 연다', async () => {
+    renderWithProviders(<LateSession />, {
+      route: { pathname: '/starterpack/1', state: { writeReview: true } },
+      path: '/starterpack/:id',
+    });
+    expect(await heading('후기 0')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox', { name: '후기' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: '세션 확인 끝' }));
+    expect(await screen.findByRole('textbox', { name: '후기' })).toHaveFocus();
+    await waitFor(() => expect(screen.getByTestId('state')).toHaveTextContent('null'));
+  });
+
   test('writeReview 표시를 들고 오면 새 후기 입력칸이 열려 있고 글 칸에 초점이 있으며, 표시는 바로 지워진다', async () => {
     signInMock();
     renderWithWriteState(DEMO_AUTH);
