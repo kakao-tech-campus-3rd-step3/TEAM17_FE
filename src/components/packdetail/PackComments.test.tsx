@@ -248,6 +248,24 @@ test('지운 댓글은 "삭제된 댓글이에요"로만 보이고, 그 답글�
   expect(within(replies).getByRole('button', { name: '좋아요 0' })).toBeInTheDocument();
 });
 
+// 답글 칸을 열어 둔 사이에 그 댓글이 지워진 경우다. 지운 댓글에는 답글을 달 수 없다.
+test('답글 칸을 열어 둔 댓글이 지워지면 답글 칸도 닫힌다', async () => {
+  getDb().packComments.push(stored(1, null, '곧 지워질 댓글', false), stored(2, 1, '남은 답글', false));
+  renderComments(DEMO_AUTH);
+
+  const row = (await screen.findByText('곧 지워질 댓글')).closest('li')!;
+  fireEvent.click(within(row).getAllByRole('button', { name: '답글' })[0]);
+  expect(within(row).getByRole('textbox', { name: '답글' })).toBeInTheDocument();
+
+  Object.assign(getDb().packComments[0], { isDeleted: true, content: '' });
+  // 댓글 목록을 재연결로 다시 받게 한다.
+  act(() => onlineManager.setOnline(false));
+  act(() => onlineManager.setOnline(true));
+
+  expect(await within(row).findByText('삭제된 댓글이에요')).toBeInTheDocument();
+  expect(within(row).queryByRole('textbox', { name: '답글' })).toBeNull();
+});
+
 test('댓글을 한 번에 100개 청한다', async () => {
   let size: string | null = null;
   server.use(

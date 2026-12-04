@@ -1,5 +1,5 @@
-import { startTransition, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 
 import { Button, ButtonLink } from '@/components/common/Button';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -182,24 +182,13 @@ function MyPageView({ user }: { user: AuthUser }) {
 }
 
 // 회원 탈퇴. 누르면 그 자리에서 무엇이 지워지고 남는지 보이고 한 번 더 누르게 한다(팩 지우기와 같은 방식).
-// 탈퇴하면 화면의 로그인 상태를 지우고 홈으로 간다. 실패하면 로그인 상태와 화면을 그대로 두고 알린다.
+// 탈퇴하면 useWithdraw가 로그인 상태를 지우고 홈으로 보낸다. 실패하면 로그인 상태와 화면을 그대로 두고 알린다.
 // 데모 계정은 탈퇴할 수 없어 그리지 않는다.
 function Withdraw() {
-  const { clearSession } = useAuth();
-  const navigate = useNavigate();
   const withdraw = useWithdraw();
   const [confirming, setConfirming] = useState(false);
 
-  const leave = () =>
-    withdraw.mutate(undefined, {
-      // 라우터의 이동은 transition이라 늦게 그려진다. 세션 비우기를 같은 transition에 넣지 않으면
-      // 그 사이에 ProtectedRoute가 로그인 화면으로 먼저 보낸다.
-      onSuccess: () =>
-        startTransition(() => {
-          navigate(ROUTE_PATHS.home, { replace: true });
-          clearSession();
-        }),
-    });
+  const leave = () => withdraw.mutate();
   const cancel = () => {
     withdraw.reset();
     setConfirming(false);

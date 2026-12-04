@@ -2,7 +2,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { useEffect } from 'react';
 import { Route, Routes, useNavigate } from 'react-router-dom';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 import { getDb } from '@/mocks/db';
@@ -137,4 +137,31 @@ test('데모 로그인이 실패하면 실패를 알린다', async () => {
 
   expect(await screen.findByText('로그인 실패! 다시 시도해주세요.')).toBeInTheDocument();
   expect(screen.queryByTestId('location')).not.toBeInTheDocument();
+});
+
+// 두 로그인이 한꺼번에 나가면 늦게 온 쪽이 로그인 상태를 덮어쓴다.
+test('데모 로그인을 보내는 동안에는 이메일 로그인을 누를 수 없다', async () => {
+  server.use(
+    http.post('*/api/auth/demo', async () => {
+      await delay(100);
+      return new HttpResponse(null, { status: 502 });
+    })
+  );
+  renderFromMyPage();
+
+  fireEvent.change(await screen.findByPlaceholderText('youremail@example.com'), {
+    target: { value: 'demo@example.com' },
+  });
+  fireEvent.change(screen.getByPlaceholderText('비밀번호를 입력해주세요'), {
+    target: { value: 'password123' },
+  });
+  const submit = screen.getAllByRole('button').find((b) => b.getAttribute('type') === 'submit')!;
+  await waitFor(() => expect(submit).toBeEnabled());
+
+  fireEvent.click(screen.getByRole('button', { name: '데모 계정으로 시작' }));
+
+  await waitFor(() => expect(submit).toBeDisabled());
+  // 실패로 끝나면 다시 누를 수 있다.
+  expect(await screen.findByText('로그인 실패! 다시 시도해주세요.')).toBeInTheDocument();
+  expect(submit).toBeEnabled();
 });

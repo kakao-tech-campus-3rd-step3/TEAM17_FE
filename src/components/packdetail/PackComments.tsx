@@ -117,7 +117,7 @@ export default function PackComments({ packId }: { packId: number }) {
                     답글
                   </Button>
                 )}
-                {replyTo === id && (
+                {replyTo === id && !comment.isDeleted && (
                   <ReplyBox>
                     <CommentForm
                       label="답글"
