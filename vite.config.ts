@@ -39,6 +39,8 @@ export default defineConfig(({ command }) => {
             ? { key: fs.readFileSync(KEY_PATH), cert: fs.readFileSync(CERT_PATH) }
             : undefined,
           port: 5173,
+          // VITE_USE_MOCK=false, VITE_API_URL= 로 띄우면 /api 요청이 로컬 백엔드(./gradlew bootTestRun)로 간다.
+          proxy: { '/api': 'http://localhost:8080' },
         }
       : undefined,
   };

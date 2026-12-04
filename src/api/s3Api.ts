@@ -34,10 +34,8 @@ export const uploadToS3 = async (presignedUrl: string, file: File): Promise<void
 
   try {
     const res = await s3Axios.put(presignedUrl, file, {
-      headers: {
-        'Content-Type': file.type,
-        'x-amz-acl': 'public-read',
-      },
+      // 서명된 주소가 Content-Type만 서명하므로 다른 헤더를 보내면 저장소가 거절한다.
+      headers: { 'Content-Type': file.type },
     });
 
     if (res.status < 200 || res.status >= 300) {
