@@ -18,6 +18,7 @@ import {
   Avatar,
   Body,
   Form,
+  Gone,
   HiddenLabel,
   Input,
   Line,
@@ -46,28 +47,41 @@ export default function PackComments({ packId }: { packId: number }) {
 
   if (!loaded) return null;
 
-  const line = (comment: Comment, replyButton?: ReactNode) => (
+  // 지운 댓글은 답글이 남아 있을 때만 서버가 준다. 누가 썼는지와 버튼 없이 자리만 남긴다.
+  const goneLine = (
     <Line>
-      <Avatar src={comment.author.profileImageUrl || defaultProfile} alt="" />
+      <Avatar as="span" />
       <Body>
-        <Name>{comment.author.name}</Name>
-        <Text>{comment.content}</Text>
-        <Actions>
-          {replyButton}
-          <Button
-            variant="text"
-            type="button"
-            aria-label={`좋아요 ${comment.likeCount}`}
-            aria-pressed={comment.isLiked}
-            onClick={() => requireLogin(() => toggleLike(comment.commentId))}
-          >
-            <Heart size={14} />
-            {comment.likeCount}
-          </Button>
-        </Actions>
+        <Gone>삭제된 댓글이에요</Gone>
       </Body>
     </Line>
   );
+
+  const line = (comment: Comment, replyButton?: ReactNode) =>
+    comment.isDeleted ? (
+      goneLine
+    ) : (
+      <Line>
+        <Avatar src={comment.author.profileImageUrl || defaultProfile} alt="" />
+        <Body>
+          <Name>{comment.author.name}</Name>
+          <Text>{comment.content}</Text>
+          <Actions>
+            {replyButton}
+            <Button
+              variant="text"
+              type="button"
+              aria-label={`좋아요 ${comment.likeCount}`}
+              aria-pressed={comment.isLiked}
+              onClick={() => requireLogin(() => toggleLike(comment.commentId))}
+            >
+              <Heart size={14} />
+              {comment.likeCount}
+            </Button>
+          </Actions>
+        </Body>
+      </Line>
+    );
 
   // 답글을 등록하면 그 입력칸을 닫는다. 응답 전에 다른 댓글의 답글 칸을 열었으면 그 칸은 그대로 둔다.
   const sendReply = (content: string, id: number) =>

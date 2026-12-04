@@ -93,6 +93,13 @@ export const Text = styled.p`
   overflow-wrap: anywhere;
 `;
 
+// 지운 댓글의 자리. 프로필 동그라미(34px)의 가운데에 글 한 줄이 오게 위를 띄운다.
+export const Gone = styled.p`
+  margin: 0;
+  padding-top: 6px;
+  color: ${color.textSub};
+`;
+
 export const Actions = styled.div`
   display: flex;
   gap: 12px;
