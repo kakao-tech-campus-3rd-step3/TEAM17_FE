@@ -12,7 +12,9 @@ afterEach(cleanup);
 
 const renderAt = (auth: Pick<AuthContextType, 'isLogin' | 'loading'>) =>
   render(
-    <AuthContext.Provider value={{ user: null, login: () => {}, logout: () => {}, ...auth }}>
+    <AuthContext.Provider
+      value={{ user: null, login: () => {}, logout: () => {}, clearSession: () => {}, ...auth }}
+    >
       <MemoryRouter initialEntries={['/mypage']}>
         <Routes>
           <Route path="/login" element={<div>로그인 페이지</div>} />

@@ -9,7 +9,13 @@ import type { AuthContextType } from '@/types/auth';
 export const DEMO_AUTH: Partial<AuthContextType> = {
   isLogin: true,
   loading: false,
-  user: { userId: 1, email: 'demo@example.com', nickname: '데모 계정', profileImageUrl: null },
+  user: {
+    userId: 1,
+    email: 'demo@example.com',
+    nickname: '데모 계정',
+    profileImageUrl: '',
+    provider: 'DEMO',
+  },
 };
 
 export const setupMockServer = (): void => {

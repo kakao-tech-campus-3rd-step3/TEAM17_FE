@@ -51,6 +51,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     resetLists();
   };
 
+  const clearSession = () => {
+    setUser(null);
+    setIsLogin(false);
+    resetLists();
+  };
+
   // 로그아웃 시 Context 및 세션 초기화
   const handleLogout = async () => {
     try {
@@ -60,9 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (error) {
       console.error('로그아웃 중 오류 발생:', error);
     } finally {
-      setUser(null);
-      setIsLogin(false);
-      resetLists();
+      clearSession();
       navigate('/login', { replace: true });
     }
   };
@@ -74,6 +78,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         isLogin,
         login: handleLogin,
         logout: handleLogout,
+        clearSession,
         loading,
       }}
     >

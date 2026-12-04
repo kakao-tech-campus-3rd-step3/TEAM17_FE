@@ -1,16 +1,22 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
-import { http, HttpResponse } from 'msw';
-import { Route, Routes, useLocation } from 'react-router-dom';
-import { beforeEach, describe, expect, test } from 'vitest';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { delay, http, HttpResponse } from 'msw';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { ThemeProvider } from 'styled-components';
+import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import Layout from '@/components/common/Layout';
+import ProtectedRoute from '@/components/common/ProtectedRoute';
+import { AuthProvider } from '@/contexts/Authprovider';
 
 import { getDb } from '@/mocks/db';
 import { server } from '@/mocks/server';
 import MyPage from '@/pages/MyPage';
 import PackDetailPage from '@/pages/PackDetailPage';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
+import { theme } from '@/styles/theme';
+import LocationProbe from '@/test/LocationProbe';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 setupMockServer();
@@ -200,5 +206,136 @@ describe('MyPage', () => {
       document.removeEventListener('focusin', onFocus);
       delete (root as { scrollTop?: number }).scrollTop;
     }
+  });
+});
+
+describe('회원 탈퇴', () => {
+  const CONFIRM =
+    "탈퇴할까요? 이메일과 프로필 사진은 지워지고, 올린 팩·후기·댓글은 '탈퇴한 회원' 이름으로 남아요.";
+  const MINSU = {
+    userId: 2,
+    email: 'minsu@example.com',
+    nickname: '민수',
+    profileImageUrl: '',
+    provider: 'EMAIL' as const,
+  };
+
+  // 이메일로 가입한 회원(민수)으로 목 서버와 화면 모두 로그인한 상태로 마이페이지를 그린다.
+  const renderAsMinsu = () => {
+    const db = getDb();
+    db.members.push({ ...MINSU });
+    db.session = { memberId: MINSU.userId };
+    const clearSession = vi.fn();
+    renderWithProviders(<MyPage />, {
+      route: '/mypage',
+      path: '/mypage',
+      auth: { ...DEMO_AUTH, user: MINSU, clearSession },
+    });
+    return clearSession;
+  };
+
+  test('데모 계정에는 회원 탈퇴가 없다', async () => {
+    renderMyPage();
+
+    await tab('저장한 팩 0');
+    expect(screen.queryByRole('button', { name: '회원 탈퇴' })).not.toBeInTheDocument();
+  });
+
+  test('회원 탈퇴를 누르면 무엇이 지워지고 남는지 보이고, 취소하면 닫힌다', async () => {
+    renderAsMinsu();
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    expect(screen.getByText(CONFIRM)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: '회원 탈퇴' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: '취소' }));
+    expect(screen.queryByText(CONFIRM)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '회원 탈퇴' })).toBeInTheDocument();
+    expect(getDb().session).toEqual({ memberId: MINSU.userId });
+  });
+
+  test('탈퇴하면 DELETE /api/auth/me를 부르고 홈으로 가며 로그아웃 상태가 된다', async () => {
+    const clearSession = renderAsMinsu();
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
+
+    expect(await screen.findByTestId('location')).toHaveTextContent(/^\/\|/);
+    expect(clearSession).toHaveBeenCalledTimes(1);
+    expect(getDb().session).toBeNull();
+    expect(getDb().members.find((member) => member.userId === MINSU.userId)?.withdrawn).toBe(true);
+  });
+
+  test('탈퇴가 실패하면 로그인 상태가 그대로이고 실패를 알린다', async () => {
+    server.use(
+      http.delete('*/api/auth/me', () =>
+        HttpResponse.json({ message: '권한이 없습니다.' }, { status: 403 })
+      )
+    );
+    const clearSession = renderAsMinsu();
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
+
+    expect(await screen.findByText('탈퇴하지 못했어요. 다시 시도해 주세요')).toBeInTheDocument();
+    expect(screen.getByText(CONFIRM)).toBeInTheDocument();
+    expect(clearSession).not.toHaveBeenCalled();
+    expect(screen.queryByTestId('location')).not.toBeInTheDocument();
+    expect(getDb().session).toEqual({ memberId: MINSU.userId });
+  });
+
+  // 보낸 탈퇴는 되돌릴 수 없다. 취소가 눌리면 계정은 지워졌는데 화면은 로그인 상태로 남는다.
+  test('탈퇴를 보내는 동안에는 취소를 누를 수 없다', async () => {
+    server.use(
+      http.delete('*/api/auth/me', async () => {
+        await delay(100);
+        return new HttpResponse(null, { status: 204 });
+      })
+    );
+    const clearSession = renderAsMinsu();
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
+
+    await waitFor(() => expect(screen.getByRole('button', { name: '취소' })).toBeDisabled());
+    expect(await screen.findByTestId('location')).toHaveTextContent(/^[/][|]/);
+    expect(clearSession).toHaveBeenCalledTimes(1);
+  });
+
+  // 실제 앱처럼 AuthProvider와 ProtectedRoute를 끼운다. 세션이 비는 순간 ProtectedRoute가
+  // 로그인 화면으로 보내 버리면 홈에 닿지 못한다.
+  test('보호된 마이페이지에서 탈퇴해도 로그인 화면이 아니라 홈에 닿는다', async () => {
+    const db = getDb();
+    db.members.push({ ...MINSU });
+    db.session = { memberId: MINSU.userId };
+    render(
+      <ThemeProvider theme={theme}>
+        <QueryClientProvider client={new QueryClient()}>
+          <MemoryRouter
+            initialEntries={['/mypage']}
+            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+          >
+            <AuthProvider>
+              <Routes>
+                <Route
+                  path="/mypage"
+                  element={
+                    <ProtectedRoute>
+                      <MyPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route path="*" element={<LocationProbe />} />
+              </Routes>
+            </AuthProvider>
+          </MemoryRouter>
+        </QueryClientProvider>
+      </ThemeProvider>
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
+
+    expect(await screen.findByTestId('location')).toHaveTextContent(/^[/][|]$/);
   });
 });

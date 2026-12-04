@@ -22,7 +22,9 @@ import type {
 import type { Comment } from '@/types/Feed';
 
 const PACK_COMMENT_DEFAULT_PAGE = 0;
-const PACK_COMMENT_DEFAULT_SIZE = 10;
+// ponytail: 다음 댓글을 여는 버튼이 없어 한 번에 100개를 청한다. 101번째부터는 보이지 않는다.
+// 댓글이 그만큼 달리는 팩이 생기면 "댓글 더 보기"를 만든다.
+const PACK_COMMENT_DEFAULT_SIZE = 100;
 
 // 모든 스타터팩 목록 관리하는 훅
 export const useStarterPack = () => {

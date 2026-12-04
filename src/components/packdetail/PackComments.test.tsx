@@ -7,6 +7,8 @@ import { describe, expect, onTestFinished, test, vi } from 'vitest';
 import { createPackComment } from '@/api/starterPackApi';
 import PackComments from '@/components/packdetail/PackComments';
 import { usePackComments } from '@/hooks/useStarterPacks';
+import { getDb } from '@/mocks/db';
+import { pageOf } from '@/mocks/handlers/utils';
 import { server } from '@/mocks/server';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
@@ -213,4 +215,49 @@ describe('PackComments', () => {
       'Failed to fetch comments for pack 1:',
     ]);
   });
+});
+
+// 실제 서버는 답글이 남아 있는 지운 댓글을 isDeleted: true, 내용 빈 글자로 준다.
+const stored = (id: number, parentId: number | null, content: string, isDeleted: boolean) => ({
+  id,
+  packId: 1,
+  parentId,
+  content,
+  isDeleted,
+  createdAt: '2026-12-01T09:00:00',
+  updatedAt: '2026-12-01T09:00:00',
+  author: { id: 2, name: '민수', profileImageUrl: '' },
+  isMine: false,
+  likeCount: 0,
+  isLiked: false,
+});
+
+test('지운 댓글은 "삭제된 댓글이에요"로만 보이고, 그 답글은 그대로 보인다', async () => {
+  getDb().packComments.push(stored(1, null, '', true), stored(2, 1, '남은 답글', false));
+  renderComments();
+
+  const gone = (await screen.findByText('삭제된 댓글이에요')).closest('li')!;
+  const [goneLine, replies] = [
+    gone.firstElementChild as HTMLElement,
+    within(gone).getByRole('list'),
+  ];
+  expect(within(goneLine).queryByText('민수')).not.toBeInTheDocument();
+  expect(within(goneLine).queryByRole('button')).not.toBeInTheDocument();
+  expect(within(replies).getByText('남은 답글')).toBeInTheDocument();
+  expect(within(replies).getByText('민수')).toBeInTheDocument();
+  expect(within(replies).getByRole('button', { name: '좋아요 0' })).toBeInTheDocument();
+});
+
+test('댓글을 한 번에 100개 청한다', async () => {
+  let size: string | null = null;
+  server.use(
+    http.get('*/api/starterPack/:packId/comments', ({ request }) => {
+      size = new URL(request.url).searchParams.get('size');
+      return HttpResponse.json(pageOf([]));
+    })
+  );
+  renderComments();
+
+  await screen.findByRole('heading', { level: 2, name: '댓글 0' });
+  expect(size).toBe('100');
 });

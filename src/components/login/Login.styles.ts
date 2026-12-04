@@ -94,32 +94,6 @@ export const ErrorMessage = styled.span`
   margin-top: 0.25rem;
 `;
 
-export const SocialButton = styled.button<{ $bgColor: string; $color?: string }>`
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-top: 1rem;
-  gap: 0.5rem;
-  width: 40%;
-  padding: 12px 16px;
-  border: none;
-  border-radius: 8px;
-
-  font-size: 1rem;
-  font-weight: 500;
-
-  background-color: ${({ $bgColor }) => $bgColor};
-  color: ${({ $color }) => $color || '#000'};
-
-  cursor: pointer;
-
-  img {
-    width: 20px;
-    height: 20px;
-  }
-`;
-
 export const Comment = styled.p`
   font-size: 1.2rem;
   font-weight: 400;

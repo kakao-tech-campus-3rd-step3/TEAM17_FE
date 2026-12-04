@@ -6,8 +6,7 @@ import { ROUTE_PATHS } from '@/constants/routePaths';
 import Home from '@/pages/Home';
 import HobbyPackListPage from '@/pages/HobbyPackListPage';
 import PackDetailPage from '@/pages/PackDetailPage';
-import SignupProfile from '@/pages/SignupProfile';
-import SignupAccount from '@/pages/SignupAccount';
+import Signup from '@/pages/Signup';
 import Layout from '@/components/common/Layout';
 import LegacyPageContainer from '@/components/common/LegacyPageContainer';
 import Login from '@/pages/Login';
@@ -55,8 +54,7 @@ export const AppRouter = () => (
         />
       )}
       <Route element={<LegacyPageContainer />}>
-        <Route path={ROUTE_PATHS.signupProfile} element={<SignupProfile />} />
-        <Route path={ROUTE_PATHS.signupAccount} element={<SignupAccount />} />
+        <Route path={ROUTE_PATHS.signup} element={<Signup />} />
         <Route path={ROUTE_PATHS.login} element={<Login />} />
         <Route path="*" element={<ErrorPage />} />
       </Route>
