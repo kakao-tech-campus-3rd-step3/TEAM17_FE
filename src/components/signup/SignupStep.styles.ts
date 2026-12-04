@@ -57,43 +57,6 @@ export const Input = styled.input`
   }
 `;
 
-export const RadioGroup = styled.div`
-  display: flex;
-  flex-direction: row;
-  gap: 1rem;
-`;
-
-export const Date = styled.input`
-  padding: 0.5rem 0.75rem;
-  width: 390px;
-  border: 2px solid ${({ theme }) => theme.colors.line.gray};
-  border-radius: 6px;
-  font-size: 0.9rem;
-  outline: none;
-  transition: all 0.2s ease;
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.line.blue};
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
-  }
-`;
-
-export const Select = styled.select`
-  padding: 0.5rem 0.75rem;
-  width: 390px;
-  border: 1px solid ${({ theme }) => theme.colors.line.gray};
-  border-radius: 6px;
-  font-size: 0.875rem;
-  background-color: ${({ theme }) => theme.colors.background.default};
-  outline: none;
-  transition: all 0.2s ease;
-
-  &:focus {
-    border-color: ${({ theme }) => theme.colors.line.blue};
-    box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
-  }
-`;
-
 export const NextButton = styled.button`
   width: 100%;
   padding: 0.5rem 1rem;

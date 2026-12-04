@@ -1,10 +1,7 @@
 export interface SignupRequest {
   email: string;
   password: string;
-  name: string;
-  birthDate: string;
-  gender: 'MALE' | 'FEMALE';
-  phoneNumber: string;
+  nickname: string;
 }
 
 export interface LoginRequest {

@@ -1,8 +1,7 @@
 export const ROUTE_PATHS = {
   home: '/',
   login: '/login',
-  signupProfile: '/signup/profile',
-  signupAccount: '/signup/account',
+  signup: '/signup',
   starterPacks: '/starterpack',
   starterPackDetail: (id: number) => `/starterpack/${id}`,
   myPage: '/mypage',
