@@ -2,13 +2,14 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
-import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import Layout from '@/components/common/Layout';
 import ProtectedRoute from '@/components/common/ProtectedRoute';
 import { AuthProvider } from '@/contexts/Authprovider';
+import { useAuth } from '@/hooks/useAuth';
 
 import { getDb } from '@/mocks/db';
 import { server } from '@/mocks/server';
@@ -51,6 +52,10 @@ const addFeed = (
 
 function SearchProbe() {
   return <output data-testid="search">{useLocation().search}</output>;
+}
+
+function LoginProbe() {
+  return <output data-testid="login">{String(useAuth().isLogin)}</output>;
 }
 
 const renderMyPage = (route = '/mypage') =>
@@ -304,7 +309,7 @@ describe('회원 탈퇴', () => {
 
   // 실제 앱처럼 AuthProvider와 ProtectedRoute를 끼운다. 세션이 비는 순간 ProtectedRoute가
   // 로그인 화면으로 보내 버리면 홈에 닿지 못한다.
-  test('보호된 마이페이지에서 탈퇴해도 로그인 화면이 아니라 홈에 닿는다', async () => {
+  const renderRealApp = () => {
     const db = getDb();
     db.members.push({ ...MINSU });
     db.session = { memberId: MINSU.userId };
@@ -316,6 +321,8 @@ describe('회원 탈퇴', () => {
             future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
           >
             <AuthProvider>
+              <Link to="/elsewhere">다른 곳</Link>
+              <LoginProbe />
               <Routes>
                 <Route
                   path="/mypage"
@@ -332,10 +339,35 @@ describe('회원 탈퇴', () => {
         </QueryClientProvider>
       </ThemeProvider>
     );
+  };
+
+  test('보호된 마이페이지에서 탈퇴해도 로그인 화면이 아니라 홈에 닿는다', async () => {
+    renderRealApp();
 
     fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
     fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
 
     expect(await screen.findByTestId('location')).toHaveTextContent(/^[/][|]$/);
+    expect(screen.getByTestId('login')).toHaveTextContent('false');
+  });
+
+  // 계정은 이미 지워졌다. 화면을 떠났다고 로그인 상태가 남으면 새로고침 전까지 없는 회원으로 보인다.
+  test('탈퇴를 보내는 동안 다른 화면으로 가도, 끝나면 로그아웃 상태로 홈에 닿는다', async () => {
+    server.use(
+      http.delete('*/api/auth/me', async () => {
+        await delay(100);
+        return new HttpResponse(null, { status: 204 });
+      })
+    );
+    renderRealApp();
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
+    fireEvent.click(screen.getByRole('link', { name: '다른 곳' }));
+    expect(await screen.findByTestId('location')).toHaveTextContent(/^[/]elsewhere[|]/);
+    expect(screen.getByTestId('login')).toHaveTextContent('true');
+
+    await waitFor(() => expect(screen.getByTestId('login')).toHaveTextContent('false'));
+    expect(screen.getByTestId('location')).toHaveTextContent(/^[/][|]$/);
   });
 });

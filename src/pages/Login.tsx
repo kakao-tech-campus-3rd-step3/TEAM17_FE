@@ -103,7 +103,7 @@ export default function LoginForm() {
 
           {(isError || isDemoError) && <ErrorMessage>로그인 실패! 다시 시도해주세요.</ErrorMessage>}
 
-          <SubmitButton type="submit" disabled={!isValid || isPending}>
+          <SubmitButton type="submit" disabled={!isValid || isPending || isDemoPending}>
             {isPending ? '로그인 중...' : '로그인'}
           </SubmitButton>
 
