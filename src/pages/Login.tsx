@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { useLogin } from '@/hooks/useAuth';
+import { useDemoLogin, useLogin } from '@/hooks/useAuth';
 import { IS_MOCK } from '@/constants/env';
 
 import { useAuth } from '@/hooks/useAuth';
@@ -18,7 +18,6 @@ import {
   ErrorMessage,
   Comment,
   CommentLink,
-  SocialButton,
   Line,
   ToggleButton,
   InputWrapper,
@@ -27,8 +26,6 @@ import KakaoLoginButton from '@/components/login/KakaoLoginButton';
 
 import EyeOn from '@/assets/icon-eye.svg';
 import EyeOff from '@/assets/icon-eye-off.svg';
-import google from '@/assets/google.png';
-import naver from '@/assets/naver.png';
 
 export default function LoginForm() {
   const {
@@ -48,6 +45,7 @@ export default function LoginForm() {
   const from = location.state?.from;
   const returnPath = from ? `${from.pathname ?? '/'}${from.search ?? ''}` : '/';
   const { mutate: loginMutate, isPending, isError } = useLogin();
+  const { mutate: demoMutate, isPending: isDemoPending } = useDemoLogin();
 
   const onSubmit = (data: LoginValues) => {
     loginMutate(data, {
@@ -64,15 +62,12 @@ export default function LoginForm() {
   };
 
   const onDemoLogin = () => {
-    loginMutate(
-      { email: '', password: '' },
-      {
-        onSuccess: (userData) => {
-          login(userData);
-          navigate(returnPath, { replace: true });
-        },
-      }
-    );
+    demoMutate(undefined, {
+      onSuccess: (userData) => {
+        login(userData);
+        navigate(returnPath, { replace: true });
+      },
+    });
   };
 
   return (
@@ -114,25 +109,11 @@ export default function LoginForm() {
 
           <Line />
         </Inputfield>
-        {IS_MOCK ? (
-          <SubmitButton type="button" onClick={onDemoLogin} disabled={isPending}>
-            데모 계정으로 시작
-          </SubmitButton>
-        ) : (
-          <>
-            <SocialButton type="button" $bgColor=" #E5E7EB" $color="#000">
-              <img src={google} alt="Google" />
-              Google 계정으로 로그인
-            </SocialButton>
-
-            <KakaoLoginButton />
-
-            <SocialButton type="button" $bgColor="#03C75A" $color="#fff">
-              <img src={naver} alt="Naver" />
-              네이버 계정으로 로그인
-            </SocialButton>
-          </>
-        )}
+        <SubmitButton type="button" onClick={onDemoLogin} disabled={isPending || isDemoPending}>
+          데모 계정으로 시작
+        </SubmitButton>
+        {/* 카카오 로그인은 실제 서버가 있어야 한다 */}
+        {!IS_MOCK && <KakaoLoginButton returnPath={returnPath} />}
 
         <Comment>
           아직 계정이 없으신가요? <CommentLink to="/signup/profile">회원가입</CommentLink>

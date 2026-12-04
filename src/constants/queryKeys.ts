@@ -2,6 +2,7 @@ export const QUERY_KEYS = {
   auth: {
     all: ['auth'] as const,
     login: ['auth', 'login'] as const,
+    demo: ['auth', 'demo'] as const,
     signup: ['auth', 'signup'] as const,
     user: ['auth', 'user'] as const,
     logout: ['auth', 'logout'] as const,

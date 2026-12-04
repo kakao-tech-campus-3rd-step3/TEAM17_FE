@@ -1,27 +1,20 @@
 import styled from 'styled-components';
 import kakaoLogo from '@/assets/kakao.svg';
 
-const KAKAO_CLIENT_ID = import.meta.env.VITE_KAKAO_CLIENT_ID;
-const KAKAO_REDIRECT_URI = import.meta.env.VITE_KAKAO_REDIRECT_URI;
+import { kakaoAuthorizeUrl } from '@/utils/kakaoLogin';
 
-const KakaoLoginButton = () => {
+// returnPath: 로그인 뒤 돌아갈 경로(쿼리 포함).
+const KakaoLoginButton = ({ returnPath }: { returnPath: string }) => {
   const handleKakaoLogin = () => {
-    if (!KAKAO_CLIENT_ID || !KAKAO_REDIRECT_URI) {
+    const url = kakaoAuthorizeUrl(returnPath);
+    if (!url) {
       console.error(
         'VITE_KAKAO_CLIENT_ID 또는 VITE_KAKAO_REDIRECT_URI가 .env 파일에 설정되지 않았습니다.'
       );
       alert('카카오 로그인 설정에 문제가 있습니다. 잠시 후 다시 시도해주세요.');
       return;
     }
-
-    const params = new URLSearchParams({
-      client_id: KAKAO_CLIENT_ID,
-      redirect_uri: KAKAO_REDIRECT_URI,
-      response_type: 'code',
-    });
-
-    const kakaoAuthUrl = `https://kauth.kakao.com/oauth/authorize?${params.toString()}`;
-    window.location.href = kakaoAuthUrl;
+    window.location.href = url;
   };
 
   return (

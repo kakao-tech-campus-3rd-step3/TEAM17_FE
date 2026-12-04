@@ -2,7 +2,7 @@ import { useContext } from 'react';
 import { AuthContext } from '@/contexts/AuthContext';
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { login, signup, logout, getUser } from '@/api/auth';
+import { demoLogin, login, signup, logout, getUser } from '@/api/auth';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 
 import type { LoginRequest, SignupRequest, User } from '@/types/AuthTypes';
@@ -19,6 +19,17 @@ export const useLogin = () => {
   return useMutation({
     mutationKey: QUERY_KEYS.auth.login,
     mutationFn: (data: LoginRequest) => login(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.user });
+    },
+  });
+};
+
+export const useDemoLogin = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: QUERY_KEYS.auth.demo,
+    mutationFn: () => demoLogin(),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.auth.user });
     },
