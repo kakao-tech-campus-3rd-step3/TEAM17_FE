@@ -7,6 +7,7 @@ import { describe, expect, test } from 'vitest';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 import { AuthProvider } from '@/contexts/Authprovider';
 import { useAuth } from '@/hooks/useAuth';
+import { getDb } from '@/mocks/db';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
 
 setupMockServer();
@@ -57,4 +58,38 @@ describe('AuthProvider', () => {
     );
     expect(queryClient.getQueryData(QUERY_KEYS.feeds.reviews({ size: 3 }))).toBeUndefined();
   });
+});
+
+function Session() {
+  const { user, login, clearSession } = useAuth();
+  return (
+    <>
+      <output data-testid="who">{user?.nickname ?? '없음'}</output>
+      <button onClick={() => login(DEMO_AUTH.user!)}>들어가기</button>
+      <button onClick={clearSession}>화면만 비우기</button>
+    </>
+  );
+}
+
+// 탈퇴처럼 서버의 세션이 이미 끝났을 때 쓴다.
+test('clearSession은 서버를 부르지 않고 화면의 로그인 상태와 받아 둔 목록을 지운다', async () => {
+  signInMock();
+  const queryClient = new QueryClient();
+  render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter>
+        <AuthProvider>
+          <Session />
+        </AuthProvider>
+      </MemoryRouter>
+    </QueryClientProvider>
+  );
+  await waitFor(() => expect(screen.getByTestId('who')).toHaveTextContent('데모 계정'));
+  queryClient.setQueryData(QUERY_KEYS.starterPacks.list, []);
+
+  fireEvent.click(screen.getByRole('button', { name: '화면만 비우기' }));
+
+  await waitFor(() => expect(screen.getByTestId('who')).toHaveTextContent('없음'));
+  expect(queryClient.getQueryData(QUERY_KEYS.starterPacks.list)).toBeUndefined();
+  expect(getDb().session).not.toBeNull();
 });

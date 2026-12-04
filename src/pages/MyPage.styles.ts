@@ -89,3 +89,34 @@ export const WriteLink = styled(ButtonLink)`
     font-size: ${fontSize.caption};
   }
 `;
+
+// 회원 탈퇴 자리. 모양은 확정 시안 backend-connect-v1의 ②: 목록 아래 48px, 가는 줄, 줄 아래 20px.
+export const Leave = styled.section`
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid ${color.line};
+`;
+
+// 팩 상세의 "이 팩을 지울까요?"와 같은 글자 크기와 굵기. 글이 길어 버튼은 아래 줄에 둔다.
+export const LeaveConfirm = styled.div`
+  font-size: ${fontSize.caption};
+  font-weight: ${fontWeight.bold};
+  line-height: 1.6;
+`;
+
+export const LeaveActions = styled.div`
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+`;
+
+export const Danger = styled.span`
+  color: ${color.danger};
+`;
+
+export const LeaveFail = styled.p`
+  margin: 6px 0 0;
+  font-size: ${fontSize.caption};
+  font-weight: ${fontWeight.semibold};
+  color: ${color.danger};
+`;

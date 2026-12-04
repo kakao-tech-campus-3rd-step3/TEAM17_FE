@@ -6,6 +6,7 @@ export const QUERY_KEYS = {
     signup: ['auth', 'signup'] as const,
     user: ['auth', 'user'] as const,
     logout: ['auth', 'logout'] as const,
+    withdraw: ['auth', 'withdraw'] as const,
   },
 
   starterPacks: {

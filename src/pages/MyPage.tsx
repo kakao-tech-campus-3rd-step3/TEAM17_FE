@@ -1,4 +1,5 @@
-import { useSearchParams } from 'react-router-dom';
+import { useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Button, ButtonLink } from '@/components/common/Button';
 import { EmptyState } from '@/components/common/EmptyState';
@@ -8,7 +9,7 @@ import { TogglePill } from '@/components/common/Toggle';
 import PackCard from '@/components/pack/PackCard';
 import { ReviewCard } from '@/components/review/ReviewCard';
 import { ROUTE_PATHS } from '@/constants/routePaths';
-import { useAuth } from '@/hooks/useAuth';
+import { useAuth, useWithdraw } from '@/hooks/useAuth';
 import { useReviews } from '@/hooks/useReviews';
 import { useStarterPack } from '@/hooks/useStarterPacks';
 
@@ -18,7 +19,19 @@ import type { AuthUser } from '@/types/auth';
 
 import { PackGrid } from '@/components/pack/PackCard.styles';
 import { Cards } from '@/components/review/ReviewCard.styles';
-import { Avatar, Main, Name, Profile, Tabs, WriteLink } from '@/pages/MyPage.styles';
+import {
+  Avatar,
+  Danger,
+  Leave,
+  LeaveActions,
+  LeaveConfirm,
+  LeaveFail,
+  Main,
+  Name,
+  Profile,
+  Tabs,
+  WriteLink,
+} from '@/pages/MyPage.styles';
 import defaultProfile from '@/assets/defaultProfile.png';
 
 type MyTab = 'saved' | 'mine' | 'reviews';
@@ -163,6 +176,57 @@ function MyPageView({ user }: { user: AuthUser }) {
         ))}
       </Tabs>
       {body}
+      {user.provider !== 'DEMO' && <Withdraw />}
     </Main>
+  );
+}
+
+// 회원 탈퇴. 누르면 그 자리에서 무엇이 지워지고 남는지 보이고 한 번 더 누르게 한다(팩 지우기와 같은 방식).
+// 탈퇴하면 화면의 로그인 상태를 지우고 홈으로 간다. 실패하면 로그인 상태와 화면을 그대로 두고 알린다.
+// 데모 계정은 탈퇴할 수 없어 그리지 않는다.
+function Withdraw() {
+  const { clearSession } = useAuth();
+  const navigate = useNavigate();
+  const withdraw = useWithdraw();
+  const [confirming, setConfirming] = useState(false);
+
+  const leave = () =>
+    withdraw.mutate(undefined, {
+      onSuccess: () => {
+        navigate(ROUTE_PATHS.home, { replace: true });
+        clearSession();
+      },
+    });
+  const cancel = () => {
+    withdraw.reset();
+    setConfirming(false);
+  };
+
+  return (
+    <Leave>
+      {confirming ? (
+        <>
+          <LeaveConfirm>
+            탈퇴할까요? 이메일과 프로필 사진은 지워지고, 올린 팩·후기·댓글은 &apos;탈퇴한 회원&apos;
+            이름으로 남아요.
+            <LeaveActions>
+              <Button variant="text" loading={withdraw.isPending} onClick={leave}>
+                <Danger>탈퇴</Danger>
+              </Button>
+              <Button variant="text" onClick={cancel}>
+                취소
+              </Button>
+            </LeaveActions>
+          </LeaveConfirm>
+          {withdraw.isError && (
+            <LeaveFail role="alert">탈퇴하지 못했어요. 다시 시도해 주세요</LeaveFail>
+          )}
+        </>
+      ) : (
+        <Button variant="text" onClick={() => setConfirming(true)}>
+          회원 탈퇴
+        </Button>
+      )}
+    </Leave>
   );
 }

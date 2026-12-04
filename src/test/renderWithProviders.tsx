@@ -33,6 +33,7 @@ export function renderWithProviders(
     loading: false,
     login() {},
     logout() {},
+    clearSession() {},
     ...auth,
   };
 

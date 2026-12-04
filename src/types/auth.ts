@@ -16,5 +16,7 @@ export type AuthContextType = {
   isLogin: boolean;
   login: (userData: AuthUser) => void;
   logout: () => void;
+  // 서버를 부르지 않고 화면의 로그인 상태만 지운다(탈퇴처럼 서버의 세션이 이미 끝났을 때).
+  clearSession: () => void;
   loading: boolean;
 };
