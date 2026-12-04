@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
@@ -282,6 +282,24 @@ describe('회원 탈퇴', () => {
     expect(clearSession).not.toHaveBeenCalled();
     expect(screen.queryByTestId('location')).not.toBeInTheDocument();
     expect(getDb().session).toEqual({ memberId: MINSU.userId });
+  });
+
+  // 보낸 탈퇴는 되돌릴 수 없다. 취소가 눌리면 계정은 지워졌는데 화면은 로그인 상태로 남는다.
+  test('탈퇴를 보내는 동안에는 취소를 누를 수 없다', async () => {
+    server.use(
+      http.delete('*/api/auth/me', async () => {
+        await delay(100);
+        return new HttpResponse(null, { status: 204 });
+      })
+    );
+    const clearSession = renderAsMinsu();
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
+
+    await waitFor(() => expect(screen.getByRole('button', { name: '취소' })).toBeDisabled());
+    expect(await screen.findByTestId('location')).toHaveTextContent(/^[/][|]/);
+    expect(clearSession).toHaveBeenCalledTimes(1);
   });
 
   // 실제 앱처럼 AuthProvider와 ProtectedRoute를 끼운다. 세션이 비는 순간 ProtectedRoute가

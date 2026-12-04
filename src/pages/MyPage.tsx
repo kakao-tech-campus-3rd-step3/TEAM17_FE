@@ -216,7 +216,7 @@ function Withdraw() {
               <Button variant="text" loading={withdraw.isPending} onClick={leave}>
                 <Danger>탈퇴</Danger>
               </Button>
-              <Button variant="text" onClick={cancel}>
+              <Button variant="text" disabled={withdraw.isPending} onClick={cancel}>
                 취소
               </Button>
             </LeaveActions>

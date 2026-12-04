@@ -2,6 +2,7 @@
 import { fireEvent, screen, waitFor } from '@testing-library/react';
 import { useEffect } from 'react';
 import { Route, Routes, useNavigate } from 'react-router-dom';
+import { http, HttpResponse } from 'msw';
 import { beforeEach, expect, test, vi } from 'vitest';
 
 import { getDb } from '@/mocks/db';
@@ -125,4 +126,15 @@ test('실제 모드에서 카카오 버튼을 누르면 가려던 경로를 넘�
   fireEvent.click(await screen.findByRole('button', { name: /카카오/ }));
 
   expect(kakaoAuthorizeUrl).toHaveBeenCalledWith('/mypage?tab=mine');
+});
+
+// 실제 서버가 잠들어 있거나 502를 줄 때다. 안내가 없으면 버튼만 다시 켜진다.
+test('데모 로그인이 실패하면 실패를 알린다', async () => {
+  server.use(http.post('*/api/auth/demo', () => new HttpResponse(null, { status: 502 })));
+  renderFromMyPage();
+
+  fireEvent.click(await screen.findByRole('button', { name: '데모 계정으로 시작' }));
+
+  expect(await screen.findByText('로그인 실패! 다시 시도해주세요.')).toBeInTheDocument();
+  expect(screen.queryByTestId('location')).not.toBeInTheDocument();
 });

@@ -45,7 +45,7 @@ export default function LoginForm() {
   const from = location.state?.from;
   const returnPath = from ? `${from.pathname ?? '/'}${from.search ?? ''}` : '/';
   const { mutate: loginMutate, isPending, isError } = useLogin();
-  const { mutate: demoMutate, isPending: isDemoPending } = useDemoLogin();
+  const { mutate: demoMutate, isPending: isDemoPending, isError: isDemoError } = useDemoLogin();
 
   const onSubmit = (data: LoginValues) => {
     loginMutate(data, {
@@ -101,7 +101,7 @@ export default function LoginForm() {
           </InputWrapper>
           {errors.password && <ErrorMessage>{errors.password.message}</ErrorMessage>}
 
-          {isError && <ErrorMessage>로그인 실패! 다시 시도해주세요.</ErrorMessage>}
+          {(isError || isDemoError) && <ErrorMessage>로그인 실패! 다시 시도해주세요.</ErrorMessage>}
 
           <SubmitButton type="submit" disabled={!isValid || isPending}>
             {isPending ? '로그인 중...' : '로그인'}
