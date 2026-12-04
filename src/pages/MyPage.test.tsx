@@ -1,16 +1,22 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
-import { Route, Routes, useLocation } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { ThemeProvider } from 'styled-components';
 import { beforeEach, describe, expect, test, vi } from 'vitest';
 
 import Layout from '@/components/common/Layout';
+import ProtectedRoute from '@/components/common/ProtectedRoute';
+import { AuthProvider } from '@/contexts/Authprovider';
 
 import { getDb } from '@/mocks/db';
 import { server } from '@/mocks/server';
 import MyPage from '@/pages/MyPage';
 import PackDetailPage from '@/pages/PackDetailPage';
 import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
+import { theme } from '@/styles/theme';
+import LocationProbe from '@/test/LocationProbe';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 setupMockServer();
@@ -276,5 +282,42 @@ describe('회원 탈퇴', () => {
     expect(clearSession).not.toHaveBeenCalled();
     expect(screen.queryByTestId('location')).not.toBeInTheDocument();
     expect(getDb().session).toEqual({ memberId: MINSU.userId });
+  });
+
+  // 실제 앱처럼 AuthProvider와 ProtectedRoute를 끼운다. 세션이 비는 순간 ProtectedRoute가
+  // 로그인 화면으로 보내 버리면 홈에 닿지 못한다.
+  test('보호된 마이페이지에서 탈퇴해도 로그인 화면이 아니라 홈에 닿는다', async () => {
+    const db = getDb();
+    db.members.push({ ...MINSU });
+    db.session = { memberId: MINSU.userId };
+    render(
+      <ThemeProvider theme={theme}>
+        <QueryClientProvider client={new QueryClient()}>
+          <MemoryRouter
+            initialEntries={['/mypage']}
+            future={{ v7_startTransition: true, v7_relativeSplatPath: true }}
+          >
+            <AuthProvider>
+              <Routes>
+                <Route
+                  path="/mypage"
+                  element={
+                    <ProtectedRoute>
+                      <MyPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route path="*" element={<LocationProbe />} />
+              </Routes>
+            </AuthProvider>
+          </MemoryRouter>
+        </QueryClientProvider>
+      </ThemeProvider>
+    );
+
+    fireEvent.click(await screen.findByRole('button', { name: '회원 탈퇴' }));
+    fireEvent.click(screen.getByRole('button', { name: '탈퇴' }));
+
+    expect(await screen.findByTestId('location')).toHaveTextContent(/^[/][|]$/);
   });
 });

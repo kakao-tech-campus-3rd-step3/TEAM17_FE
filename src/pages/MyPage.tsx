@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { startTransition, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Button, ButtonLink } from '@/components/common/Button';
@@ -192,10 +192,13 @@ function Withdraw() {
 
   const leave = () =>
     withdraw.mutate(undefined, {
-      onSuccess: () => {
-        navigate(ROUTE_PATHS.home, { replace: true });
-        clearSession();
-      },
+      // 라우터의 이동은 transition이라 늦게 그려진다. 세션 비우기를 같은 transition에 넣지 않으면
+      // 그 사이에 ProtectedRoute가 로그인 화면으로 먼저 보낸다.
+      onSuccess: () =>
+        startTransition(() => {
+          navigate(ROUTE_PATHS.home, { replace: true });
+          clearSession();
+        }),
     });
   const cancel = () => {
     withdraw.reset();
