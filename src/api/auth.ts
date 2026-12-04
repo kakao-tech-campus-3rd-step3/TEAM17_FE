@@ -13,6 +13,18 @@ export const login = async (data: LoginRequest): Promise<User> => {
   return res.data;
 };
 
+// 데모 계정으로 로그인한다. 본문 없이 쿠키만 오므로 회원은 me로 받는다.
+export const demoLogin = async (): Promise<User> => {
+  await axiosInstance.post('/api/auth/demo');
+
+  const res = await axiosInstance.get<User>('/api/auth/me');
+  return res.data;
+};
+
+export const withdraw = async (): Promise<void> => {
+  await axiosInstance.delete('/api/auth/me');
+};
+
 export const logout = async (): Promise<void> => {
   await axiosInstance.post('/api/auth/logout');
 };

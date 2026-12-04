@@ -46,7 +46,15 @@ describe('renderWithProviders', () => {
 
   test('rerender해도 Provider와 받아 둔 데이터가 남는다', async () => {
     const { rerender } = renderWithProviders(<PackCount />, {
-      auth: { user: { userId: 1, email: 'a@b.c', nickname: '데모 계정', profileImageUrl: null } },
+      auth: {
+        user: {
+          userId: 1,
+          email: 'a@b.c',
+          nickname: '데모 계정',
+          profileImageUrl: '',
+          provider: 'DEMO',
+        },
+      },
     });
     expect(await screen.findByText('9')).toBeInTheDocument();
     rerender(

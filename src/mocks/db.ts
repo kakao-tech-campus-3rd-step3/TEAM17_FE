@@ -2,7 +2,8 @@ import seed from './fixtures/seed.json';
 import { clearImages } from './images';
 
 import type { RawStarterPack } from '@/adapters/starterPackAdapter';
-import type { FeedPost, Member } from '@/types/Feed';
+import type { User } from '@/types/AuthTypes';
+import type { FeedPost } from '@/types/Feed';
 import type { PackCommentResponse } from '@/types/StarterPack';
 
 export type MockFeed = Pick<
@@ -23,9 +24,12 @@ export type MockPack = RawStarterPack & { deleted?: boolean };
 
 export type StoredComment = PackCommentResponse & { packId: number };
 
+// 탈퇴한 회원은 지우지 않고 표시만 한다(글의 작성자로 남는다).
+export type MockMember = User & { withdrawn?: boolean };
+
 export type MockDb = {
   categories: { id: number; name: string }[];
-  members: Member[];
+  members: MockMember[];
   packs: MockPack[];
   packComments: StoredComment[];
   feeds: MockFeed[];
@@ -36,7 +40,7 @@ export type MockDb = {
 
 const STORAGE_KEY = 'jangbibbal-mock-db-v1';
 // seed.json이나 MockDb 모양을 바꾸면 올린다. 저장 키의 "-v1"은 그대로 둔다.
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 
 const fromSeed = (): MockDb => structuredClone(seed) as unknown as MockDb;
 
