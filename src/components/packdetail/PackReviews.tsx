@@ -40,7 +40,7 @@ export default function PackReviews({ pack }: { pack: StarterPack }) {
   const { reviews, loaded, error } = useReviews({ packId: pack.id, size: 100 });
   const { create, update, remove } = useReviewActions();
   const requireLogin = useRequireLogin();
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   // 마이페이지의 "후기 남기기"로 오면(이동 상태 writeReview) 로그인 상태일 때 새 후기 입력칸을 연 채로 시작한다.
@@ -48,10 +48,13 @@ export default function PackReviews({ pack }: { pack: StarterPack }) {
   const [open, setOpen] = useState<Open>(() => (writeFromLink && user ? { kind: 'new' } : null));
 
   // 표시는 한 번만 쓴다. 새로 고침이나 뒤로·앞으로 가기로 다시 열리지 않게 바로 지운다.
+  // 세션 확인 중이면(새로 고친 직후) 로그인 여부를 알 때까지 남겨 두었다가, 로그인이면 그때 연다.
   const { pathname, search, hash } = location;
   useEffect(() => {
-    if (writeFromLink) navigate({ pathname, search, hash }, { replace: true, state: null });
-  }, [writeFromLink, navigate, pathname, search, hash]);
+    if (!writeFromLink || loading) return;
+    if (user) setOpen({ kind: 'new' });
+    navigate({ pathname, search, hash }, { replace: true, state: null });
+  }, [writeFromLink, loading, user, navigate, pathname, search, hash]);
 
   if (!loaded && error) return null;
 

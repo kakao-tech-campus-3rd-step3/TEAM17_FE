@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
-import { fireEvent, screen, waitFor } from '@testing-library/react';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { fireEvent, renderHook, screen, waitFor } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, test, vi } from 'vitest';
 
 import { useReviewActions, useReviews } from '@/hooks/useReviews';
@@ -10,6 +12,7 @@ import { renderWithProviders } from '@/test/renderWithProviders';
 
 import { resizeImage } from '@/utils/image';
 
+import type { ReactNode } from 'react';
 import type { ReviewDraft } from '@/hooks/useReviews';
 
 // jsdom에는 캔버스가 없으므로 줄이기는 받은 파일을 그대로 돌려준다.
@@ -43,6 +46,24 @@ const draft = (overrides: Partial<ReviewDraft> = {}): ReviewDraft => ({
 });
 
 describe('useReviews', () => {
+  // 앱의 QueryClient(main.tsx)는 기본값이라 실패하면 다시 시도한다. 후기는 팩 목록처럼 다시 시도하지 않고 바로 실패를 알린다.
+  test('앱 기본 QueryClient에서도 후기를 받지 못하면 다시 시도 없이 바로 실패한다', async () => {
+    let calls = 0;
+    server.use(
+      http.get('*/api/feeds', () => {
+        calls += 1;
+        return HttpResponse.json({}, { status: 500 });
+      })
+    );
+    const client = new QueryClient();
+    const wrapper = ({ children }: { children: ReactNode }) => (
+      <QueryClientProvider client={client}>{children}</QueryClientProvider>
+    );
+    const { result } = renderHook(() => useReviews({ packId: 5, size: 100 }), { wrapper });
+    await waitFor(() => expect(result.current.error).not.toBeNull(), { timeout: 500 });
+    expect(calls).toBe(1);
+  });
+
   test('packId로 그 팩의 후기만 받는다', async () => {
     renderWithProviders(<Probe />);
     await waitFor(() => expect(screen.getByTestId('ids')).toHaveTextContent(/^2$/));
