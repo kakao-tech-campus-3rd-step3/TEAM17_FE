@@ -44,4 +44,13 @@ describe('실제 시드', () => {
     for (const feed of real.feeds)
       if (feed.packId !== undefined) expect(ids.has(feed.packId)).toBe(true);
   });
+
+  it('팩 17개는 모두 회원 "장비빨"의 것이고 데모 계정은 팩이 없다', () => {
+    const [demo, owner] = real.members;
+    expect(demo).toMatchObject({ provider: 'DEMO', bio: '' });
+    expect(owner).toMatchObject({ nickname: '장비빨', bio: '' });
+    expect(real.packs).toHaveLength(17);
+    for (const pack of real.packs)
+      expect(pack, pack.name).toMatchObject({ memberId: owner.userId, authorNickname: '장비빨' });
+  });
 });

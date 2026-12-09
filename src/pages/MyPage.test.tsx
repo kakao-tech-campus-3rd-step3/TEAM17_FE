@@ -233,6 +233,7 @@ describe('회원 탈퇴', () => {
     nickname: '민수',
     profileImageUrl: '',
     provider: 'EMAIL' as const,
+    bio: '',
   };
 
   // 이메일로 가입한 회원(민수)으로 목 서버와 화면 모두 로그인한 상태로 마이페이지를 그린다.

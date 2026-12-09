@@ -31,7 +31,16 @@
       "email": "demo@example.com",
       "nickname": "데모 계정",
       "profileImageUrl": "",
-      "provider": "DEMO"
+      "provider": "DEMO",
+      "bio": ""
+    },
+    {
+      "userId": 2,
+      "email": null,
+      "nickname": "장비빨",
+      "profileImageUrl": "",
+      "provider": "EMAIL",
+      "bio": ""
     }
   ],
   "packs": [
@@ -104,8 +113,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -178,8 +187,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -245,8 +254,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -312,8 +321,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -372,8 +381,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -432,8 +441,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -499,8 +508,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -552,8 +561,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -612,8 +621,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -672,8 +681,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -746,8 +755,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -820,8 +829,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -894,8 +903,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -968,8 +977,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -1042,8 +1051,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -1102,8 +1111,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     },
@@ -1155,8 +1164,8 @@
       "likeCount": 0,
       "bookmarkCount": 0,
       "commentCount": 0,
-      "authorNickname": "데모 계정",
-      "memberId": 1,
+      "authorNickname": "장비빨",
+      "memberId": 2,
       "createdAt": "2026-11-30T09:00:00",
       "updatedAt": "2026-11-30T09:00:00"
     }
