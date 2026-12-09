@@ -10,6 +10,7 @@ import Signup from '@/pages/Signup';
 import Layout from '@/components/common/Layout';
 import LegacyPageContainer from '@/components/common/LegacyPageContainer';
 import Login from '@/pages/Login';
+import MemberPage from '@/pages/MemberPage';
 import MyPage from '@/pages/MyPage';
 import PackEditPage from '@/pages/PackEditPage';
 import PackWritePage from '@/pages/PackWritePage';
@@ -35,6 +36,7 @@ export const AppRouter = () => (
       <Route path={`${ROUTE_PATHS.starterPacks}/:id`} element={<PackDetailPage />} />
       <Route path={`${ROUTE_PATHS.starterPacks}/:id/edit`} element={<PackEditPage />} />
       <Route path="/pack-writing" element={<ToPackNew />} />
+      <Route path="/members/:userId" element={<MemberPage />} />
       <Route
         path={ROUTE_PATHS.myPage}
         element={

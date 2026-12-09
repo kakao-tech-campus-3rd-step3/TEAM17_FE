@@ -9,6 +9,11 @@ export const QUERY_KEYS = {
     withdraw: ['auth', 'withdraw'] as const,
   },
 
+  members: {
+    all: ['members'] as const,
+    detail: (id: number) => ['members', 'detail', id] as const,
+  },
+
   starterPacks: {
     all: ['starterPacks'] as const,
     list: ['starterPacks', 'list'] as const,

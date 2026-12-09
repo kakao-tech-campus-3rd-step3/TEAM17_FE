@@ -1,5 +1,11 @@
 import axiosInstance from './axiosInstance';
-import type { LoginRequest, SignupRequest, User, RefreshResponse } from '@/types/AuthTypes';
+import type {
+  LoginRequest,
+  MemberProfile,
+  RefreshResponse,
+  SignupRequest,
+  User,
+} from '@/types/AuthTypes';
 
 export const signup = async (data: SignupRequest): Promise<User> => {
   const res = await axiosInstance.post<User>('/api/auth/signup', data);
@@ -36,5 +42,11 @@ export const refresh = async (): Promise<RefreshResponse> => {
 
 export const getUser = async (): Promise<User> => {
   const res = await axiosInstance.get<User>('/api/auth/me');
+  return res.data;
+};
+
+// 회원 한 명의 공개 정보. 로그인 없이 받는다. 없는 회원과 탈퇴한 회원은 404다.
+export const getMember = async (userId: number): Promise<MemberProfile> => {
+  const res = await axiosInstance.get<MemberProfile>(`/api/members/${userId}`);
   return res.data;
 };
