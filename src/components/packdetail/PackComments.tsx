@@ -2,6 +2,7 @@ import { Heart } from 'lucide-react';
 import { useId, useState } from 'react';
 
 import { Button } from '@/components/common/Button';
+import { AuthorLink } from '@/components/profile/AuthorLink';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
 import {
   usePackCommentActions,
@@ -62,9 +63,15 @@ export default function PackComments({ packId }: { packId: number }) {
       goneLine
     ) : (
       <Line>
-        <Avatar src={comment.author.profileImageUrl || defaultProfile} alt="" />
+        <AuthorLink userId={comment.author.userId} name={comment.author.name} decorative>
+          <Avatar src={comment.author.profileImageUrl || defaultProfile} alt="" />
+        </AuthorLink>
         <Body>
-          <Name>{comment.author.name}</Name>
+          <Name>
+            <AuthorLink userId={comment.author.userId} name={comment.author.name}>
+              {comment.author.name}
+            </AuthorLink>
+          </Name>
           <Text>{comment.content}</Text>
           <Actions>
             {replyButton}

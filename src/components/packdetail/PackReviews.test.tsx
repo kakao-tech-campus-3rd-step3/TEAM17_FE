@@ -250,3 +250,30 @@ describe('PackReviews', () => {
     expect(screen.getByRole('textbox', { name: '후기' })).toHaveValue('고치는 중');
   });
 });
+
+// 테스트 시드의 팩 2에는 데모 계정(회원 1)이 쓴 후기가 하나 있다.
+describe('후기 작성자 링크', () => {
+  test('후기 작성자는 그 회원의 페이지로 가는 링크다', async () => {
+    renderReviews(2);
+    expect(await screen.findByRole('link', { name: '데모 계정' })).toHaveAttribute(
+      'href',
+      '/members/1'
+    );
+  });
+
+  test('내 후기의 작성자는 마이페이지의 내가 올린 팩으로 간다', async () => {
+    signInMock();
+    renderReviews(2, DEMO_AUTH);
+    expect(await screen.findByRole('link', { name: '데모 계정' })).toHaveAttribute(
+      'href',
+      '/mypage?tab=mine'
+    );
+  });
+
+  test('탈퇴한 회원의 후기에는 작성자 링크가 없다', async () => {
+    getDb().members[0].nickname = '탈퇴한 회원';
+    renderReviews(2);
+    expect(await screen.findByText('탈퇴한 회원')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '탈퇴한 회원' })).toBeNull();
+  });
+});

@@ -5,6 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/common/Button';
 import { EmptyState } from '@/components/common/EmptyState';
 import ReviewForm from '@/components/packdetail/ReviewForm';
+import { AuthorLink } from '@/components/profile/AuthorLink';
 import { useAuth } from '@/hooks/useAuth';
 import { useFeedLike } from '@/hooks/useFeeds';
 import { useRequireLogin } from '@/hooks/useRequireLogin';
@@ -178,8 +179,10 @@ function ReviewItem({
         <Quote>{review.description}</Quote>
         <Foot>
           <Who>
-            <img src={review.author.profileImageUrl || defaultProfile} alt="" />
-            {review.author.name}
+            <AuthorLink userId={review.author.userId} name={review.author.name}>
+              <img src={review.author.profileImageUrl || defaultProfile} alt="" />
+              {review.author.name}
+            </AuthorLink>
           </Who>
           <Button
             variant="text"

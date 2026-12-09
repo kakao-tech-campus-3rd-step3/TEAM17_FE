@@ -410,3 +410,30 @@ describe('PackDetailPage', () => {
     });
   });
 });
+
+// 팩 1에는 후기와 댓글이 없어서 작성자 이름이 맨 위 한 곳에만 있다.
+describe('작성자 링크', () => {
+  test('맨 위의 작성자 이름은 그 회원의 페이지로 가는 링크다', async () => {
+    renderDetail('/starterpack/1');
+    expect(await screen.findByRole('link', { name: '데모 계정' })).toHaveAttribute(
+      'href',
+      '/members/1'
+    );
+  });
+
+  test('내 팩에서는 작성자 이름이 마이페이지의 내가 올린 팩으로 간다', async () => {
+    signInMock();
+    renderDetail('/starterpack/1', DEMO_AUTH);
+    expect(await screen.findByRole('link', { name: '데모 계정' })).toHaveAttribute(
+      'href',
+      '/mypage?tab=mine'
+    );
+  });
+
+  test('탈퇴한 회원의 팩에는 작성자 링크가 없다', async () => {
+    getDb().packs[0].authorNickname = '탈퇴한 회원';
+    renderDetail('/starterpack/1');
+    expect(await screen.findByText('탈퇴한 회원')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: '탈퇴한 회원' })).toBeNull();
+  });
+});

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
 import { color, fontSize, fontWeight, media, radius } from '@/styles/system';
@@ -109,5 +110,32 @@ export const Tabs = styled.div`
     &::-webkit-scrollbar {
       display: none;
     }
+  }
+`;
+
+// 작성자 이름·사진에 거는 링크. 글자 모양은 놓인 자리를 따르고, 밑줄은 올렸을 때와 키보드 초점에서만 보인다.
+// 사진과 이름을 함께 감쌀 때 둘 사이 간격이 사라지지 않게 부모의 gap을 물려받는다.
+export const AuthorAnchor = styled(Link)`
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+
+  &:focus-visible {
+    text-decoration: underline;
+  }
+
+  ${media.hover} {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* 사진만 감싼 링크는 줄 높이만큼 늘어나지 않게 한다 */
+  &[aria-hidden='true'] {
+    flex: none;
+    align-self: flex-start;
   }
 `;
