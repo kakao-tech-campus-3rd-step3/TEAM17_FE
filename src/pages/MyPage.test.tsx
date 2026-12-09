@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { Link, MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { ThemeProvider } from 'styled-components';
@@ -19,6 +19,7 @@ import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
 import { theme } from '@/styles/theme';
 import LocationProbe from '@/test/LocationProbe';
 import { renderWithProviders } from '@/test/renderWithProviders';
+import { hobbiesOf } from '@/utils/memberHobbies';
 
 setupMockServer();
 
@@ -221,6 +222,48 @@ describe('MyPage', () => {
       document.removeEventListener('focusin', onFocus);
       delete (root as { scrollTop?: number }).scrollTop;
     }
+  });
+
+  test('소개와 취미를 프로필 줄에 보인다', async () => {
+    renderWithProviders(<MyPage />, {
+      route: '/mypage',
+      path: '/mypage',
+      auth: { ...DEMO_AUTH, user: { ...DEMO_AUTH.user!, bio: '주말마다 달립니다' } },
+    });
+    expect(screen.getByText('주말마다 달립니다')).toBeInTheDocument();
+    const hobbies = await screen.findByRole('list', { name: '취미' });
+    expect(
+      within(hobbies)
+        .getAllByRole('listitem')
+        .map((li) => li.textContent)
+    ).toEqual(hobbiesOf(getDb().packs, []).map((hobby) => hobby.name));
+  });
+
+  test('소개가 없으면 소개 줄이 없고, 글이 없는 회원은 취미 줄이 없다', async () => {
+    renderWithProviders(<MyPage />, {
+      route: '/mypage',
+      path: '/mypage',
+      auth: { ...DEMO_AUTH, user: { ...DEMO_AUTH.user!, userId: 99 } },
+    });
+    await tab('내가 올린 팩 0');
+    await tab('내가 쓴 후기 0');
+    expect(screen.getByRole('heading', { level: 1 }).nextElementSibling).toBeNull();
+    expect(screen.queryByRole('list', { name: '취미' })).toBeNull();
+  });
+
+  // 취미는 올린 팩과 쓴 후기에서 세므로, 하나라도 받지 못하면 그리지 않는다.
+  test('후기를 받지 못하면 취미 줄을 그리지 않는다', async () => {
+    let asked = false;
+    server.use(
+      http.get('*/api/feeds', () => {
+        asked = true;
+        return HttpResponse.json({}, { status: 500 });
+      })
+    );
+    renderMyPage();
+    await waitFor(() => expect(asked).toBe(true));
+    await tab('내가 올린 팩 9');
+    expect(screen.queryByRole('list', { name: '취미' })).toBeNull();
   });
 });
 

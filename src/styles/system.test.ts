@@ -42,6 +42,7 @@ const files = [
   ...listDir('src/components/packdetail', isStyles),
   ...listDir('src/components/review', isStyles),
   ...listDir('src/components/packform', isStyles),
+  ...listDir('src/components/profile', isStyles),
   ...listDir('src/pages', (name) => PAGES.has(name)),
   ...listDir('src/pages/dev', isStyles),
 ];
