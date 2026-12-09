@@ -251,6 +251,14 @@ describe('MyPage', () => {
     expect(screen.queryByRole('list', { name: '취미' })).toBeNull();
   });
 
+  test('프로필 고치기 링크가 고치기 화면으로 간다', () => {
+    renderMyPage();
+    expect(screen.getByRole('link', { name: '프로필 고치기' })).toHaveAttribute(
+      'href',
+      '/mypage/edit'
+    );
+  });
+
   // 취미는 올린 팩과 쓴 후기에서 세므로, 하나라도 받지 못하면 그리지 않는다.
   test('후기를 받지 못하면 취미 줄을 그리지 않는다', async () => {
     let asked = false;

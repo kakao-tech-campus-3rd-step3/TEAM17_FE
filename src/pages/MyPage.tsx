@@ -160,6 +160,11 @@ function MyPageView({ user }: { user: AuthUser }) {
         profileImageUrl={user.profileImageUrl}
         bio={user.bio}
         hobbies={hobbies}
+        action={
+          <ButtonLink variant="text" to={ROUTE_PATHS.myPageEdit}>
+            프로필 고치기
+          </ButtonLink>
+        }
       />
       <ProfileTabs
         label="마이페이지 목록"

@@ -6,6 +6,7 @@ import { ROUTE_PATHS } from '@/constants/routePaths';
 import Home from '@/pages/Home';
 import HobbyPackListPage from '@/pages/HobbyPackListPage';
 import PackDetailPage from '@/pages/PackDetailPage';
+import ProfileEditPage from '@/pages/ProfileEditPage';
 import Signup from '@/pages/Signup';
 import Layout from '@/components/common/Layout';
 import LegacyPageContainer from '@/components/common/LegacyPageContainer';
@@ -42,6 +43,14 @@ export const AppRouter = () => (
         element={
           <ProtectedRoute>
             <MyPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTE_PATHS.myPageEdit}
+        element={
+          <ProtectedRoute>
+            <ProfileEditPage />
           </ProtectedRoute>
         }
       />

@@ -2,6 +2,7 @@ import axiosInstance from './axiosInstance';
 import type {
   LoginRequest,
   MemberProfile,
+  ProfileUpdateRequest,
   RefreshResponse,
   SignupRequest,
   User,
@@ -42,6 +43,12 @@ export const refresh = async (): Promise<RefreshResponse> => {
 
 export const getUser = async (): Promise<User> => {
   const res = await axiosInstance.get<User>('/api/auth/me');
+  return res.data;
+};
+
+// 내 닉네임·소개·사진을 고친다. 바뀐 내 정보를 돌려준다. 닉네임이 겹치면 409다.
+export const updateProfile = async (data: ProfileUpdateRequest): Promise<User> => {
+  const res = await axiosInstance.patch<User>('/api/auth/me', data);
   return res.data;
 };
 

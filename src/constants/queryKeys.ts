@@ -7,6 +7,7 @@ export const QUERY_KEYS = {
     user: ['auth', 'user'] as const,
     logout: ['auth', 'logout'] as const,
     withdraw: ['auth', 'withdraw'] as const,
+    updateProfile: ['auth', 'updateProfile'] as const,
   },
 
   members: {
