@@ -32,6 +32,7 @@ const PAGES = new Set([
   'HobbyPackListPage.styles.ts',
   'PackDetailPage.styles.ts',
   'MyPage.styles.ts',
+  'ProfileEditPage.styles.ts',
 ]);
 
 // 색 규칙으로 옮긴 화면들. 이 파일들에는 토큰을 거치지 않은 색과 모바일 기준 문자열이 없어야 한다.
@@ -42,6 +43,7 @@ const files = [
   ...listDir('src/components/packdetail', isStyles),
   ...listDir('src/components/review', isStyles),
   ...listDir('src/components/packform', isStyles),
+  ...listDir('src/components/profile', isStyles),
   ...listDir('src/pages', (name) => PAGES.has(name)),
   ...listDir('src/pages/dev', isStyles),
 ];

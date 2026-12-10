@@ -53,6 +53,7 @@ describe('renderWithProviders', () => {
           nickname: '데모 계정',
           profileImageUrl: '',
           provider: 'DEMO',
+          bio: '',
         },
       },
     });

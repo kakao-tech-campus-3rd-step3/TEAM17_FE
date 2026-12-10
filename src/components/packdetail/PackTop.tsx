@@ -4,6 +4,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import { Button, ButtonLink } from '@/components/common/Button';
 import { HobbyChip, HobbyFill } from '@/components/pack/HobbyVisual';
+import { AuthorLink } from '@/components/profile/AuthorLink';
 import { getHobbyById } from '@/constants/categories';
 import { ROUTE_PATHS } from '@/constants/routePaths';
 import { useAuth } from '@/hooks/useAuth';
@@ -102,8 +103,10 @@ export default function PackTop({ pack }: { pack: StarterPack }) {
         )}
         <Title>{pack.name}</Title>
         <Author>
-          <img src={pack.authorProfileImageUrl || defaultProfile} alt="" />
-          <b>{pack.authorNickname}</b>
+          <AuthorLink userId={pack.memberId} name={pack.authorNickname}>
+            <img src={pack.authorProfileImageUrl || defaultProfile} alt="" />
+            <b>{pack.authorNickname}</b>
+          </AuthorLink>
           {mine && (
             <Mine>
               <ButtonLink variant="text" to={ROUTE_PATHS.packEdit(pack.id)}>

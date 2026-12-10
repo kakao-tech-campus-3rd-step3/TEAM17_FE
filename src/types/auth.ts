@@ -5,7 +5,7 @@ import type { User } from '@/types/AuthTypes';
  */
 export type AuthUser = Pick<
   User,
-  'userId' | 'email' | 'nickname' | 'profileImageUrl' | 'provider'
+  'userId' | 'email' | 'nickname' | 'profileImageUrl' | 'provider' | 'bio'
 >;
 
 /**

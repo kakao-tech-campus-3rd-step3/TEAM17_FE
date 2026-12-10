@@ -250,7 +250,10 @@ test('지운 댓글은 "삭제된 댓글이에요"로만 보이고, 그 답글�
 
 // 답글 칸을 열어 둔 사이에 그 댓글이 지워진 경우다. 지운 댓글에는 답글을 달 수 없다.
 test('답글 칸을 열어 둔 댓글이 지워지면 답글 칸도 닫힌다', async () => {
-  getDb().packComments.push(stored(1, null, '곧 지워질 댓글', false), stored(2, 1, '남은 답글', false));
+  getDb().packComments.push(
+    stored(1, null, '곧 지워질 댓글', false),
+    stored(2, 1, '남은 답글', false)
+  );
   renderComments(DEMO_AUTH);
 
   const row = (await screen.findByText('곧 지워질 댓글')).closest('li')!;
@@ -278,4 +281,45 @@ test('댓글을 한 번에 100개 청한다', async () => {
 
   await screen.findByRole('heading', { level: 2, name: '댓글 0' });
   expect(size).toBe('100');
+});
+
+describe('댓글 작성자 링크', () => {
+  test('댓글 작성자 이름은 링크이고, 사진 링크는 화면 읽기와 탭 순서에서 빠진다', async () => {
+    signInMock();
+    await createPackComment(1, '첫 댓글');
+    getDb().session = null;
+    renderComments();
+
+    await screen.findByText('첫 댓글');
+    const named = screen.getAllByRole('link', { name: '데모 계정' });
+    expect(named).toHaveLength(1);
+    expect(named[0]).toHaveAttribute('href', '/members/1');
+    const photo = screen
+      .getAllByRole('link', { hidden: true })
+      .filter((link) => link !== named[0] && link.getAttribute('href') === '/members/1');
+    expect(photo).toHaveLength(1);
+    expect(photo[0]).toHaveAttribute('aria-hidden', 'true');
+    expect(photo[0]).toHaveAttribute('tabindex', '-1');
+  });
+
+  test('답글 작성자도 링크다', async () => {
+    signInMock();
+    const root = await createPackComment(1, '첫 댓글');
+    await createPackComment(1, '답글이에요', root.id);
+    getDb().session = null;
+    renderComments();
+
+    await screen.findByText('답글이에요');
+    expect(screen.getAllByRole('link', { name: '데모 계정' })).toHaveLength(2);
+  });
+
+  test('탈퇴한 회원의 댓글에는 작성자 링크가 없다', async () => {
+    signInMock();
+    await createPackComment(1, '첫 댓글');
+    getDb().packComments[0].author.name = '탈퇴한 회원';
+    renderComments();
+
+    expect(await screen.findByText('탈퇴한 회원')).toBeInTheDocument();
+    expect(screen.queryAllByRole('link', { hidden: true })).toHaveLength(0);
+  });
 });

@@ -3,10 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '@/contexts/AuthContext';
 
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { demoLogin, login, signup, logout, getUser, withdraw } from '@/api/auth';
+import { demoLogin, login, signup, logout, getUser, updateProfile, withdraw } from '@/api/auth';
 import { QUERY_KEYS } from '@/constants/queryKeys';
 import { ROUTE_PATHS } from '@/constants/routePaths';
+import { uploadPhoto } from '@/utils/uploadPhoto';
 
+import type { PhotoDraft } from '@/hooks/usePackActions';
 import type { LoginRequest, SignupRequest, User } from '@/types/AuthTypes';
 
 export const useSignup = () => {
@@ -77,6 +79,28 @@ export const useWithdraw = () => {
         navigate(ROUTE_PATHS.home, { replace: true });
         clearSession();
       });
+    },
+  });
+};
+
+// 내 프로필을 고친다. 사진을 새로 골랐으면(photo.file) 먼저 올리고 그 주소를 보낸다.
+export const useUpdateProfile = () => {
+  const queryClient = useQueryClient();
+  const { login } = useAuth();
+  return useMutation<User, Error, { nickname: string; bio: string; photo: PhotoDraft }>({
+    mutationKey: QUERY_KEYS.auth.updateProfile,
+    mutationFn: async ({ nickname, bio, photo }) =>
+      updateProfile({
+        nickname,
+        bio,
+        profileImageUrl: photo.file ? await uploadPhoto(photo.file, 'profile') : photo.imageUrl,
+      }),
+    // 화면을 떠난 뒤에 응답이 와도 로그인 정보는 바꿔야 하므로 옵션에 둔다.
+    // login은 받아 둔 팩·후기 목록도 버린다(카드의 작성자 이름과 사진이 바뀐다).
+    onSuccess: (me) => {
+      login(me);
+      queryClient.setQueryData(QUERY_KEYS.auth.user, me);
+      void queryClient.invalidateQueries({ queryKey: QUERY_KEYS.members.all });
     },
   });
 };

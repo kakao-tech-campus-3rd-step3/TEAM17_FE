@@ -16,6 +16,18 @@ export interface User {
   nickname: string;
   profileImageUrl: string;
   provider: 'EMAIL' | 'KAKAO' | 'DEMO';
+  // 한 줄 소개. 없으면 빈 글자다.
+  bio: string;
+}
+
+// GET /api/members/{userId}의 회원. 누구나 보는 정보라 이메일과 가입 방법이 없다.
+export type MemberProfile = Pick<User, 'userId' | 'nickname' | 'profileImageUrl' | 'bio'>;
+
+// PATCH /api/auth/me의 요청. 셋을 늘 함께 보낸다. 사진이 없으면 빈 글자다.
+export interface ProfileUpdateRequest {
+  nickname: string;
+  bio: string;
+  profileImageUrl: string;
 }
 
 export interface RefreshResponse {

@@ -15,6 +15,7 @@ export const DEMO_AUTH: Partial<AuthContextType> = {
     nickname: '데모 계정',
     profileImageUrl: '',
     provider: 'DEMO',
+    bio: '',
   },
 };
 
