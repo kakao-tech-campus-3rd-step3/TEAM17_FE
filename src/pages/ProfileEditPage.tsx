@@ -51,6 +51,9 @@ export default function ProfileEditPage() {
 
   if (!user) return null;
 
+  // 보낸 뒤에 고친 값은 저장되지 않고 화면이 넘어가며 사라진다. 보내는 동안에는 칸을 잠근다.
+  const saving = update.isPending;
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
     setFailed(false);
@@ -85,6 +88,7 @@ export default function ProfileEditPage() {
               <input
                 type="file"
                 accept="image/*"
+                disabled={saving}
                 onChange={(event) => {
                   const picked = event.target.files?.[0];
                   if (picked) setPhoto((current) => ({ ...current, file: picked }));
@@ -97,6 +101,7 @@ export default function ProfileEditPage() {
               <Button
                 type="button"
                 variant="text"
+                disabled={saving}
                 onClick={() => setPhoto({ imageUrl: '', file: null })}
               >
                 기본 사진으로
@@ -109,6 +114,7 @@ export default function ProfileEditPage() {
           value={nickname}
           maxLength={20}
           autoComplete="nickname"
+          disabled={saving}
           error={nicknameError}
           onChange={(event) => setNickname(event.target.value)}
         />
@@ -117,6 +123,7 @@ export default function ProfileEditPage() {
           value={bio}
           limit={BIO_LIMIT}
           maxLength={BIO_LIMIT}
+          disabled={saving}
           onChange={(event) => setBio(event.target.value)}
         />
         {failed && <Fail role="alert">저장하지 못했어요. 다시 시도해 주세요</Fail>}
@@ -125,12 +132,12 @@ export default function ProfileEditPage() {
             type="button"
             variant="outline"
             size="lg"
-            disabled={update.isPending}
+            disabled={saving}
             onClick={() => navigate(ROUTE_PATHS.myPage)}
           >
             취소
           </Button>
-          <Button type="submit" variant="solid" size="lg" loading={update.isPending}>
+          <Button type="submit" variant="solid" size="lg" loading={saving}>
             저장
           </Button>
         </Actions>

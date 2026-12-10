@@ -78,6 +78,12 @@ export const PhotoPick = styled.label`
   input {
     ${visuallyHidden}
   }
+
+  /* 보내는 동안은 고를 수 없다. 꺼진 버튼과 같은 흐림 */
+  &:has(input:disabled) {
+    cursor: default;
+    opacity: 0.4;
+  }
 `;
 
 export const Fail = styled.p`

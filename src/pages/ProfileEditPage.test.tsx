@@ -220,6 +220,31 @@ describe('ProfileEditPage', () => {
     await waitFor(atMyPage);
   });
 
+  // 보낸 뒤에 고친 글은 저장되지 않은 채 화면이 넘어가며 사라진다. 보내는 동안에는 칸을 잠근다.
+  test('보내는 동안 닉네임·소개·사진을 고칠 수 없고, 실패하면 다시 고칠 수 있다', async () => {
+    server.use(
+      http.patch('*/api/auth/me', async () => {
+        await delay(80);
+        return HttpResponse.json({ message: '실패' }, { status: 500 });
+      })
+    );
+    const photo = 'https://mock-uploads.local/files/profile/1-1';
+    const { container } = renderEdit({ profileImageUrl: photo });
+    const fileInput = container.querySelector('input[type="file"]') as HTMLInputElement;
+    save();
+
+    await waitFor(() => expect(screen.getByLabelText('닉네임')).toBeDisabled());
+    expect(screen.getByLabelText('소개')).toBeDisabled();
+    expect(fileInput).toBeDisabled();
+    expect(screen.getByRole('button', { name: '기본 사진으로' })).toBeDisabled();
+
+    await screen.findByRole('alert');
+    expect(screen.getByLabelText('닉네임')).toBeEnabled();
+    expect(screen.getByLabelText('소개')).toBeEnabled();
+    expect(fileInput).toBeEnabled();
+    expect(screen.getByRole('button', { name: '기본 사진으로' })).toBeEnabled();
+  });
+
   test('취소를 누르면 마이페이지로 간다', () => {
     const { seen } = watchRequests();
     renderEdit();
