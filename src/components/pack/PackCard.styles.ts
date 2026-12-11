@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import styled from 'styled-components';
 
-import { color, media } from '@/styles/system';
+import { color, media, radius } from '@/styles/system';
 
 export const PackGrid = styled.div`
   display: grid;
@@ -14,10 +14,79 @@ export const PackGrid = styled.div`
   }
 `;
 
-export const Card = styled(Link)`
+// 카드 링크와 저장 버튼을 감싼다. 저장 버튼은 이 칸을 기준으로 놓는다.
+export const Wrap = styled.div`
+  position: relative;
   min-width: 0;
+`;
+
+export const Card = styled(Link)`
+  display: block;
   color: ${color.text};
   text-decoration: none;
+`;
+
+// 사진 오른쪽 아래, "구성품" 알약과 같은 높이·여백. 사진은 카드 맨 위의 정사각이라 사진의 아래 끝은
+// 카드 폭만큼 내려온 곳이다. 절대 위치의 margin-top 퍼센트는 감싼 칸의 폭이 기준이다(46 = 원 34 + 여백 12).
+// 보이는 원보다 누르는 자리를 넓혀 44px로 둔다.
+export const Save = styled.button`
+  position: absolute;
+  top: 0;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-top: calc(100% - 46px);
+  padding: 0;
+  border: 0;
+  border-radius: ${radius.circle};
+  background: ${color.surface};
+  color: ${color.text};
+  cursor: pointer;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -5px;
+  }
+
+  svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* 저장한 팩은 팩 상세의 저장 버튼처럼 아이콘 속을 채운다 */
+  &[aria-pressed='true'] svg {
+    fill: currentColor;
+  }
+
+  ${media.hover} {
+    &:hover {
+      background: ${color.surfaceSubHover};
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid ${color.text};
+    outline-offset: 2px;
+  }
+
+  ${media.mobile} {
+    right: 8px;
+    width: 28px;
+    height: 28px;
+    margin-top: calc(100% - 36px);
+
+    &::after {
+      inset: -8px;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+    }
+  }
 `;
 
 // 사진도 취미도 없으면 회색 바탕만 보인다.

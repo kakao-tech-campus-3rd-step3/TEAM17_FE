@@ -70,7 +70,9 @@ describe('MemberPage', () => {
   test('저장한 팩 탭이 없다', async () => {
     renderMember('/members/1');
     await tab('올린 팩 9');
-    expect(screen.getAllByRole('button').map((button) => button.textContent)).toEqual([
+    // 카드마다 저장 버튼이 있어서 탭 묶음 안의 버튼만 본다.
+    const tabs = within(screen.getByRole('group', { name: '데모 계정의 목록' }));
+    expect(tabs.getAllByRole('button').map((button) => button.textContent)).toEqual([
       '올린 팩 9',
       '쓴 후기 3',
     ]);
