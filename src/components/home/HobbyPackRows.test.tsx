@@ -56,4 +56,26 @@ describe('HobbyPackRows', () => {
     expect(cardB?.textContent).toContain('후기 1개');
     expect(camping.textContent?.match(/후기/g)).toHaveLength(1);
   });
+
+  // 카드에서 저장을 누르면 저장 수가 바로 바뀐다. 그때마다 다시 줄 세우면 누른 카드가 자리를 옮겨,
+  // 같은 자리를 다시 누를 때 다른 팩이 눌린다.
+  test('저장 수가 바뀌어도 이미 보인 카드의 순서는 그대로고, 수만 바뀐다', () => {
+    const { rerender } = renderWithProviders(<HobbyPackRows packs={packs} />);
+    const camping = () => screen.getByRole('region', { name: '캠핑 입문 팩' });
+    const before = cardTitles(camping());
+    expect(before[3]).toBe('[임시] 캠핑 C');
+
+    rerender(
+      <HobbyPackRows
+        packs={packs.map((pack) =>
+          pack.name === '[임시] 캠핑 C' ? { ...pack, bookmarkCount: 5, isBookmarked: true } : pack
+        )}
+      />
+    );
+
+    expect(cardTitles(camping())).toEqual(before);
+    expect(within(camping()).getByText('[임시] 캠핑 C').closest('a')?.textContent).toContain(
+      '저장 5'
+    );
+  });
 });
