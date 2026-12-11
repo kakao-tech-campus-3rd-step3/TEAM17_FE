@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { onlineManager } from '@tanstack/react-query';
 import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { useNavigate } from 'react-router-dom';
 import { describe, expect, onTestFinished, test, vi } from 'vitest';
 
@@ -301,17 +301,21 @@ describe('카드에서 저장', () => {
   });
 
   test('저장 요청이 실패하면 눌림과 수가 원래대로 돌아온다', async () => {
+    // 응답을 늦춰서, 누른 즉시 눌린 상태가 된 것을 먼저 보고 나서 되돌아오는지 본다.
     server.use(
-      http.post('*/api/starterPack/packs/:id/bookmark', () =>
-        HttpResponse.json({ message: '실패' }, { status: 500 })
-      )
+      http.post('*/api/starterPack/packs/:id/bookmark', async () => {
+        await delay(80);
+        return HttpResponse.json({ message: '실패' }, { status: 500 });
+      })
     );
     renderSignedIn();
     await screen.findByRole('button', { name: '[임시] 캠핑 C 저장' });
 
     fireEvent.click(saveOf('[임시] 캠핑 C'));
 
+    await waitFor(() => expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'true'));
+    expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 1');
     await waitFor(() => expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'false'));
-    await waitFor(() => expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 0'));
+    expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 0');
   });
 });
