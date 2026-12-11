@@ -18,11 +18,12 @@ import { PackGrid } from '@/components/pack/PackCard.styles';
 export default function HobbyPackRows({ packs }: { packs: StarterPack[] }) {
   const idPrefix = useId();
   const firstSeenCount = useRef(new Map<number, number>());
-  const rankOf = (pack: StarterPack) => {
-    const seen = firstSeenCount.current;
+  // 줄 세우기 전에 처음 보는 팩을 모두 기억한다. 한 개뿐인 줄은 sort가 비교를 하지 않아서다.
+  const seen = firstSeenCount.current;
+  packs.forEach((pack) => {
     if (!seen.has(pack.id)) seen.set(pack.id, pack.bookmarkCount);
-    return seen.get(pack.id) ?? pack.bookmarkCount;
-  };
+  });
+  const rankOf = (pack: StarterPack) => seen.get(pack.id) ?? pack.bookmarkCount;
 
   return (
     <>

@@ -78,4 +78,25 @@ describe('HobbyPackRows', () => {
       '저장 5'
     );
   });
+
+  // 처음에 한 개뿐인 줄은 줄 세울 일이 없어도 그 팩의 처음 저장 수를 기억해야 한다.
+  test('처음에 한 개뿐이던 줄도 처음 본 저장 수로 줄 세운다', () => {
+    const [a, b] = packs.filter((pack) => pack.categoryId === packs[0].categoryId);
+    const { rerender } = renderWithProviders(
+      <HobbyPackRows packs={[{ ...a, bookmarkCount: 0 }]} />
+    );
+
+    // a는 저장해서 1이 되고, 처음 보는 b도 1로 들어온다. 처음 본 값은 a 0, b 1이다.
+    rerender(
+      <HobbyPackRows
+        packs={[
+          { ...a, bookmarkCount: 1 },
+          { ...b, bookmarkCount: 1 },
+        ]}
+      />
+    );
+
+    const camping = screen.getByRole('region', { name: '캠핑 입문 팩' });
+    expect(cardTitles(camping)).toEqual([b.name, a.name]);
+  });
 });
