@@ -205,12 +205,16 @@ export const useStarterPackBookmark = (id: number) => {
     mutationFn: () => toggleStarterPackBookmark(id),
     onMutate: async () => {
       // 이 팩 쿼리만 멈춘다. 키 앞부분이 같은 댓글 쿼리(detail(id) 아래)까지 멈추면 첫 불러오기가 버려진다.
-      await queryClient.cancelQueries({
-        queryKey: QUERY_KEYS.starterPacks.detail(id),
-        exact: true,
-      });
+      // 받던 팩 목록도 멈춘다. 저장 전의 목록이 저장 응답보다 늦게 오면 카드가 저장 전으로 돌아간다.
+      await Promise.all([
+        queryClient.cancelQueries({ queryKey: QUERY_KEYS.starterPacks.detail(id), exact: true }),
+        queryClient.cancelQueries({ queryKey: QUERY_KEYS.starterPacks.list, exact: true }),
+      ]);
 
       const previousPack = queryClient.getQueryData(QUERY_KEYS.starterPacks.detail(id));
+      const previousListPack = queryClient
+        .getQueryData<StarterPack[]>(QUERY_KEYS.starterPacks.list)
+        ?.find((pack) => pack.id === id);
 
       queryClient.setQueryData(
         QUERY_KEYS.starterPacks.detail(id),
@@ -248,7 +252,7 @@ export const useStarterPackBookmark = (id: number) => {
         return old.map(updatePack);
       });
 
-      return { previousPack };
+      return { previousPack, previousListPack };
     },
     onSuccess: (result: BookmarkStarterPackResponse) => {
       queryClient.setQueryData(
@@ -277,6 +281,17 @@ export const useStarterPackBookmark = (id: number) => {
     onError: (_, __, context) => {
       if (context?.previousPack) {
         queryClient.setQueryData(QUERY_KEYS.starterPacks.detail(id), context.previousPack);
+      }
+      // 목록은 이 팩만 되돌린다(다른 팩의 바뀐 값은 남긴다). 다시 받기가 실패해도 카드가 "저장됨"으로 남지 않는다.
+      const before = context?.previousListPack;
+      if (before) {
+        queryClient.setQueryData(QUERY_KEYS.starterPacks.list, (old: StarterPack[] | undefined) =>
+          old?.map((pack) =>
+            pack.id === id
+              ? { ...pack, isBookmarked: before.isBookmarked, bookmarkCount: before.bookmarkCount }
+              : pack
+          )
+        );
       }
       queryClient.invalidateQueries({ queryKey: QUERY_KEYS.starterPacks.list });
     },

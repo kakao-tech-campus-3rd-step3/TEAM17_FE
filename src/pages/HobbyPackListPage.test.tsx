@@ -318,4 +318,45 @@ describe('카드에서 저장', () => {
     await waitFor(() => expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'false'));
     expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 0');
   });
+
+  test('저장도 목록 다시 받기도 실패하면 그 카드만 원래대로 돌아온다', async () => {
+    // fetchStarterPack이 실패를 console.error로 남긴다.
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    renderSignedIn();
+    await screen.findByRole('button', { name: '[임시] 캠핑 C 저장' });
+    server.use(
+      http.post('*/api/starterPack/packs/:id/bookmark', async () => {
+        await delay(80);
+        return HttpResponse.json({ message: '실패' }, { status: 500 });
+      }),
+      http.get('*/api/starterPack/packs', () => HttpResponse.json({}, { status: 500 }))
+    );
+
+    fireEvent.click(saveOf('[임시] 캠핑 C'));
+
+    await waitFor(() => expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'true'));
+    await waitFor(() => expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'false'));
+    expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 0');
+  });
+
+  test('저장하기 전에 받기 시작한 목록이 늦게 와도 저장한 상태가 남는다', async () => {
+    renderSignedIn();
+    await screen.findByRole('button', { name: '[임시] 캠핑 C 저장' });
+    // 저장하기 전의 목록을 들고 늦게 오는 다시 받기
+    const stale = await (await fetch('http://localhost/api/starterPack/packs')).json();
+    server.use(
+      http.get('*/api/starterPack/packs', async () => {
+        await delay(150);
+        return HttpResponse.json(stale);
+      })
+    );
+    act(() => onlineManager.setOnline(false));
+    act(() => onlineManager.setOnline(true));
+
+    fireEvent.click(saveOf('[임시] 캠핑 C'));
+    await act(() => new Promise((resolve) => setTimeout(resolve, 300)));
+
+    expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'true');
+    expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 1');
+  });
 });
