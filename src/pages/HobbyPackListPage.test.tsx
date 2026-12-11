@@ -9,7 +9,7 @@ import { useStarterPack } from '@/hooks/useStarterPacks';
 import { server } from '@/mocks/server';
 import HobbyPackListPage from '@/pages/HobbyPackListPage';
 import LocationProbe from '@/test/LocationProbe';
-import { setupMockServer } from '@/test/mockServer';
+import { DEMO_AUTH, setupMockServer, signInMock } from '@/test/mockServer';
 import { renderWithProviders } from '@/test/renderWithProviders';
 
 import type { ReactNode } from 'react';
@@ -270,5 +270,48 @@ describe('HobbyPackListPage', () => {
 
     expect(cardTitles()).toEqual(CAMPING_ASC);
     expect(screen.queryByText('오류가 발생했습니다')).toBeNull();
+  });
+});
+
+// 카드의 저장 버튼과, 그 버튼이 든 카드의 글자
+const saveOf = (name: string) => screen.getByRole('button', { name: `${name} 저장` });
+const cardTextOf = (name: string) => saveOf(name).parentElement?.textContent ?? '';
+
+describe('카드에서 저장', () => {
+  const renderSignedIn = () => {
+    signInMock();
+    renderWithProviders(<HobbyPackListPage />, {
+      route: '/starterpack',
+      path: '/starterpack',
+      auth: DEMO_AUTH,
+    });
+  };
+
+  test('카드의 저장을 누르면 그 카드가 눌린 상태가 되고 저장 수가 1 는다', async () => {
+    renderSignedIn();
+    await screen.findByRole('button', { name: '[임시] 캠핑 C 저장' });
+    expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 0');
+
+    fireEvent.click(saveOf('[임시] 캠핑 C'));
+
+    await waitFor(() => expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'true'));
+    expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 1');
+    expect(saveOf('[임시] 캠핑 A')).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.queryByTestId('location')).toBeNull();
+  });
+
+  test('저장 요청이 실패하면 눌림과 수가 원래대로 돌아온다', async () => {
+    server.use(
+      http.post('*/api/starterPack/packs/:id/bookmark', () =>
+        HttpResponse.json({ message: '실패' }, { status: 500 })
+      )
+    );
+    renderSignedIn();
+    await screen.findByRole('button', { name: '[임시] 캠핑 C 저장' });
+
+    fireEvent.click(saveOf('[임시] 캠핑 C'));
+
+    await waitFor(() => expect(saveOf('[임시] 캠핑 C')).toHaveAttribute('aria-pressed', 'false'));
+    await waitFor(() => expect(cardTextOf('[임시] 캠핑 C')).toContain('저장 0'));
   });
 });

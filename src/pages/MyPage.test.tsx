@@ -88,6 +88,19 @@ describe('MyPage', () => {
     ).toEqual(['/starterpack/1', '/starterpack/5']);
   });
 
+  // 카드의 저장 버튼으로 풀면 저장한 팩만 거른 목록에서 바로 빠진다(카드에서 저장 설계 7장의 2).
+  test('저장한 팩 탭에서 저장을 풀면 그 카드가 빠지고 탭의 수가 준다', async () => {
+    getDb().bookmarks.packIds = [1, 5];
+    renderMyPage();
+    await tab('저장한 팩 2');
+
+    fireEvent.click(screen.getByRole('button', { name: '[임시] 캠핑 A 저장' }));
+
+    expect(await tab('저장한 팩 1')).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.queryByText('[임시] 캠핑 A')).toBeNull();
+    expect(screen.getByText('[임시] 러닝 A')).toBeInTheDocument();
+  });
+
   // 화면 읽기의 링크 목록에서도 어느 팩의 "후기 남기기"인지 구분된다.
   test('"후기 남기기" 링크 이름에는 팩 이름이 앞에 붙는다', async () => {
     getDb().bookmarks.packIds = [1];
