@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 
-import { color, media } from '@/styles/system';
+import { color, fontSize, media } from '@/styles/system';
 import { visuallyHidden } from '@/styles/visuallyHidden';
 
 // 모양은 확정 시안 hero-a-v2. 보드(3) : 사이드 카드(1), 모바일은 보드 아래 사이드 카드가 가로 띠.
@@ -143,17 +143,17 @@ export const Side = styled.div`
 
 export const SideText = styled.p`
   margin: 0;
-  font-size: 26px;
+  font-size: ${fontSize.title2};
   font-weight: 800;
   line-height: 1.3;
   letter-spacing: -0.02em;
 
   ${media.mobile} {
-    font-size: 16px;
+    font-size: ${fontSize.body1};
   }
 `;
 
-// 장식 위에 오도록 z-index를 준다.
+// 원과 캐릭터 위에 오도록 z-index를 준다.
 export const SideLink = styled(Link)`
   position: relative;
   z-index: 1;
@@ -165,7 +165,7 @@ export const SideLink = styled(Link)`
   border-radius: 999px;
   background: ${color.surface};
   color: ${color.text};
-  font-size: 16px;
+  font-size: ${fontSize.body2};
   font-weight: 800;
   text-decoration: none;
 
@@ -173,24 +173,39 @@ export const SideLink = styled(Link)`
     height: 42px;
     margin-top: 0;
     padding: 0 16px;
-    font-size: 14px;
+    font-size: ${fontSize.body3};
   }
 `;
 
-export const SideDeco = styled.span`
+// 원과 캐릭터를 담는 상자. 카드(Side)를 꼭 덮어서 이 상자의 폭이 곧 카드 폭이다.
+// 아래 값은 카드 폭 358px(화면 1440px 이상)일 때의 값이고, 100cqw / 358을 곱해 카드가 좁아지면
+// 같은 비율로 줄인다(브랜드 설계 6.3). 카드 밖으로 넘친 부분은 Side의 overflow가 자른다.
+export const SideArt = styled.span`
   position: absolute;
-  right: -30px;
-  bottom: -30px;
-  width: 180px;
-  color: rgba(255, 255, 255, 0.18);
-  transform: rotate(-18deg);
-
-  svg {
-    width: 100%;
-    height: auto;
-  }
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
 
   ${media.mobile} {
     display: none;
   }
+`;
+
+// 주황 바탕에 주황 모자가 묻히지 않게 캐릭터 뒤에 까는 살구색 원.
+export const SideCircle = styled.span`
+  position: absolute;
+  right: calc(100cqw * -36 / 358);
+  bottom: calc(100cqw * -44 / 358);
+  width: calc(100cqw * 250 / 358);
+  height: calc(100cqw * 250 / 358);
+  border-radius: 50%;
+  background: ${color.brandSoft};
+`;
+
+export const SideCharacter = styled.img`
+  position: absolute;
+  right: calc(100cqw * 4 / 358);
+  bottom: calc(100cqw * -2 / 358);
+  width: calc(100cqw * 190 / 358);
+  height: calc(100cqw * 190 / 358);
 `;

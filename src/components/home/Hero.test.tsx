@@ -31,4 +31,21 @@ describe('Hero', () => {
       '/starterpack/new'
     );
   });
+
+  test('카드 문구는 "처음 시작하는 사람에게 / 내 장비를 알려 주세요"다', () => {
+    renderWithProviders(<Hero />);
+
+    // 두 줄은 <br>로 나뉘어 한 문단의 글자로 이어진다.
+    expect(screen.getByText('처음 시작하는 사람에게내 장비를 알려 주세요')).toBeInTheDocument();
+    expect(screen.queryByText(/꿀템/)).toBeNull();
+  });
+
+  test('카드의 캐릭터는 숨긴 장식이다', () => {
+    const { container } = renderWithProviders(<Hero />);
+
+    const img = container.querySelector('img');
+    expect(img).toHaveAttribute('src', expect.stringContaining('character-base'));
+    expect(img).toHaveAttribute('alt', '');
+    expect(img!.closest('[aria-hidden="true"]')).not.toBeNull();
+  });
 });
