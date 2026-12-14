@@ -274,13 +274,17 @@ describe('PackDetailPage', () => {
 
   test('없는 팩', async () => {
     const notANumber = renderDetail('/starterpack/abc');
-    expect(screen.getByRole('heading', { level: 1, name: '404 Error!!!' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: '찾는 페이지가 없어요' })
+    ).toBeInTheDocument();
     notANumber.unmount();
 
     const consoleError = spyConsoleError();
     renderDetail('/starterpack/999');
     // 404는 "다시 시도" 오류 화면이 아니라 404 화면이다(팩 작성 설계 5.3).
-    expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })
+    ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: '다시 시도' })).toBeNull();
     expect(consoleError.mock.calls.map(([message]) => message)).toEqual([
       'Failed to fetch starter pack 999:',
@@ -293,7 +297,9 @@ describe('PackDetailPage', () => {
       const get = vi.spyOn(axiosInstance, 'get');
       renderDetail(`/starterpack/${id}`);
 
-      expect(screen.getByRole('heading', { level: 1, name: '404 Error!!!' })).toBeInTheDocument();
+      expect(
+        screen.getByRole('heading', { level: 1, name: '찾는 페이지가 없어요' })
+      ).toBeInTheDocument();
       // 팩 하나를 받는 요청(/packs/{id})만 본다. 화면이 팩 목록을 받는 것과는 상관없다.
       const urls = get.mock.calls.map(([url]) => url);
       expect(urls.filter((url) => url.startsWith('/api/starterPack/packs/'))).toEqual([]);
@@ -401,12 +407,16 @@ describe('PackDetailPage', () => {
       vi.spyOn(console, 'error').mockImplementation(() => {});
       getDb().packs.find((p) => p.id === 2)!.deleted = true;
       const gone = renderDetail('/starterpack/2');
-      expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+      expect(
+        await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })
+      ).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: '다시 시도' })).toBeNull();
       gone.unmount();
 
       renderDetail('/starterpack/999');
-      expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+      expect(
+        await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })
+      ).toBeInTheDocument();
     });
   });
 });

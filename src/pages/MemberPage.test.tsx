@@ -30,7 +30,7 @@ const renderMember = (route: string, auth?: Partial<AuthContextType>) =>
 
 const tab = (name: string) => screen.findByRole('button', { name });
 const location = () => screen.findByTestId('location');
-const NOT_FOUND = '404 Error!!!';
+const NOT_FOUND = '찾는 페이지가 없어요';
 
 const addMinsu = () =>
   getDb().members.push({
