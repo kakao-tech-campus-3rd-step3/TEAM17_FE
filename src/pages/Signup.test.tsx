@@ -89,7 +89,7 @@ test('/signup은 가입 화면이다', async () => {
 
 test.each(['/signup/profile', '/signup/account'])('%s 주소는 없다', async (route) => {
   renderWithProviders(<AppRouter />, { route });
-  expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })).toBeInTheDocument();
 });
 
 test('로그인 화면의 회원가입 링크는 /signup으로 간다', async () => {

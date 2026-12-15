@@ -67,8 +67,8 @@ export const AppRouter = () => (
       <Route element={<LegacyPageContainer />}>
         <Route path={ROUTE_PATHS.signup} element={<Signup />} />
         <Route path={ROUTE_PATHS.login} element={<Login />} />
-        <Route path="*" element={<ErrorPage />} />
       </Route>
+      <Route path="*" element={<ErrorPage />} />
     </Route>
   </Routes>
 );

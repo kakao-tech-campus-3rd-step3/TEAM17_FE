@@ -67,7 +67,9 @@ describe('PackEditPage', () => {
     others.unmount();
 
     renderEdit(999);
-    expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })
+    ).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('button', { name: '다시 시도' })).toBeNull());
   });
 });

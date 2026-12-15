@@ -12,13 +12,15 @@ test.each(['/feed', '/feed/1', '/feed-writing'])(
   '예전 피드 주소 %s는 404 화면이다',
   async (route) => {
     renderWithProviders(<AppRouter />, { route });
-    expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })
+    ).toBeInTheDocument();
   }
 );
 
 test('/mypage/3은 404 화면이다(남의 페이지는 아직 없다)', async () => {
   renderWithProviders(<AppRouter />, { route: '/mypage/3', auth: DEMO_AUTH });
-  expect(await screen.findByRole('heading', { name: '404 Error!!!' })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { name: '찾는 페이지가 없어요' })).toBeInTheDocument();
 });
 
 test('로그아웃 상태로 /mypage에 오면 로그인 화면이다', async () => {

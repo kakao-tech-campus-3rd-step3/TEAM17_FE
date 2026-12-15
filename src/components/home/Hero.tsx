@@ -1,3 +1,4 @@
+import characterBase from '@/assets/character-base.webp';
 import { HobbyIcon } from '@/components/pack/HobbyVisual';
 import { ROUTE_PATHS } from '@/constants/routePaths';
 import { color } from '@/styles/system';
@@ -12,7 +13,9 @@ import {
   Line,
   Lines,
   Side,
-  SideDeco,
+  SideArt,
+  SideCharacter,
+  SideCircle,
   SideLink,
   SideText,
   Track,
@@ -131,14 +134,14 @@ export default function Hero() {
       </Board>
       <Side>
         <SideText>
-          당신의 꿀템을
-          <br />
-          기다리고 있어요
+          처음 시작하는 사람에게
+          <br />내 장비를 알려 주세요
         </SideText>
         <SideLink to={ROUTE_PATHS.packNew}>팩 올리기</SideLink>
-        <SideDeco aria-hidden="true">
-          <HobbyIcon name="wrench" />
-        </SideDeco>
+        <SideArt aria-hidden="true">
+          <SideCircle />
+          <SideCharacter src={characterBase} alt="" width={190} height={190} />
+        </SideArt>
       </Side>
     </Wrap>
   );

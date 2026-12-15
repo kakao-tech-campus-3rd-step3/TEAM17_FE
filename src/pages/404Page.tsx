@@ -1,63 +1,74 @@
-import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
-import errorImage from '@/assets/errorimage.png';
-import { tokens } from '@/styles/tokens';
 
-const ErrorPage = () => {
-  const navigate = useNavigate();
+import characterLost from '@/assets/character-lost.webp';
+import { ButtonLink } from '@/components/common/Button';
+import { ROUTE_PATHS } from '@/constants/routePaths';
+import { color, fontSize, fontWeight, media } from '@/styles/system';
 
-  return (
-    <Wrap>
-      <Image src={errorImage} alt="404 Error" />
-      <Title>404 Error!!!</Title>
-      <HomeButton onClick={() => navigate('/')}>홈으로 돌아가기</HomeButton>
-    </Wrap>
-  );
-};
+// 없는 주소, 없거나 지운 팩, 없는 사용자가 모두 이 화면이다(브랜드 설계 6.2).
+const ErrorPage = () => (
+  <Wrap>
+    <Character src={characterLost} alt="" width={160} height={160} />
+    <Title>찾는 페이지가 없어요</Title>
+    <Description>주소가 잘못됐거나 지워진 페이지예요.</Description>
+    <Action>
+      <ButtonLink to={ROUTE_PATHS.home} variant="primary" size="lg">
+        홈으로 돌아가기
+      </ButtonLink>
+    </Action>
+  </Wrap>
+);
 
 export default ErrorPage;
 
-const Wrap = styled.div`
+const Wrap = styled.main`
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: center;
-  height: 100vh;
-  background-color: #f9fafb;
+  padding: 72px 16px 104px;
   text-align: center;
-  padding: 2rem;
+
+  ${media.mobile} {
+    padding: 48px 16px 72px;
+  }
 `;
 
-const Image = styled.img`
-  width: auto;
-  height: auto;
-  margin-bottom: 1.5rem;
+const Character = styled.img`
+  width: 160px;
+  height: 160px;
 
-  @media (max-width: 480px) {
-    width: 220px;
+  ${media.mobile} {
+    width: 128px;
+    height: 128px;
   }
 `;
 
 const Title = styled.h1`
-  font-size: 2.5rem;
-  font-weight: 800;
-  color: #ef4444;
-  margin-bottom: 0.5rem;
+  margin: 20px 0 0;
+  color: ${color.text};
+  font-size: ${fontSize.title2};
+  font-weight: ${fontWeight.extrabold};
+
+  ${media.mobile} {
+    margin-top: 16px;
+    font-size: ${fontSize.title3};
+  }
 `;
 
-const HomeButton = styled.button`
-  background-color: ${tokens.colors.orange.primary};
-  color: white;
-  font-size: 1rem;
-  font-weight: 600;
-  border: none;
-  border-radius: 0.5rem;
-  padding: 0.75rem 1.5rem;
-  margin-top: 1rem;
-  cursor: pointer;
-  transition: 0.2s ease;
+const Description = styled.p`
+  margin: 8px 0 0;
+  color: ${color.textSub};
+  font-size: ${fontSize.body2};
 
-  &:hover {
-    background-color: ${tokens.colors.orange.hover};
+  ${media.mobile} {
+    font-size: ${fontSize.body3};
+  }
+`;
+
+const Action = styled.div`
+  margin-top: 28px;
+
+  ${media.mobile} {
+    margin-top: 24px;
   }
 `;
